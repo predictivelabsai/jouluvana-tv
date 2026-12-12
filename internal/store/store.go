@@ -274,3 +274,6 @@ CREATE INDEX IF NOT EXISTS idx_letters_parent ON letters(parent_id);
 `
 
 func now() string { return time.Now().UTC().Format(time.RFC3339) }
+
+// nowFine is fixed-width to the microsecond so transcript lines sort in the order they were spoken.
+func nowFine() string { return time.Now().UTC().Format("2006-01-02T15:04:05.000000Z") }
