@@ -145,14 +145,14 @@ func TestParentMockCall(t *testing.T) {
 		t.Fatal("no child id")
 	}
 	post(t, client, base+"/et/account/child/"+id+"/consent", "jouluvana.tv", url.Values{"csrf": {csrf}, "consent": {"yes"}})
-	post(t, client, base+"/et/call/"+id+"/start", "jouluvana.tv", url.Values{"csrf": {csrfOfPage(t, client, base+"/et/call/"+id, "jouluvana.tv")}})
+	callCSRF := csrfOfPage(t, client, base+"/et/call/"+id, "jouluvana.tv")
 	callPage := getFollow(t, client, base+"/et/call/"+id, "jouluvana.tv")
-	if !strings.Contains(callPage, "Liis") || !strings.Contains(callPage, "id=\"call-screen\"") {
+	if !strings.Contains(callPage, "Liis") || !strings.Contains(callPage, "id=\"call-screen\"") || !strings.Contains(callPage, "id=\"call-btn\"") {
 		t.Fatal("call screen")
 	}
-	csrf = csrfOf(t, callPage)
-	post(t, client, base+"/et/call/"+id+"/turn", "jouluvana.tv", url.Values{"csrf": {csrf}, "text": {"Ma tahan punast jalgratast"}})
-	post(t, client, base+"/et/call/"+id+"/end", "jouluvana.tv", url.Values{"csrf": {csrfOfPage(t, client, base+"/et/call/"+id, "jouluvana.tv")}})
+	post(t, client, base+"/et/call/"+id+"/start", "jouluvana.tv", url.Values{"csrf": {callCSRF}})
+	post(t, client, base+"/et/call/"+id+"/turn", "jouluvana.tv", url.Values{"csrf": {callCSRF}, "text": {"Ma tahan punast jalgratast"}})
+	post(t, client, base+"/et/call/"+id+"/end", "jouluvana.tv", url.Values{"csrf": {callCSRF}})
 	dash = getFollow(t, client, base+"/et/account", "jouluvana.tv")
 	if !strings.Contains(dash, "punast jalgratast") {
 		t.Fatal("wish missing", dash)

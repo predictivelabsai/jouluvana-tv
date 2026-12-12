@@ -13,6 +13,11 @@ import (
 	"github.com/predictivelabsai/jouluvana-tv/internal/store"
 )
 
+type subscriber struct {
+	id int
+	fn func(Event)
+}
+
 // pipe is the live media side of one call. Audio is forwarded and never stored.
 type pipe struct {
 	mu          sync.Mutex
@@ -23,7 +28,8 @@ type pipe struct {
 	agent       *liveavatar.Agent
 	stt         *jutusta.STT
 	tts         *jutusta.TTS
-	subs        []func(Event)
+	subs        []subscriber
+	nextSub     int
 	speakCancel context.CancelFunc
 	closed      bool
 	lkURL       string

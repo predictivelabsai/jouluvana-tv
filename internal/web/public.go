@@ -26,6 +26,19 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request, v *view) {
 		return
 	}
 	v.OGTitle = v.Wordmark + " — " + v.D.HeroTitle
+	v.BodyClass = "kids"
+	v.SantaHref = langPath(v.Lang, "/account/register")
+	if p := s.parent(r); p != nil {
+		s.loadKids(v, p.ID)
+		switch len(v.Kids) {
+		case 0:
+			v.SantaHref = langPath(v.Lang, "/account")
+		case 1:
+			v.SantaHref = v.Kids[0].Href
+		default:
+			v.SantaHref = ""
+		}
+	}
 	s.render(w, r, "home", v)
 }
 
