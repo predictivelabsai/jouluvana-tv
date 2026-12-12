@@ -21,10 +21,11 @@ var assets embed.FS
 
 // Server is the public site and the parent desk.
 type Server struct {
-	Store *store.Store
-	Cfg   config.Config
-	Calls *call.Service
-	tmpl  *template.Template
+	Store  *store.Store
+	Cfg    config.Config
+	Calls  *call.Service
+	tmpl   *template.Template
+	google googleEndpoints
 }
 
 type navLink struct {
@@ -50,6 +51,10 @@ type view struct {
 	Dash                          dashView
 	Call                          callView
 	Transcript                    transcriptView
+	Kid                           bool
+	NavMode                       string
+	GoogleOn                      bool
+	Par                           parView
 	AuthMode                      string
 	BodyClass                     string
 	Kids                          []kidCard
@@ -95,11 +100,15 @@ type transcriptView struct {
 
 // New parses templates from the binary.
 func New(st *store.Store, cfg config.Config, calls *call.Service) (*Server, error) {
-	tmpl, err := template.ParseFS(assets, "templates/*.html")
+	tmpl, err := template.New("site").Funcs(template.FuncMap{
+		"gbtnArgs": func(lang, mode, label string) map[string]string {
+			return map[string]string{"Lang": lang, "Mode": mode, "Label": label}
+		},
+	}).ParseFS(assets, "templates/*.html")
 	if err != nil {
 		return nil, err
 	}
-	return &Server{Store: st, Cfg: cfg, Calls: calls, tmpl: tmpl}, nil
+	return &Server{Store: st, Cfg: cfg, Calls: calls, tmpl: tmpl, google: defaultGoogle()}, nil
 }
 
 // Handler is the HTTP router.
@@ -116,6 +125,8 @@ func (s *Server) Handler() http.Handler {
 		panic(err)
 	}
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.FS(sub))))
+	mux.HandleFunc("GET /auth/google/start", s.googleStart)
+	mux.HandleFunc("GET /auth/google/callback", s.googleCallback)
 	mux.HandleFunc("POST /api/llm/chat/completions", s.llm)
 	mux.HandleFunc("POST /api/calls/{id}/turn", s.apiTurn)
 	mux.HandleFunc("POST /api/calls/{id}/end", s.apiEnd)
@@ -170,9 +181,9 @@ func (s *Server) dispatch(w http.ResponseWriter, r *http.Request, lang, rest str
 	case rest == "/letter":
 		s.letter(w, r, v)
 	case rest == "/account" && r.Method == http.MethodGet:
-		s.dashboard(w, r, v)
-	case rest == "/account/export" && r.Method == http.MethodGet:
-		s.export(w, r, v)
+		http.Redirect(w, r, langPath(lang, "/parents"), http.StatusFound)
+	case rest == "/parents" || strings.HasPrefix(rest, "/parents/"):
+		s.parentsRoute(w, r, v, strings.TrimPrefix(rest, "/parents"))
 	case rest == "/account/login":
 		s.login(w, r, v)
 	case rest == "/account/register":
@@ -183,14 +194,6 @@ func (s *Server) dispatch(w http.ResponseWriter, r *http.Request, lang, rest str
 		s.magicOpen(w, r, v, strings.TrimPrefix(rest, "/account/magic/"))
 	case rest == "/account/logout" && r.Method == http.MethodPost:
 		s.logout(w, r, v)
-	case rest == "/account/child" && r.Method == http.MethodPost:
-		s.addChild(w, r, v)
-	case rest == "/account/delete" && r.Method == http.MethodPost:
-		s.deleteAccount(w, r, v)
-	case strings.HasPrefix(rest, "/account/child/"):
-		s.childAction(w, r, v, strings.TrimPrefix(rest, "/account/child/"))
-	case strings.HasPrefix(rest, "/account/call/") && r.Method == http.MethodGet:
-		s.transcript(w, r, v, strings.TrimPrefix(rest, "/account/call/"))
 	case strings.HasPrefix(rest, "/call/"):
 		s.callRoute(w, r, v, strings.TrimPrefix(rest, "/call/"))
 	default:
@@ -212,6 +215,7 @@ func (s *Server) prepare(w http.ResponseWriter, r *http.Request, lang, rest stri
 		v.LoggedIn = true
 		v.Email = p.Email
 	}
+	v.GoogleOn = s.Cfg.GoogleEnabled()
 	v.Flash = s.takeFlash(w, r, d)
 	v.HrefET = langPath("et", rest)
 	v.HrefRU = langPath("ru", rest)
@@ -232,7 +236,7 @@ func (s *Server) prepare(w http.ResponseWriter, r *http.Request, lang, rest stri
 		{"/traditions", d.NavTraditions},
 		{"/faq", d.NavFAQ},
 		{"/privacy", d.NavPrivacy},
-		{"/account", d.NavAccount},
+		{"/parents", d.P.Area},
 	}
 	for _, it := range items {
 		v.Nav = append(v.Nav, navLink{
@@ -263,9 +267,14 @@ func (s *Server) parent(r *http.Request) *store.Parent {
 	return &p
 }
 
+// loginParent is a fresh sign-in: it links this device to the family for a year
+// and opens parent mode for half an hour.
 func (s *Server) loginParent(w http.ResponseWriter, id string) error {
 	raw, err := s.Store.CreateSession(id, 365*24*time.Hour)
 	if err != nil {
+		return err
+	}
+	if err := s.unlockParent(w, id); err != nil {
 		return err
 	}
 	http.SetCookie(w, &http.Cookie{
@@ -329,6 +338,12 @@ func (s *Server) takeFlash(w http.ResponseWriter, r *http.Request, d i18n.Dict) 
 		return d.Deleted
 	case "letter":
 		return d.LetterSaved
+	case "gfail":
+		return d.P.GoogleFail
+	case "gexists":
+		return d.P.GoogleExists
+	case "gtaken":
+		return d.P.GoogleTaken
 	default:
 		return c.Value
 	}

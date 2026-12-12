@@ -101,6 +101,7 @@ type Dict struct {
 	Saved           string
 	Deleted         string
 	Notices         map[string]string
+	P               ParentCopy
 	ErrEmail        string
 	ErrPassword     string
 	ErrMatch        string
@@ -156,6 +157,7 @@ func Get(profile, lang string) Dict {
 		applyEE(&d, lang)
 	}
 	d.Notices = notices(lang)
+	d.P = parentCopy(lang)
 	return d
 }
 

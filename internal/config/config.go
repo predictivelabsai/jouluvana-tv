@@ -66,6 +66,9 @@ type Config struct {
 	SMTPPass string
 	SMTPFrom string
 
+	GoogleClientID     string
+	GoogleClientSecret string
+
 	ContactEmail string
 	Sites        Sites
 }
@@ -109,6 +112,8 @@ func Load() Config {
 		SMTPPass:            os.Getenv("SMTP_PASSWORD"),
 		SMTPFrom:            os.Getenv("SMTP_FROM"),
 		ContactEmail:        env("CONTACT_EMAIL", "privacy@jouluvana.tv"),
+		GoogleClientID:      os.Getenv("GOOGLE_CLIENT_ID"),
+		GoogleClientSecret:  os.Getenv("GOOGLE_CLIENT_SECRET"),
 	}
 	c.Sites = loadSites()
 	switch strings.ToLower(strings.TrimSpace(os.Getenv("LIVEAVATAR_SANDBOX"))) {
@@ -130,6 +135,11 @@ func Load() Config {
 		c.SMTPPort = 587
 	}
 	return c
+}
+
+// GoogleEnabled is true when both Google OAuth values are set. The button is hidden otherwise.
+func (c Config) GoogleEnabled() bool {
+	return strings.TrimSpace(c.GoogleClientID) != "" && strings.TrimSpace(c.GoogleClientSecret) != ""
 }
 
 // Production is true when APP_ENV=production. Magic links are not printed on screen.

@@ -251,6 +251,20 @@ CREATE TABLE IF NOT EXISTS letters (
   body TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS identities (
+  provider TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  parent_id TEXT NOT NULL,
+  email TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (provider, subject)
+);
+CREATE TABLE IF NOT EXISTS unlocks (
+  token_hash TEXT PRIMARY KEY,
+  parent_id TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_identities_parent ON identities(parent_id);
 CREATE INDEX IF NOT EXISTS idx_children_parent ON children(parent_id);
 CREATE INDEX IF NOT EXISTS idx_calls_child ON calls(child_id, day);
 CREATE INDEX IF NOT EXISTS idx_calls_open ON calls(ended_at);

@@ -254,6 +254,8 @@ func (s *Store) DeleteParent(parentID string) error {
 	}
 	for _, q := range []string{
 		`DELETE FROM sessions WHERE parent_id = ?`,
+		`DELETE FROM unlocks WHERE parent_id = ?`,
+		`DELETE FROM identities WHERE parent_id = ?`,
 		`DELETE FROM parents WHERE id = ?`,
 	} {
 		if _, err := s.db.Exec(s.q(q), parentID); err != nil {

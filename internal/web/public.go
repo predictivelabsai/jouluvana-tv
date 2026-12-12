@@ -17,6 +17,7 @@ func (s *Server) health(w http.ResponseWriter, r *http.Request) {
 	_ = json.NewEncoder(w).Encode(map[string]any{
 		"ok": true, "liveavatar": h.LiveAvatar, "jutusta": h.Jutusta,
 		"mistral": h.Mistral, "sandbox": h.Sandbox, "mock": h.Mock,
+		"google": s.Cfg.GoogleEnabled(),
 	})
 }
 
@@ -27,12 +28,15 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request, v *view) {
 	}
 	v.OGTitle = v.Wordmark + " — " + v.D.HeroTitle
 	v.BodyClass = "kids"
+	v.Kid = true
+	v.NavMode = "kid"
+	s.lockParent(w, r)
 	v.SantaHref = langPath(v.Lang, "/account/register")
 	if p := s.parent(r); p != nil {
 		s.loadKids(v, p.ID)
 		switch len(v.Kids) {
 		case 0:
-			v.SantaHref = langPath(v.Lang, "/account")
+			v.SantaHref = langPath(v.Lang, "/parents")
 		case 1:
 			v.SantaHref = v.Kids[0].Href
 		default:
@@ -123,7 +127,7 @@ func (s *Server) saveLetter(w http.ResponseWriter, r *http.Request, v *view) {
 		return
 	}
 	s.flash(w, "letter")
-	http.Redirect(w, r, langPath(v.Lang, "/account"), http.StatusFound)
+	http.Redirect(w, r, langPath(v.Lang, "/"), http.StatusFound)
 }
 
 func (s *Server) login(w http.ResponseWriter, r *http.Request, v *view) {
@@ -196,7 +200,7 @@ func (s *Server) register(w http.ResponseWriter, r *http.Request, v *view) {
 		return
 	}
 	_ = s.loginParent(w, p.ID)
-	http.Redirect(w, r, langPath(v.Lang, "/account"), http.StatusFound)
+	http.Redirect(w, r, langPath(v.Lang, "/parents"), http.StatusFound)
 }
 
 func (s *Server) magicSend(w http.ResponseWriter, r *http.Request, v *view) {
@@ -261,7 +265,7 @@ func (s *Server) magicOpen(w http.ResponseWriter, r *http.Request, v *view, toke
 		return
 	}
 	_ = s.loginParent(w, p.ID)
-	http.Redirect(w, r, langPath(v.Lang, "/account"), http.StatusFound)
+	http.Redirect(w, r, langPath(v.Lang, "/parents"), http.StatusFound)
 }
 
 func (s *Server) logout(w http.ResponseWriter, r *http.Request, v *view) {
@@ -269,6 +273,7 @@ func (s *Server) logout(w http.ResponseWriter, r *http.Request, v *view) {
 		http.Error(w, "csrf", http.StatusBadRequest)
 		return
 	}
+	s.lockParent(w, r)
 	if c, err := r.Cookie("jv_session"); err == nil {
 		_ = s.Store.DeleteSession(c.Value)
 	}
@@ -315,5 +320,5 @@ func safeNext(next, lang string) string {
 	if strings.HasPrefix(next, "/et/") || strings.HasPrefix(next, "/ru/") || strings.HasPrefix(next, "/en/") {
 		return next
 	}
-	return langPath(lang, "/account")
+	return langPath(lang, "/parents")
 }
