@@ -1,0 +1,10 @@
+.env
+*.exe
+/bin/
+/data/*
+!/data/.gitkeep
+*.sqlite
+*.db
+llm_proxy_secret
+liveavatar_llm.json
+.DS_Store

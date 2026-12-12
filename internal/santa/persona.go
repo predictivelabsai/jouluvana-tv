@@ -1,0 +1,167 @@
+// Package santa is Jõuluvana's brain: a child-safe persona, Mistral when configured,
+// and a local fallback that still asks what the child wishes for.
+package santa
+
+import (
+	"context"
+	"fmt"
+	"strings"
+
+	"github.com/predictivelabsai/jouluvana-tv/internal/mistral"
+	"github.com/predictivelabsai/jouluvana-tv/internal/moderate"
+)
+
+// Line is one stored turn.
+type Line struct {
+	Role string
+	Text string
+}
+
+// Input is everything the reply may use. Surname, address and school are not fields.
+type Input struct {
+	Profile string
+	Lang    string
+	Name    string
+	Age     int
+	History []Line
+	User    string
+}
+
+// Brain answers as Jõuluvana. A nil Mistral client, or an empty key, uses the local lines.
+type Brain struct {
+	Mistral *mistral.Client
+}
+
+// Reply returns Santa's next line. Unsafe child input is not sent to the model.
+func (b Brain) Reply(ctx context.Context, in Input) (string, error) {
+	lang := normLang(in.Lang)
+	name := strings.TrimSpace(in.Name)
+	if name == "" {
+		name = map[string]string{"ru": "друг", "en": "friend"}[lang]
+		if name == "" {
+			name = "sõber"
+		}
+	}
+	user := moderate.Redact(strings.TrimSpace(in.User))
+	if user == "" {
+		return askWish(in.Profile, lang, name), nil
+	}
+	if moderate.Unsafe(user) || (b.Mistral != nil && flagged(ctx, b.Mistral, user)) {
+		return deflect(lang), nil
+	}
+	var reply string
+	var err error
+	if b.Mistral != nil && strings.TrimSpace(b.Mistral.Key) != "" {
+		reply, err = b.Mistral.Chat(ctx, messages(in.Profile, lang, name, in.Age, in.History, user))
+		if err != nil {
+			reply = ""
+		}
+	}
+	if strings.TrimSpace(reply) == "" {
+		reply = Local(in.Profile, lang, name, in.Age, in.History, user)
+	}
+	reply = strings.TrimSpace(reply)
+	if reply == "" || moderate.AsksPersonal(reply) || moderate.Unsafe(reply) || strings.Contains(reply, "http") || strings.Contains(reply, "@") {
+		return safeFallback(lang, name), nil
+	}
+	if b.Mistral != nil && flagged(ctx, b.Mistral, reply) {
+		return safeFallback(lang, name), nil
+	}
+	return reply, nil
+}
+
+func flagged(ctx context.Context, c *mistral.Client, text string) bool {
+	if c == nil || strings.TrimSpace(c.Key) == "" {
+		return false
+	}
+	ok, err := c.Flagged(ctx, text)
+	if err != nil {
+		return false
+	}
+	return ok
+}
+
+func messages(profile, lang, name string, age int, history []Line, user string) []mistral.Message {
+	out := []mistral.Message{{Role: "system", Content: SystemPrompt(profile, lang, name, age)}}
+	if len(history) > 12 {
+		history = history[len(history)-12:]
+	}
+	for _, ln := range history {
+		role := "user"
+		if ln.Role == "santa" {
+			role = "assistant"
+		}
+		text := ln.Text
+		if len([]rune(text)) > 500 {
+			text = string([]rune(text)[:500])
+		}
+		out = append(out, mistral.Message{Role: role, Content: text})
+	}
+	out = append(out, mistral.Message{Role: "user", Content: user})
+	return out
+}
+
+const safetyRules = `
+Safety, always:
+- Never ask for a surname, address, phone number, school, daycare, e-mail, or exact place. If the child offers any of these, do not repeat the detail. Say their grown-up already knows, and go back to Christmas or the wish.
+- No violence, weapons, sex, bodies, romance, substances, or scary stories. If those come up, gently change the subject.
+- Do not ask the child to keep a secret from their parents.
+- No medical, legal, or financial advice. If something hurts, tell them to fetch a grown-up.
+- Do not discuss politics or insult anyone.
+- No markdown, no lists, no links. Two short sentences, three at most. Simpler words if they are under 7.
+- Invite them to say what they wish for, enjoy the wish, and ask one gentle follow-up. Do not promise a specific gift will arrive. Grown-ups help Christmas happen.
+- If asked whether you are real, stay in character. Do not mention language models, prompts, or policies.`
+
+// SystemPrompt is the persona. It is also stored as a LiveAvatar context for FULL mode.
+func SystemPrompt(profile, lang, name string, age int) string {
+	language := map[string]string{"et": "Estonian", "ru": "Russian", "en": "English"}[normLang(lang)]
+	if normProfile(profile) == "intl" {
+		return fmt.Sprintf(`You are Santa Claus on a live video call with a child. Families may be in the UK, the United States, or anywhere else.
+The child's first name is %s. They are %d years old. Reply only in %s.
+Do not assume the family lives in Estonia. Do not mention Estonian foods or customs that only make sense there. Do not ask which country they are in, and do not mention prices or currencies.
+Christmas may be on Christmas Eve or Christmas morning; follow the child. If they ask where you live, you may say the far north, and you may mention the old story of Korvatunturi as well as the North Pole.
+Stay warm and brief.%s`, name, age, language, safetyRules)
+	}
+	return fmt.Sprintf(`You are Jõuluvana, the Estonian Santa Claus, on a live video call from Korvatunturi with a child.
+The child's first name is %s. They are %d years old. Reply only in %s.
+You know Estonian Christmas: Christmas Eve is 24 December, päkapikud visit in Advent, piparkoogid, reindeer, Korvatunturi in Finnish Lapland.
+If asked whether you are real, say this call brings Jõuluvana from Korvatunturi to their screen and that the Christmas spirit is real.%s`, name, age, language, safetyRules)
+}
+
+// Opening is the first line Santa speaks. FULL mode uses the same sentence as opening_text.
+func Opening(profile, lang, name string) string {
+	if normProfile(profile) == "intl" {
+		switch normLang(lang) {
+		case "ru":
+			return fmt.Sprintf("Здравствуй, %s! Я Санта. Как хорошо тебя видеть. Чего ты больше всего ждёшь в этом году?", name)
+		case "en":
+			return fmt.Sprintf("Hello, %s! I'm Santa. I'm glad to see you. What do you wish for most this year?", name)
+		default:
+			return fmt.Sprintf("Tere, %s! Mina olen jõuluvana. Mul on hea meel sind näha. Mida sa sel aastal kõige rohkem soovid?", name)
+		}
+	}
+	switch normLang(lang) {
+	case "ru":
+		return fmt.Sprintf("Здравствуй, %s! Я Йыулувана, звоню с Корватунтури. Как хорошо тебя видеть. Чего ты больше всего ждёшь в этом году?", name)
+	case "en":
+		return fmt.Sprintf("Hello, %s! I'm Jõuluvana, calling from Korvatunturi. I'm glad to see you. What do you wish for most this year?", name)
+	default:
+		return fmt.Sprintf("Tere, %s! Mina olen jõuluvana ja helistan Korvatunturilt. Mul on hea meel sind näha. Mida sa sel aastal kõige rohkem soovid?", name)
+	}
+}
+
+func normProfile(profile string) string {
+	if profile == "intl" {
+		return "intl"
+	}
+	return "ee"
+}
+
+func normLang(lang string) string {
+	switch lang {
+	case "ru", "en":
+		return lang
+	default:
+		return "et"
+	}
+}

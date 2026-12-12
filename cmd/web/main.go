@@ -1,0 +1,43 @@
+package main
+
+import (
+	"log"
+	"net/http"
+	"time"
+
+	"github.com/predictivelabsai/jouluvana-tv/internal/call"
+	"github.com/predictivelabsai/jouluvana-tv/internal/config"
+	"github.com/predictivelabsai/jouluvana-tv/internal/gifts"
+	"github.com/predictivelabsai/jouluvana-tv/internal/jutusta"
+	"github.com/predictivelabsai/jouluvana-tv/internal/liveavatar"
+	"github.com/predictivelabsai/jouluvana-tv/internal/mistral"
+	"github.com/predictivelabsai/jouluvana-tv/internal/santa"
+	"github.com/predictivelabsai/jouluvana-tv/internal/store"
+	"github.com/predictivelabsai/jouluvana-tv/internal/web"
+)
+
+func main() {
+	cfg := config.Load()
+	st, err := store.Open(cfg.Database, cfg.DataDir)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer st.Close()
+	brain := santa.Brain{Mistral: &mistral.Client{
+		Key: cfg.MistralKey, Base: cfg.MistralURL, Model: cfg.MistralModel, ModerationModel: cfg.ModerationModel,
+	}}
+	calls := call.New(st, cfg, brain, gifts.New(cfg.GiftProvider, cfg.GiftTemplate), &liveavatar.Client{
+		Key: cfg.LiveAvatarKey, Base: cfg.LiveAvatarURL,
+	}, &jutusta.Client{Key: cfg.JutustaKey, Base: cfg.JutustaURL, Voice: cfg.JutustaVoice})
+	srv, err := web.New(st, cfg, calls)
+	if err != nil {
+		log.Fatal(err)
+	}
+	addr := cfg.Host + ":" + cfg.Port
+	log.Printf("jouluvana listening on %s", addr)
+	server := &http.Server{
+		Addr: addr, Handler: srv.Handler(),
+		ReadHeaderTimeout: 10 * time.Second,
+	}
+	log.Fatal(server.ListenAndServe())
+}
