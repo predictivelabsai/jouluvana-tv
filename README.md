@@ -62,6 +62,14 @@ Register with email and password, or request a magic link when SMTP is set. In d
 
 Delete one child, or delete the whole account. Download a text export from the desk.
 
+## Child view and parents' area
+
+The child view is Santa and a call button. Children never sign in and see no parent content. A parent signs in once per device (a year); that only lets the device place calls. The parents' area (`/{lang}/parents`: children, call history with transcripts, wishes with gift ideas, settings) needs a fresh password or Google sign-in, stays open for 30 idle minutes, and locks again whenever the child view is opened. Every parent route and action is checked on the server: page loads redirect, other requests get 401.
+
+## Google sign-in
+
+Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` to show "Continue with Google" on sign-in and sign-up. Create an OAuth client of type *Web application* and add each domain's callback as an authorized redirect URI: `https://jouluvana.tv/auth/google/callback`, `https://www.jouluvana.tv/auth/google/callback`, `https://talktosanta.tv/auth/google/callback`, `https://www.talktosanta.tv/auth/google/callback`. No JavaScript origins are needed (server-side code flow with PKCE). A Google sign-in never merges into an existing password account on its own; connect Google from Settings while signed in.
+
 Limits: `MAX_CALL_SECONDS` (default 300, and 60 while sandboxed), `MAX_CALLS_PER_CHILD_PER_DAY`, `GLOBAL_DAILY_MINUTES`, `MAX_CONCURRENT_CALLS`. The day boundary is Europe/Tallinn.
 
 ## Environment

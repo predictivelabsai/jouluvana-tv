@@ -1,0 +1,256 @@
+{{define "ptop"}}
+<header class="ptop">
+  <div>
+    <p class="kicker">{{.D.P.Area}}</p>
+    <h1>{{.D.P.Hello}}! 👋</h1>
+    <p class="sub who2">{{.Email}}</p>
+  </div>
+  <a class="tosanta" href="/{{.Lang}}/"><span aria-hidden="true">🎅</span> {{.D.P.BackToSanta}}</a>
+</header>
+{{if .FormError}}<p class="error" role="alert">{{.FormError}}</p>{{end}}
+{{end}}
+
+{{define "ptabs"}}
+<nav class="ptabs" aria-label="{{.D.P.Area}}">
+  <a href="/{{.Lang}}/parents"{{if eq .Par.Tab "kids"}} aria-current="page"{{end}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>{{.D.P.TabKids}}</span></a>
+  <a href="/{{.Lang}}/parents/calls"{{if eq .Par.Tab "calls"}} aria-current="page"{{end}}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>{{.D.P.TabCalls}}</span></a>
+  <a href="/{{.Lang}}/parents/gifts"{{if eq .Par.Tab "gifts"}} aria-current="page"{{end}}><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span>{{.D.P.TabGifts}}</span></a>
+  <a href="/{{.Lang}}/parents/settings"{{if eq .Par.Tab "settings"}} aria-current="page"{{end}}><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>{{.D.P.TabSettings}}</span></a>
+</nav>
+{{end}}
+
+{{define "avatar"}}<span class="av" style="--h:{{.Hue}}" aria-hidden="true">{{.Emoji}}</span>{{end}}
+
+{{define "parentgate"}}{{template "head" .}}
+<div class="pwrap gate">
+  <section class="card gatecard">
+    <p class="kicker">{{.D.P.AreaShort}}</p>
+    <h1>{{.D.P.Area}}</h1>
+    <p class="lead">{{.D.P.GateLead}}</p>
+    <p class="kidsnote">🎅 {{.D.P.KidsNote}}</p>
+    {{if .GoogleOn}}{{template "gbtn" (gbtnArgs .Lang "" .D.P.GoogleBtn)}}<p class="or"><span>{{.D.P.Or}}</span></p>{{end}}
+    <div class="gateactions">
+      <a class="seal" href="/{{.Lang}}/account/login">{{.D.P.GateSignIn}}</a>
+      <a class="ghost" href="/{{.Lang}}/account/register">{{.D.P.GateCreate}}</a>
+    </div>
+  </section>
+  <section class="steps">
+    <h2>{{.D.StepsTitle}}</h2>
+    <ol>{{range .D.Steps}}<li><h3>{{.Title}}</h3><p>{{.Text}}</p></li>{{end}}</ol>
+  </section>
+  <section class="trust">{{range .D.Trust}}<article><h3>{{.Title}}</h3><p>{{.Text}}</p></article>{{end}}</section>
+</div>
+{{template "foot" .}}{{end}}
+
+{{define "unlock"}}{{template "head" .}}
+<div class="pwrap gate">
+  <section class="card gatecard">
+    <p class="kicker">{{.D.P.AreaShort}}</p>
+    <h1>🔒 {{.D.P.UnlockTitle}}</h1>
+    <p class="lead">{{.D.P.UnlockLead}}</p>
+    {{if .FormError}}<p class="error" role="alert">{{.FormError}}</p>{{end}}
+    <form method="post" action="/{{.Lang}}/parents/unlock">
+      <input type="hidden" name="csrf" value="{{.CSRF}}">
+      <input type="hidden" name="next" value="{{.Par.Next}}">
+      <label>{{.D.Password}}<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="seal" type="submit">{{.D.P.UnlockBtn}}</button>
+    </form>
+    {{if .GoogleOn}}<p class="or"><span>{{.D.P.Or}}</span></p>{{template "gbtn" (gbtnArgs .Lang "unlock" .D.P.GoogleBtn)}}{{end}}
+    <p><a class="ghost" href="/{{.Lang}}/">🎅 {{.D.P.BackToSanta}}</a></p>
+  </section>
+</div>
+{{template "foot" .}}{{end}}
+
+{{define "pkids"}}{{template "head" .}}
+<div class="pwrap">
+{{template "ptop" .}}
+<section class="stats" aria-label="{{.D.P.ChildrenTitle}}">
+  <div><b>{{.Par.Stats.Kids}}</b><span>{{.D.P.StatKids}}</span></div>
+  <div><b>{{.Par.Stats.Calls}}</b><span>{{.D.P.StatCalls}}</span></div>
+  <div><b>{{.Par.Stats.Wishes}}</b><span>{{.D.P.StatWishes}}</span></div>
+  <div><b>{{.Par.Stats.Minutes}}</b><span>{{.D.P.StatMinutes}}</span></div>
+</section>
+<h2 class="ph2">{{.D.P.ChildrenTitle}}</h2>
+{{if not .Par.Kids}}<p class="empty">{{.D.P.AddFirst}}</p>{{end}}
+<div class="kgrid">
+{{range .Par.Kids}}
+  <article class="kcard">
+    <div class="khead">{{template "avatar" .}}<div><h3>{{.Child.FirstName}}</h3><p class="sub">{{.Child.Age}} · {{.Child.Language}}</p></div></div>
+    <p class="chips"><span class="chip {{if .Child.ConsentAt}}ok{{else}}warn{{end}}">{{if .Child.ConsentAt}}✓ {{$.D.P.ConsentOK}}{{else}}! {{$.D.P.ConsentNo}}{{end}}</span></p>
+    <p class="sub">{{if .LastCall}}{{$.D.P.LastCall}}: {{.LastCall}}{{else}}{{$.D.P.NeverCalled}}{{end}}</p>
+    <p class="sub">{{.NumCalls}} {{$.D.P.StatCalls}} · {{.NumWishes}} {{$.D.P.StatWishes}}</p>
+    <p class="kact"><a class="btn" href="/{{$.Lang}}/parents/child/{{.Child.ID}}">{{$.D.P.EditBtn}}</a></p>
+  </article>
+{{end}}
+</div>
+<form method="post" action="/{{.Lang}}/parents/child" class="card addkid">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <h2>{{.D.AddChild}}</h2>
+  <div class="frow">
+    <label>{{.D.Name}}<input name="name" required maxlength="40" autocomplete="off"></label>
+    <label>{{.D.Age}}<input name="age" type="number" inputmode="numeric" min="1" max="14" required></label>
+  </div>
+  <label>{{.D.LanguageWord}}
+    <select name="language">
+      <option value="et"{{if eq .Lang "et"}} selected{{end}}>Eesti</option>
+      <option value="ru"{{if eq .Lang "ru"}} selected{{end}}>Русский</option>
+      <option value="en"{{if eq .Lang "en"}} selected{{end}}>English</option>
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" name="consent" value="yes" required> {{.D.ConsentText}}</label>
+  <button class="seal" type="submit">{{.D.AddChild}}</button>
+</form>
+</div>
+{{template "ptabs" .}}
+{{template "foot" .}}{{end}}
+
+{{define "pcalls"}}{{template "head" .}}
+<div class="pwrap">
+{{template "ptop" .}}
+<h2 class="ph2">{{.D.P.CallsTitle}}</h2>
+<p class="sub">{{.D.P.CallsLead}}</p>
+{{if not .Par.Calls}}<p class="empty">{{.D.P.NoCalls}}</p>{{end}}
+<ul class="clist">
+{{range .Par.Calls}}
+  <li class="crow">
+    {{template "avatar" .}}
+    <div class="cbody">
+      <p class="who"><b>{{.ChildName}}</b> <span class="sub">{{.When}}</span></p>
+      {{if .Preview}}<p class="quote">“{{.Preview}}”</p>{{end}}
+      <p class="chips"><span class="chip">⏱ {{.Duration}}</span><span class="chip">{{.Lang}}</span><span class="chip">💬 {{.Lines}}</span></p>
+    </div>
+    <a class="btn" href="/{{$.Lang}}/parents/call/{{.ID}}">{{$.D.P.ReadTranscript}}</a>
+  </li>
+{{end}}
+</ul>
+</div>
+{{template "ptabs" .}}
+{{template "foot" .}}{{end}}
+
+{{define "pgifts"}}{{template "head" .}}
+<div class="pwrap">
+{{template "ptop" .}}
+<h2 class="ph2">{{.D.P.GiftsTitle}}</h2>
+<p class="sub">{{.D.P.GiftsLead}}</p>
+{{if not .Par.Kids}}<p class="empty">{{.D.P.NoWishes}}</p>{{end}}
+{{range .Par.Kids}}
+<section class="card wishcard">
+  <div class="khead">{{template "avatar" .}}<div><h3>{{.Child.FirstName}}</h3><p class="sub">{{.Child.Age}}</p></div></div>
+  {{if not .Wishes}}<p class="empty">{{$.D.P.NoWishes}}</p>{{end}}
+  {{range .Wishes}}
+  <article class="wish">
+    <p class="wishtext">🎁 {{.Wish.Body}}</p>
+    {{if not .Gifts}}<p class="sub">{{$.D.P.NoGifts}}</p>{{end}}
+    <ul class="gifts">{{range .Gifts}}
+      <li><div><b>{{.Title}}</b><span class="sub">{{.Reason}}</span></div><a class="buy" href="{{.URL}}" target="_blank" rel="noopener noreferrer nofollow sponsored">{{$.D.P.BuyBtn}} ↗</a></li>
+    {{end}}</ul>
+  </article>
+  {{end}}
+</section>
+{{end}}
+<p class="sub note">{{.D.P.GiftNote}}</p>
+<section class="card">
+  <h2>{{.D.P.LettersTitle}}</h2>
+  {{if not .Par.Letters}}<p class="empty">{{.D.P.NoLetters}}</p>{{end}}
+  {{range .Par.Letters}}<p class="letterline"><b>{{.ChildName}}</b> {{.Body}}</p>{{end}}
+</section>
+</div>
+{{template "ptabs" .}}
+{{template "foot" .}}{{end}}
+
+{{define "psettings"}}{{template "head" .}}
+<div class="pwrap">
+{{template "ptop" .}}
+<h2 class="ph2">{{.D.P.SettingsTitle}}</h2>
+<section class="card">
+  <h3>{{.D.P.SignInMethods}}</h3>
+  <p class="sub">{{.D.P.SignedInAs}} <b>{{.Email}}</b></p>
+  <ul class="methods">
+    <li><span>🔑 {{.D.Password}}</span><span class="chip {{if .Par.HasPassword}}ok{{else}}warn{{end}}">{{if .Par.HasPassword}}{{.D.P.PasswordSet}}{{else}}{{.D.P.PasswordNone}}{{end}}</span></li>
+    {{if or .GoogleOn .Par.GoogleLinked}}<li><span>Google</span>{{if .Par.GoogleLinked}}<span class="chip ok">✓ {{.D.P.Connected}}</span>{{else}}{{template "gbtn" (gbtnArgs .Lang "link" .D.P.ConnectGoogle)}}{{end}}</li>{{end}}
+  </ul>
+</section>
+<section class="card">
+  <h3>🔒 {{.D.P.LockBtn}}</h3>
+  <p class="sub">{{.D.P.LockNote}}</p>
+  <form method="post" action="/{{.Lang}}/parents/lock" class="inl"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn" type="submit">{{.D.P.LockBtn}}</button></form>
+  <form method="post" action="/{{.Lang}}/account/logout" class="inl"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn" type="submit">{{.D.Logout}}</button></form>
+</section>
+<section class="card">
+  <h3>{{.D.P.DataTitle}}</h3>
+  <p><a class="btn" href="/{{.Lang}}/parents/export">{{.D.Export}}</a></p>
+</section>
+<form method="post" action="/{{.Lang}}/parents/delete" class="card danger">
+  <h3>{{.D.P.DangerTitle}}</h3>
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <label class="check"><input type="checkbox" name="confirm" value="yes" required> {{.D.DeleteConfirm}}</label>
+  <button class="btn dbtn" type="submit">{{.D.DeleteAll}}</button>
+</form>
+</div>
+{{template "ptabs" .}}
+{{template "foot" .}}{{end}}
+
+{{define "pchild"}}{{template "head" .}}
+<div class="pwrap">
+<p><a class="backlink" href="/{{.Lang}}/parents">{{.D.P.Back}}</a></p>
+{{if .FormError}}<p class="error" role="alert">{{.FormError}}</p>{{end}}
+{{with .Par.Kid}}
+<section class="card">
+  <div class="khead">{{template "avatar" .}}<div><h2>{{.Child.FirstName}}</h2><p class="sub">{{$.D.P.EditChild}}</p></div></div>
+  <form method="post" action="/{{$.Lang}}/parents/child/{{.Child.ID}}/edit">
+    <input type="hidden" name="csrf" value="{{$.CSRF}}">
+    <div class="frow">
+      <label>{{$.D.Name}}<input name="name" required maxlength="40" value="{{.Child.FirstName}}"></label>
+      <label>{{$.D.Age}}<input name="age" type="number" inputmode="numeric" min="1" max="14" required value="{{.Child.Age}}"></label>
+    </div>
+    <label>{{$.D.LanguageWord}}
+      <select name="language">
+        <option value="et"{{if eq .Child.Language "et"}} selected{{end}}>Eesti</option>
+        <option value="ru"{{if eq .Child.Language "ru"}} selected{{end}}>Русский</option>
+        <option value="en"{{if eq .Child.Language "en"}} selected{{end}}>English</option>
+      </select>
+    </label>
+    <button class="seal" type="submit">{{$.D.P.SaveBtn}}</button>
+  </form>
+  <p class="chips"><span class="chip {{if .Child.ConsentAt}}ok{{else}}warn{{end}}">{{if .Child.ConsentAt}}✓ {{$.D.P.ConsentOK}}{{else}}! {{$.D.P.ConsentNo}}{{end}}</span></p>
+  {{if not .Child.ConsentAt}}
+  <form method="post" action="/{{$.Lang}}/parents/child/{{.Child.ID}}/consent">
+    <input type="hidden" name="csrf" value="{{$.CSRF}}">
+    <label class="check"><input type="checkbox" name="consent" value="yes" required> {{$.D.ConsentText}}</label>
+    <button class="btn" type="submit">{{$.D.ConsentSave}}</button>
+  </form>
+  {{end}}
+</section>
+<section class="card">
+  <h3>{{$.D.P.ChildCalls}}</h3>
+  {{if not .Calls}}<p class="empty">{{$.D.P.NoCalls}}</p>{{end}}
+  <ul class="clist">{{range .Calls}}<li class="crow"><div class="cbody"><p class="who"><b>{{.When}}</b> <span class="sub">⏱ {{.Duration}}</span></p>{{if .Preview}}<p class="quote">“{{.Preview}}”</p>{{end}}</div><a class="btn" href="/{{$.Lang}}/parents/call/{{.ID}}">{{$.D.P.ReadTranscript}}</a></li>{{end}}</ul>
+</section>
+<section class="card">
+  <h3>{{$.D.Wishes}}</h3>
+  {{if not .Wishes}}<p class="empty">{{$.D.P.NoWishes}}</p>{{end}}
+  {{range .Wishes}}<article class="wish"><p class="wishtext">🎁 {{.Wish.Body}}</p>
+    <ul class="gifts">{{range .Gifts}}<li><div><b>{{.Title}}</b><span class="sub">{{.Reason}}</span></div><a class="buy" href="{{.URL}}" target="_blank" rel="noopener noreferrer nofollow sponsored">{{$.D.P.BuyBtn}} ↗</a></li>{{end}}</ul></article>{{end}}
+</section>
+<form method="post" action="/{{$.Lang}}/parents/child/{{.Child.ID}}/delete" class="card danger">
+  <input type="hidden" name="csrf" value="{{$.CSRF}}">
+  <button class="btn dbtn" type="submit">{{$.D.DeleteChild}}</button>
+</form>
+{{end}}
+</div>
+{{template "ptabs" .}}
+{{template "foot" .}}{{end}}
+
+{{define "ptranscript"}}{{template "head" .}}
+<div class="pwrap">
+<p><a class="backlink" href="/{{.Lang}}/parents/calls">{{.D.P.BackCalls}}</a></p>
+<section class="card">
+  <div class="khead">{{template "avatar" .Par.Kid}}<div><h2>{{.D.TranscriptTitle}}</h2><p class="sub">{{.Transcript.ChildName}} · {{.Transcript.When}}{{with index .Par.Calls 0}} · ⏱ {{.Duration}}{{end}}</p></div></div>
+  {{if not .Transcript.Lines}}<p class="empty">{{.D.P.NoLines}}</p>{{end}}
+  <ol class="chat">
+    {{range .Transcript.Lines}}<li class="{{.Role}}"><span>{{if eq .Role "santa"}}{{$.D.SantaName}}{{else}}{{$.Transcript.ChildName}}{{end}}</span>{{.Body}}</li>{{end}}
+  </ol>
+</section>
+</div>
+{{template "ptabs" .}}
+{{template "foot" .}}{{end}}

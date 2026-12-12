@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body class="{{.BodyClass}}">
-{{if .BodyClass}}<canvas id="snow" aria-hidden="true"></canvas>{{end}}
+{{if .Kid}}<canvas id="snow" aria-hidden="true"></canvas>{{end}}
 <a class="skip" href="#content">{{.D.Skip}}</a>
 <header class="top">
   <a class="brand" href="/{{.Lang}}/"><span class="star" aria-hidden="true">✶</span> {{.Wordmark}}</a>
@@ -28,14 +28,16 @@
     <summary aria-label="{{.D.Menu}}"><span class="bars" aria-hidden="true"></span></summary>
     <div class="panel" id="menu-panel">
       <nav>
-        {{range .Nav}}<a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}
+        {{if eq .NavMode "kid"}}<a href="/{{.Lang}}/parents">👪 {{.D.P.Area}}</a>
+        {{else if eq .NavMode "parent"}}{{range .Nav}}<a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}<a href="/{{.Lang}}/">🎅 {{.D.P.BackToSanta}}</a>
+        {{else}}{{range .Nav}}<a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}{{end}}
       </nav>
       <p class="langs">
         <a href="{{.HrefET}}" hreflang="et" lang="et"{{if eq .Lang "et"}} aria-current="true"{{end}}>Eesti</a>
         <a href="{{.HrefRU}}" hreflang="ru" lang="ru"{{if eq .Lang "ru"}} aria-current="true"{{end}}>Русский</a>
         <a href="{{.HrefEN}}" hreflang="en" lang="en"{{if eq .Lang "en"}} aria-current="true"{{end}}>English</a>
       </p>
-      {{if .LoggedIn}}<p class="who">{{.Email}}</p>{{end}}
+      {{if and .LoggedIn (ne .NavMode "kid")}}<p class="who">{{.Email}}</p>{{end}}
     </div>
   </details>
 </header>
@@ -49,6 +51,7 @@
   <p>{{.D.FooterPowered}}</p>
   <p><a href="https://jutusta.ee">{{.D.FooterVoice}}</a></p>
   <p><a href="/{{.Lang}}/privacy">{{.D.NavPrivacy}}</a> · Predictive Labs OÜ · {{.Year}}</p>
+  {{if .Kid}}<p class="plink"><a href="/{{.Lang}}/parents">👪 {{.D.P.Area}}</a></p>{{end}}
 </footer>
 <script src="/static/site.js"></script>
 </body>
@@ -69,20 +72,8 @@
       {{if .Kids}}{{with index .Kids 0}}<p class="ask"><span class="face sm" style="--h:{{.Hue}}">{{.Emoji}}</span> {{.Name}}</p>{{end}}{{end}}
       <a class="callbtn" href="{{.SantaHref}}" data-hoho><span class="ph" aria-hidden="true">📞</span><span>{{.D.CallSanta}}</span></a>
     {{end}}
-    <a class="parentchip" href="#parents">👪 {{.D.ParentArea}} ↓</a>
   </div>
 </section>
-<div class="below" id="parents"><div class="wrap">
-<section class="steps">
-  <h2>{{.D.StepsTitle}}</h2>
-  <ol>
-    {{range .D.Steps}}<li><h3>{{.Title}}</h3><p>{{.Text}}</p></li>{{end}}
-  </ol>
-</section>
-<section class="trust">
-  {{range .D.Trust}}<article><h3>{{.Title}}</h3><p>{{.Text}}</p></article>{{end}}
-</section>
-</div></div>
 {{template "foot" .}}{{end}}
 
 {{define "article"}}{{template "head" .}}
@@ -134,6 +125,8 @@
 </article>
 {{template "foot" .}}{{end}}
 
+{{define "gbtn"}}<a class="gbtn" href="/auth/google/start?lang={{.Lang}}{{if .Mode}}&amp;mode={{.Mode}}{{end}}"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>{{.Label}}</span></a>{{end}}
+
 {{define "auth"}}{{template "head" .}}
 <article class="sheet narrow">
   {{if eq .AuthMode "register"}}
@@ -148,6 +141,7 @@
   {{end}}
   {{if .FormError}}<p class="error" role="alert">{{.FormError}}</p>{{end}}
   {{if .DevLink}}<p class="devlink"><a href="{{.DevLink}}">{{.DevLink}}</a></p>{{end}}
+  {{if and .GoogleOn (ne .AuthMode "magic")}}{{template "gbtn" (gbtnArgs .Lang "" .D.P.GoogleBtn)}}<p class="or"><span>{{.D.P.Or}}</span></p>{{end}}
   {{if ne .AuthMode "magic"}}
   <form method="post">
     <input type="hidden" name="csrf" value="{{.CSRF}}">
@@ -165,73 +159,6 @@
   <p class="switch">
     {{if eq .AuthMode "register"}}<a href="/{{.Lang}}/account/login">{{.D.HaveAccount}}</a>{{else}}<a href="/{{.Lang}}/account/register">{{.D.NeedAccount}}</a>{{end}}
   </p>
-</article>
-{{template "foot" .}}{{end}}
-
-{{define "dash"}}{{template "head" .}}
-<article class="sheet" id="dashboard">
-  <h1>{{.D.DashTitle}}</h1>
-  <p class="lead">{{.D.DashLead}}</p>
-  {{if .FormError}}<p class="error" role="alert">{{.FormError}}</p>{{end}}
-  <form method="post" action="/{{.Lang}}/account/child" class="card">
-    <input type="hidden" name="csrf" value="{{.CSRF}}">
-    <h2>{{.D.AddChild}}</h2>
-    <label>{{.D.Name}}<input name="name" required maxlength="40"></label>
-    <label>{{.D.Age}}<input name="age" type="number" min="1" max="14" required></label>
-    <label>{{.D.LanguageWord}}
-      <select name="language">
-        <option value="et"{{if eq .Lang "et"}} selected{{end}}>Eesti</option>
-        <option value="ru"{{if eq .Lang "ru"}} selected{{end}}>Русский</option>
-        <option value="en"{{if eq .Lang "en"}} selected{{end}}>English</option>
-      </select>
-    </label>
-    <label class="check"><input type="checkbox" name="consent" value="yes" required> {{.D.ConsentText}}</label>
-    <button class="seal" type="submit">{{.D.AddChild}}</button>
-  </form>
-  {{range .Dash.Children}}
-  <section class="card child">
-    <h2>{{.Child.FirstName}} · {{.Child.Age}}</h2>
-    {{if .Child.ConsentAt}}
-    <p><a class="seal" href="/{{$.Lang}}/call/{{.Child.ID}}">{{$.D.Start}}</a></p>
-    {{else}}
-    <form method="post" action="/{{$.Lang}}/account/child/{{.Child.ID}}/consent">
-      <input type="hidden" name="csrf" value="{{$.CSRF}}">
-      <label class="check"><input type="checkbox" name="consent" value="yes" required> {{$.D.ConsentText}}</label>
-      <button type="submit">{{$.D.ConsentSave}}</button>
-    </form>
-    {{end}}
-    <h3>{{$.D.Wishes}}</h3>
-    {{if not .Wishes}}<p>—</p>{{end}}
-    {{range .Wishes}}
-    <article class="wish">
-      <p>{{.Wish.Body}}</p>
-      <ul>{{range .Gifts}}<li><a href="{{.URL}}">{{.Title}}</a> <span>{{.Reason}}</span></li>{{end}}</ul>
-    </article>
-    {{end}}
-    <h3>{{$.D.Calls}}</h3>
-    <ul>{{range .Calls}}<li><a href="/{{$.Lang}}/account/call/{{.ID}}">{{.StartedAt}}</a></li>{{end}}</ul>
-    <form method="post" action="/{{$.Lang}}/account/child/{{.Child.ID}}/delete">
-      <input type="hidden" name="csrf" value="{{$.CSRF}}">
-      <button type="submit">{{$.D.DeleteChild}}</button>
-    </form>
-  </section>
-  {{end}}
-  {{if .Dash.Letters}}
-  <section class="card">
-    <h2>{{.D.LetterTitle}}</h2>
-    {{range .Dash.Letters}}<p><strong>{{.ChildName}}</strong> — {{.Body}}</p>{{end}}
-  </section>
-  {{end}}
-  <p><a href="/{{.Lang}}/account/export">{{.D.Export}}</a></p>
-  <form method="post" action="/{{.Lang}}/account/delete" class="danger">
-    <input type="hidden" name="csrf" value="{{.CSRF}}">
-    <label class="check"><input type="checkbox" name="confirm" value="yes" required> {{.D.DeleteConfirm}}</label>
-    <button type="submit">{{.D.DeleteAll}}</button>
-  </form>
-  <form method="post" action="/{{.Lang}}/account/logout">
-    <input type="hidden" name="csrf" value="{{.CSRF}}">
-    <button type="submit">{{.D.Logout}}</button>
-  </form>
 </article>
 {{template "foot" .}}{{end}}
 
@@ -274,17 +201,6 @@
   </aside>
   <form id="end-form" method="post" action="/{{.Lang}}/call/{{.Call.Child.ID}}/end" hidden><input type="hidden" name="csrf" value="{{.CSRF}}"></form>
 </section>
-{{template "foot" .}}{{end}}
-
-{{define "transcript"}}{{template "head" .}}
-<article class="sheet">
-  <h1>{{.D.TranscriptTitle}}</h1>
-  <p class="lead">{{.Transcript.ChildName}} · {{.Transcript.When}}</p>
-  <ol class="lines">
-    {{range .Transcript.Lines}}<li class="{{.Role}}"><span>{{if eq .Role "santa"}}{{$.D.SantaName}}{{else}}{{$.D.You}}{{end}}</span> {{.Body}}</li>{{end}}
-  </ol>
-  <p><a href="/{{.Lang}}/account">{{.D.NavAccount}}</a></p>
-</article>
 {{template "foot" .}}{{end}}
 
 {{define "missing"}}{{template "head" .}}

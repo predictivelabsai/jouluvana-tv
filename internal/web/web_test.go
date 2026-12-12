@@ -18,6 +18,12 @@ import (
 
 func newTest(t *testing.T) *httptest.Server {
 	t.Helper()
+	_, ts := newTestSrv(t)
+	return ts
+}
+
+func newTestSrv(t *testing.T) (*Server, *httptest.Server) {
+	t.Helper()
 	t.Setenv("DOMAIN_DEFAULT_LANG", "jouluvana.tv:et,santa.example:en")
 	t.Setenv("DOMAIN_BRANDS", "jouluvana.tv:ee:Jõuluvana.tv,santa.example:intl:Talk to Santa")
 	t.Setenv("PUBLIC_HOSTS", "jouluvana.tv,www.jouluvana.tv,santa.example,www.santa.example")
@@ -36,7 +42,7 @@ func newTest(t *testing.T) *httptest.Server {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return httptest.NewServer(srv.Handler())
+	return srv, httptest.NewServer(srv.Handler())
 }
 
 func TestHostDefaults(t *testing.T) {
@@ -127,38 +133,188 @@ func TestParentMockCall(t *testing.T) {
 	jar, _ := cookiejar.New(nil)
 	client := &http.Client{Jar: jar}
 	base := ts.URL
-	page := getFollow(t, client, base+"/et/account/register", "jouluvana.tv")
+	h := "jouluvana.tv"
+	page := getFollow(t, client, base+"/et/account/register", h)
 	csrf := csrfOf(t, page)
-	form := url.Values{"csrf": {csrf}, "email": {"parent@example.com"}, "password": {"correcthorsebattery"}, "password2": {"correcthorsebattery"}}
-	post(t, client, base+"/et/account/register", "jouluvana.tv", form)
-	dash := getFollow(t, client, base+"/et/account", "jouluvana.tv")
-	csrf = csrfOf(t, dash)
-	form = url.Values{"csrf": {csrf}, "name": {"Liis"}, "age": {"7"}, "language": {"et"}}
-	post(t, client, base+"/et/account/child", "jouluvana.tv", form)
-	dash = getFollow(t, client, base+"/et/account", "jouluvana.tv")
-	if !strings.Contains(dash, "Liis") {
-		t.Fatal("child missing")
+	post(t, client, base+"/et/account/register", h, url.Values{"csrf": {csrf}, "email": {"parent@example.com"}, "password": {"correcthorsebattery"}, "password2": {"correcthorsebattery"}})
+	dash := getFollow(t, client, base+"/et/parents", h)
+	if !strings.Contains(dash, "parent@example.com") || !strings.Contains(dash, "Vanemad ja eestkostjad") {
+		t.Fatal("dashboard after sign-up")
 	}
 	csrf = csrfOf(t, dash)
-	id := between(dash, `/et/account/child/`, `/consent`)
+	post(t, client, base+"/et/parents/child", h, url.Values{"csrf": {csrf}, "name": {"Liis"}, "age": {"7"}, "language": {"et"}, "consent": {"yes"}})
+	dash = getFollow(t, client, base+"/et/parents", h)
+	if !strings.Contains(dash, "Liis") || !strings.Contains(dash, "Nõusolek antud") {
+		t.Fatal("child missing")
+	}
+	id := between(dash, "/et/parents/child/", "\"")
 	if id == "" {
 		t.Fatal("no child id")
 	}
-	post(t, client, base+"/et/account/child/"+id+"/consent", "jouluvana.tv", url.Values{"csrf": {csrf}, "consent": {"yes"}})
-	callCSRF := csrfOfPage(t, client, base+"/et/call/"+id, "jouluvana.tv")
-	callPage := getFollow(t, client, base+"/et/call/"+id, "jouluvana.tv")
-	if !strings.Contains(callPage, "Liis") || !strings.Contains(callPage, "id=\"call-screen\"") || !strings.Contains(callPage, "id=\"call-btn\"") {
+	// edit
+	child := getFollow(t, client, base+"/et/parents/child/"+id, h)
+	post(t, client, base+"/et/parents/child/"+id+"/edit", h, url.Values{"csrf": {csrfOf(t, child)}, "name": {"Liisu"}, "age": {"8"}, "language": {"et"}})
+	if !strings.Contains(getFollow(t, client, base+"/et/parents/child/"+id, h), "Liisu") {
+		t.Fatal("edit did not save")
+	}
+	callCSRF := csrfOfPage(t, client, base+"/et/call/"+id, h)
+	callPage := getFollow(t, client, base+"/et/call/"+id, h)
+	if !strings.Contains(callPage, "Liisu") || !strings.Contains(callPage, "id=\"call-screen\"") || !strings.Contains(callPage, "id=\"call-btn\"") {
 		t.Fatal("call screen")
 	}
-	post(t, client, base+"/et/call/"+id+"/start", "jouluvana.tv", url.Values{"csrf": {callCSRF}})
-	post(t, client, base+"/et/call/"+id+"/turn", "jouluvana.tv", url.Values{"csrf": {callCSRF}, "text": {"Ma tahan punast jalgratast"}})
-	post(t, client, base+"/et/call/"+id+"/end", "jouluvana.tv", url.Values{"csrf": {callCSRF}})
-	dash = getFollow(t, client, base+"/et/account", "jouluvana.tv")
-	if !strings.Contains(dash, "punast jalgratast") {
-		t.Fatal("wish missing", dash)
+	post(t, client, base+"/et/call/"+id+"/start", h, url.Values{"csrf": {callCSRF}})
+	post(t, client, base+"/et/call/"+id+"/turn", h, url.Values{"csrf": {callCSRF}, "text": {"Ma tahan punast jalgratast"}})
+	post(t, client, base+"/et/call/"+id+"/end", h, url.Values{"csrf": {callCSRF}})
+	// the call page locked parent mode, so open it again with the password
+	unlockTo(t, client, base, h, "/et/parents/gifts", "correcthorsebattery")
+	gifts := getFollow(t, client, base+"/et/parents/gifts", h)
+	if !strings.Contains(gifts, "punast jalgratast") || !strings.Contains(gifts, "https://") || !strings.Contains(gifts, "Osta") {
+		t.Fatal("wish or buy link missing", gifts)
 	}
-	if !strings.Contains(dash, "https://") {
-		t.Fatal("gift link")
+	calls := getFollow(t, client, base+"/et/parents/calls", h)
+	cid := between(calls, "/et/parents/call/", "\"")
+	if cid == "" || !strings.Contains(calls, "Liisu") {
+		t.Fatal("call history missing")
+	}
+	if !strings.Contains(getFollow(t, client, base+"/et/parents/call/"+cid, h), "punast jalgratast") {
+		t.Fatal("transcript missing")
+	}
+}
+
+func unlockTo(t *testing.T, c *http.Client, base, host, next, pw string) {
+	t.Helper()
+	page := getFollow(t, c, base+next, host)
+	if strings.Contains(page, "name=\"password\"") {
+		post(t, c, base+"/et/parents/unlock", host, url.Values{"csrf": {csrfOf(t, page)}, "next": {next}, "password": {pw}})
+	}
+}
+
+func rawStatus(t *testing.T, method, raw, host string, jar http.CookieJar, form url.Values) (int, string) {
+	t.Helper()
+	var body io.Reader
+	if form != nil {
+		body = strings.NewReader(form.Encode())
+	}
+	req, _ := http.NewRequest(method, raw, body)
+	req.Host = host
+	if form != nil {
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	}
+	cl := &http.Client{Jar: jar, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	res, err := cl.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	return res.StatusCode, res.Header.Get("Location")
+}
+
+func TestParentRoutesAreGuarded(t *testing.T) {
+	ts := newTest(t)
+	defer ts.Close()
+	h := "jouluvana.tv"
+	for _, p := range []string{"/et/parents/calls", "/et/parents/gifts", "/et/parents/settings", "/et/parents/export", "/et/parents/child/abc", "/et/parents/call/abc", "/en/parents/calls", "/ru/parents/gifts"} {
+		code, loc := rawStatus(t, http.MethodGet, ts.URL+p, h, nil, nil)
+		if code != http.StatusFound || !strings.Contains(loc, "/parents") || strings.HasPrefix(loc, p) && !strings.Contains(loc, "?") {
+			t.Fatalf("GET %s → %d %s", p, code, loc)
+		}
+	}
+	for _, p := range []string{"/et/parents/child", "/et/parents/child/abc/edit", "/et/parents/child/abc/delete", "/et/parents/child/abc/consent", "/et/parents/delete", "/et/parents/lock"} {
+		code, _ := rawStatus(t, http.MethodPost, ts.URL+p, h, nil, url.Values{"name": {"x"}})
+		if code != http.StatusUnauthorized {
+			t.Fatalf("POST %s → %d", p, code)
+		}
+	}
+	for _, p := range []string{"/api/calls/abc/live"} {
+		if code, _ := rawStatus(t, http.MethodGet, ts.URL+p, h, nil, nil); code != http.StatusUnauthorized {
+			t.Fatalf("GET %s → %d", p, code)
+		}
+	}
+	for _, p := range []string{"/api/calls/abc/turn", "/api/calls/abc/end"} {
+		if code, _ := rawStatus(t, http.MethodPost, ts.URL+p, h, nil, url.Values{"text": {"hi"}}); code != http.StatusUnauthorized {
+			t.Fatalf("POST %s → %d", p, code)
+		}
+	}
+	if code, loc := rawStatus(t, http.MethodGet, ts.URL+"/et/call/abc", h, nil, nil); code != http.StatusFound || !strings.Contains(loc, "/account/login") {
+		t.Fatalf("call page open: %d %s", code, loc)
+	}
+	if code, loc := rawStatus(t, http.MethodGet, ts.URL+"/et/account", h, nil, nil); code != http.StatusFound || loc != "/et/parents" {
+		t.Fatalf("/account → %d %s", code, loc)
+	}
+	// the entry page is public but shows only the sign-in gate
+	gate := get(t, ts, h, "/et/parents")
+	if !strings.Contains(gate, "Vanemad ja eestkostjad") || strings.Contains(gate, "Tere,") || strings.Contains(gate, "ptabs") {
+		t.Fatal("gate leaked or missing")
+	}
+	// a made-up session or unlock cookie opens nothing
+	jar, _ := cookiejar.New(nil)
+	u, _ := url.Parse(ts.URL)
+	jar.SetCookies(u, []*http.Cookie{{Name: "jv_session", Value: "deadbeef"}, {Name: "jv_unlock", Value: "deadbeef"}})
+	if code, _ := rawStatus(t, http.MethodGet, ts.URL+"/et/parents/calls", h, jar, nil); code != http.StatusFound {
+		t.Fatalf("forged cookies → %d", code)
+	}
+}
+
+func TestDeviceSessionIsNotParentMode(t *testing.T) {
+	ts := newTest(t)
+	defer ts.Close()
+	jar, _ := cookiejar.New(nil)
+	client := &http.Client{Jar: jar}
+	base, h, pw := ts.URL, "jouluvana.tv", "correcthorsebattery"
+	csrf := csrfOfPage(t, client, base+"/et/account/register", h)
+	post(t, client, base+"/et/account/register", h, url.Values{"csrf": {csrf}, "email": {"mum@example.com"}, "password": {pw}, "password2": {pw}})
+	dash := getFollow(t, client, base+"/et/parents", h)
+	post(t, client, base+"/et/parents/child", h, url.Values{"csrf": {csrfOf(t, dash)}, "name": {"Mari"}, "age": {"5"}, "language": {"et"}, "consent": {"yes"}})
+	kids := getFollow(t, client, base+"/et/parents", h)
+	// the child's home screen: Santa and the child, nothing from the parent area
+	home := getFollow(t, client, base+"/et/", h)
+	for _, bad := range []string{"mum@example.com", "class=\"below\"", "parentchip", "ptabs", "Kõneajalugu", "/parents/calls"} {
+		if strings.Contains(home, bad) {
+			t.Fatalf("child view shows %q", bad)
+		}
+	}
+	if !strings.Contains(home, "santa-card") || !strings.Contains(home, "callbtn") {
+		t.Fatal("child view lost Santa")
+	}
+	// the home visit locked parent mode: the device still calls, but cannot read
+	if code, loc := rawStatus(t, http.MethodGet, base+"/et/parents/calls", h, jar, nil); code != http.StatusFound || !strings.Contains(loc, "/et/parents") {
+		t.Fatalf("locked calls → %d %s", code, loc)
+	}
+	locked := getFollow(t, client, base+"/et/parents", h)
+	if !strings.Contains(locked, "name=\"password\"") || strings.Contains(locked, "ptabs") || strings.Contains(locked, "Mari") {
+		t.Fatal("locked entry should be the password prompt only")
+	}
+	if code, _ := rawStatus(t, http.MethodPost, base+"/et/parents/delete", h, jar, url.Values{"confirm": {"yes"}, "csrf": {csrfOf(t, locked)}}); code != http.StatusUnauthorized {
+		t.Fatalf("locked delete → %d", code)
+	}
+	id := between(kids, "/et/parents/child/", "\"")
+	if code, _ := rawStatus(t, http.MethodGet, base+"/et/call/"+id, h, jar, nil); code != http.StatusOK {
+		t.Fatalf("child call page while locked → %d", code)
+	}
+	// wrong password stays locked, right password opens
+	req, _ := http.NewRequest(http.MethodPost, base+"/et/parents/unlock", strings.NewReader(url.Values{"csrf": {csrfOf(t, locked)}, "password": {"nope-nope-nope"}}.Encode()))
+	req.Host = h
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	res, err := client.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	res.Body.Close()
+	if res.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("wrong password → %d", res.StatusCode)
+	}
+	post(t, client, base+"/et/parents/unlock", h, url.Values{"csrf": {csrfOf(t, locked)}, "password": {pw}, "next": {"/et/parents/calls"}})
+	if code, _ := rawStatus(t, http.MethodGet, base+"/et/parents/calls", h, jar, nil); code != http.StatusOK {
+		t.Fatalf("unlocked calls → %d", code)
+	}
+	// lock button
+	post(t, client, base+"/et/parents/lock", h, url.Values{"csrf": {csrf}})
+	if code, _ := rawStatus(t, http.MethodGet, base+"/et/parents/calls", h, jar, nil); code != http.StatusFound {
+		t.Fatalf("after lock → %d", code)
+	}
+	// children cannot sign in: no child credentials exist, and a child id is no session
+	if code, _ := rawStatus(t, http.MethodGet, base+"/et/parents/child/"+id, h, nil, nil); code != http.StatusFound {
+		t.Fatalf("child id as visitor → %d", code)
 	}
 }
 
