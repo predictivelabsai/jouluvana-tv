@@ -136,7 +136,7 @@ func (s *Store) AddLine(callID, role, body string) error {
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
 		return err
 	}
-	_, err = s.db.Exec(s.q(`INSERT INTO lines (id, call_id, role, body, created_at) VALUES (?,?,?,?,?)`), auth.NewID(), callID, role, body, now())
+	_, err = s.db.Exec(s.q(`INSERT INTO lines (id, call_id, role, body, created_at) VALUES (?,?,?,?,?)`), auth.NewID(), callID, role, body, nowFine())
 	return err
 }
 
