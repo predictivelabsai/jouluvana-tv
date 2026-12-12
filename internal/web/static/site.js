@@ -111,6 +111,7 @@
   var partial = document.createElement("p"); partial.id = "partial"; lines.parentNode.insertBefore(partial, lines.nextSibling);
 
   document.getElementById("type-btn").addEventListener("click", function () { panel.hidden = !panel.hidden; });
+  document.getElementById("panel-close").addEventListener("click", function () { panel.hidden = true; });
   document.getElementById("text-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var inp = e.target.querySelector("input"), v = inp.value.trim();
