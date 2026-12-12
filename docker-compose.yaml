@@ -1,0 +1,61 @@
+# Coolify injects env at deploy time. ${VAR:-default} keeps a local default
+# without overriding a value set in Coolify.
+
+x-app-env: &app-env
+  HOST: ${HOST:-0.0.0.0}
+  PORT: ${PORT:-5032}
+  BASE_URL: ${BASE_URL:-http://localhost:5032}
+  DATA_DIR: /data
+  TZ: ${TZ:-Europe/Tallinn}
+  APP_ENV: ${APP_ENV:-development}
+  SESSION_SECRET: ${SESSION_SECRET:-}
+  CONTACT_EMAIL: ${CONTACT_EMAIL:-privacy@jouluvana.tv}
+  DOMAIN_DEFAULT_LANG: ${DOMAIN_DEFAULT_LANG:-}
+  DOMAIN_BRANDS: ${DOMAIN_BRANDS:-}
+  PUBLIC_HOSTS: ${PUBLIC_HOSTS:-}
+  LANG_FALLBACK: ${LANG_FALLBACK:-en}
+  LIVEAVATAR_API_KEY: ${LIVEAVATAR_API_KEY:-}
+  LIVEAVATAR_API_URL: ${LIVEAVATAR_API_URL:-https://api.liveavatar.com}
+  LIVEAVATAR_SANDBOX: ${LIVEAVATAR_SANDBOX:-1}
+  LIVEAVATAR_AVATAR_ID: ${LIVEAVATAR_AVATAR_ID:-1c690fe7-23e0-49f9-bfba-14344450285b}
+  LIVEAVATAR_VOICE_ID: ${LIVEAVATAR_VOICE_ID:-}
+  LIVEAVATAR_LLM_CONFIGURATION_ID: ${LIVEAVATAR_LLM_CONFIGURATION_ID:-}
+  JUTUSTA_API_KEY: ${JUTUSTA_API_KEY:-}
+  JUTUSTA_API_URL: ${JUTUSTA_API_URL:-https://jutusta.ee/api/v1}
+  JUTUSTA_VOICE_ID: ${JUTUSTA_VOICE_ID:-tanel}
+  MISTRAL_API_KEY: ${MISTRAL_API_KEY:-}
+  MISTRAL_MODEL: ${MISTRAL_MODEL:-mistral-small-latest}
+  MISTRAL_BASE_URL: ${MISTRAL_BASE_URL:-https://api.mistral.ai/v1}
+  LLM_PROXY_SECRET: ${LLM_PROXY_SECRET:-}
+  DATABASE_URL: ${DATABASE_URL:-}
+  MAX_CALL_SECONDS: ${MAX_CALL_SECONDS:-300}
+  MAX_CALLS_PER_CHILD_PER_DAY: ${MAX_CALLS_PER_CHILD_PER_DAY:-3}
+  GLOBAL_DAILY_MINUTES: ${GLOBAL_DAILY_MINUTES:-120}
+  MAX_CONCURRENT_CALLS: ${MAX_CONCURRENT_CALLS:-2}
+  GIFT_PROVIDER: ${GIFT_PROVIDER:-template}
+  GIFT_AFFILIATE_URL_TEMPLATE: ${GIFT_AFFILIATE_URL_TEMPLATE:-https://www.google.com/search?q={query}&hl={lang}}
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_USER: ${SMTP_USER:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_FROM: ${SMTP_FROM:-}
+
+services:
+  web:
+    build: .
+    ports:
+      - "${PORT:-5032}:${PORT:-5032}"
+    environment:
+      <<: *app-env
+    volumes:
+      - tvdata:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:$${PORT:-5032}/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  tvdata:

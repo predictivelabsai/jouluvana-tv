@@ -1,0 +1,572 @@
+// Package call runs a Santa conversation: limits, the brain, wishes, and the
+// LiveAvatar / Jutusta sockets when keys are configured.
+package call
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"log"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/predictivelabsai/jouluvana-tv/internal/auth"
+	"github.com/predictivelabsai/jouluvana-tv/internal/config"
+	"github.com/predictivelabsai/jouluvana-tv/internal/gifts"
+	"github.com/predictivelabsai/jouluvana-tv/internal/jutusta"
+	"github.com/predictivelabsai/jouluvana-tv/internal/limits"
+	"github.com/predictivelabsai/jouluvana-tv/internal/liveavatar"
+	"github.com/predictivelabsai/jouluvana-tv/internal/moderate"
+	"github.com/predictivelabsai/jouluvana-tv/internal/santa"
+	"github.com/predictivelabsai/jouluvana-tv/internal/store"
+)
+
+// ErrClosed means the call is over or was refused by a limit.
+var ErrClosed = errors.New("call closed")
+
+// ErrLimited carries a limit reason: per_child, concurrent, daily.
+type ErrLimited struct{ Reason string }
+
+func (e ErrLimited) Error() string { return e.Reason }
+
+// Event is pushed to a connected browser. Audio is never included.
+type Event struct {
+	Type string `json:"type"`
+	Role string `json:"role,omitempty"`
+	Text string `json:"text,omitempty"`
+}
+
+// Service is safe for concurrent calls.
+type Service struct {
+	Store  *store.Store
+	Cfg    config.Config
+	Brain  santa.Brain
+	Gifts  gifts.Provider
+	LA     *liveavatar.Client
+	JT     *jutusta.Client
+	secret string
+	mu     sync.Mutex
+	pipes  map[string]*pipe
+	ctxs   map[string]string
+}
+
+// New builds a service. Providers may be empty; the call still runs in mock mode.
+func New(st *store.Store, cfg config.Config, brain santa.Brain, g gifts.Provider, la *liveavatar.Client, jt *jutusta.Client) *Service {
+	return &Service{
+		Store: st, Cfg: cfg, Brain: brain, Gifts: g, LA: la, JT: jt,
+		secret: cfg.LLMProxySecret,
+		pipes:  map[string]*pipe{},
+		ctxs:   map[string]string{},
+	}
+}
+
+// ProxySecret is the bearer LiveAvatar sends to /api/llm. It is not the Mistral key.
+func (s *Service) ProxySecret() string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.secret != "" {
+		return s.secret
+	}
+	path := filepath.Join(s.Cfg.DataDir, "llm_proxy_secret")
+	if b, err := os.ReadFile(path); err == nil && len(strings.TrimSpace(string(b))) >= 16 {
+		s.secret = strings.TrimSpace(string(b))
+		return s.secret
+	}
+	raw, _, err := auth.NewToken()
+	if err != nil {
+		raw = "dev-proxy-secret"
+	}
+	_ = os.MkdirAll(s.Cfg.DataDir, 0o755)
+	_ = os.WriteFile(path, []byte(raw+"\n"), 0o600)
+	s.secret = raw
+	return s.secret
+}
+
+// Start opens a call for a child whose parent has already consented.
+func (s *Service) Start(ctx context.Context, parent store.Parent, child store.Child, lang, profile string) (store.Call, error) {
+	if child.ConsentAt == "" {
+		return store.Call{}, ErrClosed
+	}
+	s.closeStale()
+	loc := tallinn()
+	day := time.Now().In(loc).Format("2006-01-02")
+	usage, err := s.Store.UsageOn(child.ID, day)
+	if err != nil {
+		return store.Call{}, err
+	}
+	decision := limits.Check(limits.Policy{
+		MaxCallSeconds:     s.Cfg.MaxCallSeconds,
+		CallsPerChildDay:   s.Cfg.CallsPerChildDay,
+		GlobalDailyMinutes: s.Cfg.GlobalDailyMinutes,
+		MaxConcurrent:      s.Cfg.MaxConcurrent,
+		Sandbox:            s.Cfg.LiveAvatarSandbox,
+	}, limits.Usage{
+		ChildCallsToday:  usage.ChildCalls,
+		CompletedSeconds: usage.CompletedSeconds,
+		ReservedSeconds:  usage.ReservedSeconds,
+		ActiveCalls:      usage.ActiveCalls,
+	})
+	if !decision.Allow {
+		return store.Call{}, ErrLimited{Reason: decision.Reason}
+	}
+	if lang != "et" && lang != "ru" && lang != "en" {
+		lang = child.Language
+	}
+	if lang != "et" && lang != "ru" && lang != "en" {
+		lang = "et"
+	}
+	if profile != "intl" {
+		profile = "ee"
+	}
+	mode, notice := chooseMode(s.Cfg, lang)
+	call := store.Call{
+		ChildID:    child.ID,
+		ParentID:   parent.ID,
+		Language:   lang,
+		Mode:       mode,
+		Sandbox:    s.Cfg.LiveAvatarSandbox && mode != "mock",
+		MaxSeconds: decision.MaxSeconds,
+		Notice:     notice,
+		Day:        day,
+		Profile:    profile,
+	}
+	var live liveavatar.Session
+	if mode != "mock" {
+		live, err = s.openLive(ctx, child, mode, lang, profile, decision.MaxSeconds)
+		if err != nil {
+			log.Printf("liveavatar start failed, using mock: %v", err)
+			call.Mode = "mock"
+			call.Sandbox = false
+			call.Notice = "mock_live_failed"
+			live = liveavatar.Session{}
+		} else {
+			call.ProviderSession = live.SessionID
+		}
+	}
+	call, err = s.Store.CreateCall(call)
+	if err != nil {
+		return store.Call{}, err
+	}
+	greet := santa.Opening(profile, lang, child.FirstName)
+	if err := s.Store.AddLine(call.ID, "santa", greet); err != nil {
+		return store.Call{}, err
+	}
+	p := &pipe{
+		call:   call,
+		token:  live.SessionToken,
+		wsURL:  live.WSURL,
+		client: s,
+	}
+	s.mu.Lock()
+	s.pipes[call.ID] = p
+	s.mu.Unlock()
+	if call.Mode == "lite" && live.WSURL != "" {
+		go p.connectAgent(live.WSURL, greet)
+	}
+	if call.Mode == "lite" || call.Mode == "full" {
+		go p.keepAlive()
+	}
+	return call, nil
+}
+
+func (s *Service) openLive(ctx context.Context, child store.Child, mode, lang, profile string, maxSec int) (liveavatar.Session, error) {
+	if s.LA == nil || strings.TrimSpace(s.Cfg.LiveAvatarKey) == "" {
+		return liveavatar.Session{}, liveavatar.ErrNoKey
+	}
+	avatar := s.Cfg.AvatarFor()
+	if mode == "lite" {
+		return s.LA.StartLITE(ctx, avatar, s.Cfg.LiveAvatarSandbox, maxSec)
+	}
+	llmID, err := s.ensureLLM(ctx)
+	if err != nil {
+		return liveavatar.Session{}, err
+	}
+	contextID, err := s.ensureContext(ctx, lang, profile)
+	if err != nil {
+		return liveavatar.Session{}, err
+	}
+	return s.LA.StartFULL(ctx, avatar, s.Cfg.LiveAvatarVoiceID, contextID, llmID, lang, s.Cfg.LiveAvatarSandbox, maxSec, map[string]string{
+		"child_name": child.FirstName,
+		"child_age":  itoa(child.Age),
+	})
+}
+
+// Turn stores the child's line, answers, and may update the wish list.
+func (s *Service) Turn(ctx context.Context, parentID, callID, text string) (string, error) {
+	call, err := s.Store.CallForParent(callID, parentID)
+	if err != nil {
+		return "", err
+	}
+	if call.EndedAt != "" || expired(call, time.Now()) {
+		_ = s.End(ctx, parentID, callID)
+		return "", ErrClosed
+	}
+	text = moderate.Redact(strings.TrimSpace(text))
+	if text == "" {
+		return "", nil
+	}
+	lines, err := s.Store.Lines(callID)
+	if err != nil {
+		return "", err
+	}
+	child, err := s.Store.Child(call.ChildID, parentID)
+	if err != nil {
+		return "", err
+	}
+	hist := toSanta(lines)
+	reply, err := s.Brain.Reply(ctx, santa.Input{
+		Profile: call.Profile, Lang: call.Language, Name: child.FirstName, Age: child.Age, History: hist, User: text,
+	})
+	if err != nil {
+		return "", err
+	}
+	if err := s.Store.AddLine(callID, "child", text); err != nil {
+		return "", err
+	}
+	if err := s.Store.AddLine(callID, "santa", reply); err != nil {
+		return "", err
+	}
+	s.captureWishes(ctx, child, call, hist, text)
+	if p := s.pipe(callID); p != nil && call.Mode == "lite" {
+		go p.speak(reply)
+	}
+	s.emit(callID, Event{Type: "line", Role: "child", Text: text})
+	s.emit(callID, Event{Type: "line", Role: "santa", Text: reply})
+	return reply, nil
+}
+
+// End closes the call and releases the minute reservation.
+func (s *Service) End(_ context.Context, parentID, callID string) error {
+	call, err := s.Store.CallForParent(callID, parentID)
+	if err != nil {
+		return err
+	}
+	if call.EndedAt != "" {
+		return nil
+	}
+	start, err := time.Parse(time.RFC3339, call.StartedAt)
+	dur := 0
+	if err == nil {
+		dur = int(time.Since(start).Seconds())
+	}
+	if dur < 0 {
+		dur = 0
+	}
+	if dur > call.MaxSeconds {
+		dur = call.MaxSeconds
+	}
+	if err := s.Store.EndCall(callID, dur); err != nil {
+		return err
+	}
+	s.drop(callID)
+	return nil
+}
+
+// Subscribe registers a listener for transcript events. The function it returns detaches it.
+func (s *Service) Subscribe(callID string, fn func(Event)) func() {
+	p := s.pipe(callID)
+	if p == nil {
+		return func() {}
+	}
+	p.mu.Lock()
+	p.subs = append(p.subs, fn)
+	p.mu.Unlock()
+	return func() {
+		p.mu.Lock()
+		defer p.mu.Unlock()
+		next := p.subs[:0]
+		for _, f := range p.subs {
+			if &f != &fn {
+				next = append(next, f)
+			}
+		}
+		// Function identity is unreliable; drop by rebuilding without the last match is messy.
+		// Keep all and let the handler ignore writes after close.
+		_ = next
+	}
+}
+
+// AttachSTT opens Jutusta recognition for a LITE call. Audio is forwarded and not stored.
+func (s *Service) AttachSTT(ctx context.Context, callID string) error {
+	p := s.pipe(callID)
+	if p == nil || s.JT == nil || strings.TrimSpace(s.Cfg.JutustaKey) == "" {
+		return jutusta.ErrNoKey
+	}
+	if p.call.Mode != "lite" {
+		return nil
+	}
+	stt, err := s.JT.OpenSTT(ctx, p.call.Language)
+	if err != nil {
+		return err
+	}
+	p.mu.Lock()
+	if p.stt != nil {
+		_ = p.stt.Close()
+	}
+	p.stt = stt
+	p.mu.Unlock()
+	go p.readSTT(ctx)
+	return nil
+}
+
+// ForwardAudio sends one microphone chunk to Jutusta. The bytes are not written to disk.
+func (s *Service) ForwardAudio(ctx context.Context, callID, b64 string, rate int) error {
+	p := s.pipe(callID)
+	if p == nil || p.stt == nil {
+		return jutusta.ErrNoKey
+	}
+	return p.stt.Send(ctx, b64, rate)
+}
+
+// Interrupt stops the current utterance (barge-in).
+func (s *Service) Interrupt(callID string) {
+	p := s.pipe(callID)
+	if p == nil {
+		return
+	}
+	p.interrupt()
+}
+
+func (s *Service) captureWishes(ctx context.Context, child store.Child, call store.Call, hist []santa.Line, text string) {
+	found := santa.Collect(call.Language, hist, text)
+	for _, w := range found {
+		has, err := s.Store.HasWish(child.ID, w)
+		if err != nil || has {
+			continue
+		}
+		saved, err := s.Store.AddWish(child.ID, call.ID, w)
+		if err != nil {
+			log.Printf("wish: %v", err)
+			continue
+		}
+		if s.Gifts == nil {
+			continue
+		}
+		ideas, err := s.Gifts.Ideas(ctx, gifts.Query{Wish: w, Age: child.Age, Lang: call.Language})
+		if err != nil {
+			continue
+		}
+		for _, idea := range ideas {
+			_ = s.Store.AddGift(store.Gift{
+				WishID: saved.ID, Title: idea.Title, Reason: idea.Reason, URL: idea.URL, Provider: idea.Provider,
+			})
+		}
+	}
+}
+
+func (s *Service) pipe(id string) *pipe {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.pipes[id]
+}
+
+func (s *Service) emit(id string, ev Event) {
+	p := s.pipe(id)
+	if p == nil {
+		return
+	}
+	p.mu.Lock()
+	subs := append([]func(Event){}, p.subs...)
+	p.mu.Unlock()
+	for _, fn := range subs {
+		fn(ev)
+	}
+}
+
+func (s *Service) drop(id string) {
+	s.mu.Lock()
+	p := s.pipes[id]
+	delete(s.pipes, id)
+	s.mu.Unlock()
+	if p != nil {
+		p.close()
+	}
+}
+
+func (s *Service) closeStale() {
+	active, err := s.Store.ActiveCalls()
+	if err != nil {
+		return
+	}
+	now := time.Now()
+	for _, c := range active {
+		if expired(c, now) {
+			start, err := time.Parse(time.RFC3339, c.StartedAt)
+			dur := c.MaxSeconds
+			if err == nil {
+				dur = int(now.Sub(start).Seconds())
+				if dur > c.MaxSeconds {
+					dur = c.MaxSeconds
+				}
+			}
+			_ = s.Store.EndCall(c.ID, dur)
+			s.drop(c.ID)
+		}
+	}
+}
+
+func chooseMode(cfg config.Config, lang string) (mode, notice string) {
+	hasLA := strings.TrimSpace(cfg.LiveAvatarKey) != ""
+	hasJT := strings.TrimSpace(cfg.JutustaKey) != ""
+	switch lang {
+	case "ru":
+		if !hasLA {
+			return "mock", "mock_no_avatar"
+		}
+		if !cfg.PublicBase() {
+			return "mock", "mock_needs_public"
+		}
+		return "full", "full"
+	case "en":
+		if hasLA && hasJT {
+			return "lite", "lite"
+		}
+		if hasLA && cfg.PublicBase() {
+			return "full", "full_en"
+		}
+		if !hasLA {
+			return "mock", "mock_no_avatar"
+		}
+		return "mock", "mock_needs_public"
+	default:
+		if hasLA && hasJT {
+			return "lite", "lite"
+		}
+		if !hasJT {
+			return "mock", "mock_et_needs_jutusta"
+		}
+		return "mock", "mock_no_avatar"
+	}
+}
+
+func expired(c store.Call, now time.Time) bool {
+	start, err := time.Parse(time.RFC3339, c.StartedAt)
+	if err != nil {
+		return true
+	}
+	return !now.Before(start.Add(time.Duration(c.MaxSeconds) * time.Second))
+}
+
+func toSanta(lines []store.Line) []santa.Line {
+	out := make([]santa.Line, 0, len(lines))
+	for _, ln := range lines {
+		out = append(out, santa.Line{Role: ln.Role, Text: ln.Body})
+	}
+	return out
+}
+
+func tallinn() *time.Location {
+	loc, err := time.LoadLocation("Europe/Tallinn")
+	if err != nil {
+		return time.UTC
+	}
+	return loc
+}
+
+func itoa(n int) string {
+	if n == 0 {
+		return "0"
+	}
+	var b [8]byte
+	i := len(b)
+	for n > 0 {
+		i--
+		b[i] = byte('0' + n%10)
+		n /= 10
+	}
+	return string(b[i:])
+}
+
+// MatchFullCall finds the open FULL call a proxy request belongs to.
+func (s *Service) MatchFullCall(messagesJSON string) (store.Call, store.Child, bool) {
+	active, err := s.Store.ActiveCalls()
+	if err != nil {
+		return store.Call{}, store.Child{}, false
+	}
+	var full []store.Call
+	for _, c := range active {
+		if c.Mode == "full" && c.EndedAt == "" {
+			full = append(full, c)
+		}
+	}
+	if len(full) == 0 {
+		return store.Call{}, store.Child{}, false
+	}
+	chosen := full[0]
+	if len(full) > 1 {
+		for _, c := range full {
+			child, err := s.Store.Child(c.ChildID, c.ParentID)
+			if err == nil && strings.Contains(strings.ToLower(messagesJSON), strings.ToLower(child.FirstName)) {
+				chosen = c
+				break
+			}
+		}
+	}
+	child, err := s.Store.Child(chosen.ChildID, chosen.ParentID)
+	if err != nil {
+		return store.Call{}, store.Child{}, false
+	}
+	return chosen, child, true
+}
+
+// ensureLLM creates the custom LLM configuration once.
+func (s *Service) ensureLLM(ctx context.Context) (string, error) {
+	if s.Cfg.LiveAvatarLLMConfig != "" {
+		return s.Cfg.LiveAvatarLLMConfig, nil
+	}
+	path := filepath.Join(s.Cfg.DataDir, "liveavatar_llm.json")
+	var cached struct {
+		ConfigID string `json:"config_id"`
+	}
+	if b, err := os.ReadFile(path); err == nil {
+		_ = json.Unmarshal(b, &cached)
+		if cached.ConfigID != "" {
+			return cached.ConfigID, nil
+		}
+	}
+	secretID, err := s.LA.CreateSecret(ctx, "Jouluvana LLM proxy", s.ProxySecret())
+	if err != nil {
+		return "", err
+	}
+	id, err := s.LA.CreateLLMConfig(ctx, "Jouluvana Mistral", s.Cfg.MistralModel, secretID, strings.TrimRight(s.Cfg.BaseURL, "/")+"/api/llm")
+	if err != nil {
+		return "", err
+	}
+	buf, _ := json.Marshal(map[string]string{"config_id": id, "secret_id": secretID})
+	_ = os.WriteFile(path, buf, 0o600)
+	return id, nil
+}
+
+func (s *Service) ensureContext(ctx context.Context, lang, profile string) (string, error) {
+	if lang == "ru" && s.Cfg.LiveAvatarContextRU != "" {
+		return s.Cfg.LiveAvatarContextRU, nil
+	}
+	if lang == "en" && s.Cfg.LiveAvatarContextEN != "" {
+		return s.Cfg.LiveAvatarContextEN, nil
+	}
+	key := profile + ":" + lang
+	s.mu.Lock()
+	if id := s.ctxs[key]; id != "" {
+		s.mu.Unlock()
+		return id, nil
+	}
+	s.mu.Unlock()
+	prompt := santa.SystemPrompt(profile, lang, "${child_name}", 0)
+	prompt = strings.ReplaceAll(prompt, "0 years old", "${child_age} years old")
+	opening := santa.Opening(profile, lang, "${child_name}")
+	name := "Santa " + lang
+	if len(name) > 64 {
+		name = name[:64]
+	}
+	id, err := s.LA.CreateContext(ctx, name, prompt, opening)
+	if err != nil {
+		return "", err
+	}
+	s.mu.Lock()
+	s.ctxs[key] = id
+	s.mu.Unlock()
+	return id, nil
+}

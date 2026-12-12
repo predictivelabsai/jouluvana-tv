@@ -1,0 +1,291 @@
+{{define "head"}}<!DOCTYPE html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.OGTitle}}</title>
+<meta name="description" content="{{.D.MetaDescription}}">
+<link rel="canonical" href="{{.Canonical}}">
+{{range .Alts}}<link rel="alternate" hreflang="{{.Label}}" href="{{.Href}}">
+{{end}}<link rel="alternate" hreflang="x-default" href="{{.XDefault}}">
+<meta property="og:title" content="{{.OGTitle}}">
+<meta property="og:description" content="{{.D.MetaDescription}}">
+<meta property="og:url" content="{{.Canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{.Wordmark}}">
+<meta property="og:locale" content="{{.OGLocale}}">
+<meta name="csrf" content="{{.CSRF}}">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<a class="skip" href="#content">{{.D.Skip}}</a>
+<header class="top">
+  <a class="brand" href="/{{.Lang}}/"><span class="star" aria-hidden="true">✶</span> {{.Wordmark}}</a>
+  <details class="nav" id="site-menu">
+    <summary aria-label="{{.D.Menu}}"><span class="bars" aria-hidden="true"></span></summary>
+    <div class="panel" id="menu-panel">
+      <nav>
+        {{range .Nav}}<a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}
+      </nav>
+      <p class="langs">
+        <a href="{{.HrefET}}" hreflang="et" lang="et"{{if eq .Lang "et"}} aria-current="true"{{end}}>Eesti</a>
+        <a href="{{.HrefRU}}" hreflang="ru" lang="ru"{{if eq .Lang "ru"}} aria-current="true"{{end}}>Русский</a>
+        <a href="{{.HrefEN}}" hreflang="en" lang="en"{{if eq .Lang "en"}} aria-current="true"{{end}}>English</a>
+      </p>
+      {{if .LoggedIn}}<p class="who">{{.Email}}</p>{{end}}
+    </div>
+  </details>
+</header>
+{{if .Flash}}<p class="flash" role="status">{{.Flash}}</p>{{end}}
+<main id="content">
+{{end}}
+
+{{define "foot"}}
+</main>
+<footer class="colophon">
+  <p>{{.D.FooterPowered}}</p>
+  <p><a href="https://jutusta.ee">{{.D.FooterVoice}}</a></p>
+  <p><a href="/{{.Lang}}/privacy">{{.D.NavPrivacy}}</a> · Predictive Labs OÜ · {{.Year}}</p>
+</footer>
+<script src="/static/site.js"></script>
+</body>
+</html>
+{{end}}
+
+{{define "home"}}{{template "head" .}}
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <p class="kicker">{{.D.HeroKicker}}</p>
+    <h1>{{.D.HeroTitle}}</h1>
+    <p class="lead">{{.D.HeroLead}}</p>
+    <p class="actions">
+      <a class="seal" href="/{{.Lang}}/account">{{.D.HeroPrimary}}</a>
+      <a class="textlink" href="/{{.Lang}}/story">{{.D.HeroSecondary}}</a>
+    </p>
+  </div>
+  <div class="hearth" aria-hidden="true">
+    <div class="mantle"></div>
+    <div class="fire"><i></i><i></i><i></i></div>
+    <div class="santa-mark"><span class="hat"></span><span class="beard"></span></div>
+  </div>
+</section>
+<section class="steps">
+  <h2>{{.D.StepsTitle}}</h2>
+  <ol>
+    {{range .D.Steps}}<li><h3>{{.Title}}</h3><p>{{.Text}}</p></li>{{end}}
+  </ol>
+</section>
+<section class="trust">
+  {{range .D.Trust}}<article><h3>{{.Title}}</h3><p>{{.Text}}</p></article>{{end}}
+</section>
+{{template "foot" .}}{{end}}
+
+{{define "article"}}{{template "head" .}}
+<article class="sheet">
+  <p class="kicker">{{.Page.Kicker}}</p>
+  <h1>{{.Page.Title}}</h1>
+  <p class="lead">{{.Page.Lead}}</p>
+  {{range .Page.Sections}}
+  <section>
+    <h2>{{.Heading}}</h2>
+    {{range .Paragraphs}}<p>{{.}}</p>{{end}}
+    {{if .Bullets}}<ul>{{range .Bullets}}<li>{{.}}</li>{{end}}</ul>{{end}}
+  </section>
+  {{end}}
+  {{if eq .Rest "/privacy"}}<p class="contact">{{.D.ContactLabel}}: <a href="mailto:{{.Contact}}">{{.Contact}}</a></p>{{end}}
+</article>
+{{template "foot" .}}{{end}}
+
+{{define "faq"}}{{template "head" .}}
+<article class="sheet">
+  <h1>{{.D.FAQTitle}}</h1>
+  <p class="lead">{{.D.FAQLead}}</p>
+  {{range .D.FAQ}}
+  <details class="qa"><summary>{{.Q}}</summary><p>{{.A}}</p></details>
+  {{end}}
+</article>
+{{template "foot" .}}{{end}}
+
+{{define "letter"}}{{template "head" .}}
+<article class="sheet">
+  <h1>{{.D.LetterTitle}}</h1>
+  <p class="lead">{{.D.LetterLead}}</p>
+  {{range .D.LetterBody}}<p>{{.}}</p>{{end}}
+  {{if .FormError}}<p class="error" role="alert">{{.FormError}}</p>{{end}}
+  {{if .LoggedIn}}
+  <form method="post" action="/{{.Lang}}/letter">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <label>{{.D.LetterPick}}
+      <select name="child" required>
+        {{range .Dash.Children}}<option value="{{.Child.ID}}">{{.Child.FirstName}}</option>{{end}}
+      </select>
+    </label>
+    <label>{{.D.LetterLabel}}<textarea name="body" required maxlength="2000" rows="6"></textarea></label>
+    <button class="seal" type="submit">{{.D.LetterSend}}</button>
+  </form>
+  {{else}}
+  <p><a class="seal" href="/{{.Lang}}/account/login">{{.D.LetterLogin}}</a></p>
+  {{end}}
+</article>
+{{template "foot" .}}{{end}}
+
+{{define "auth"}}{{template "head" .}}
+<article class="sheet narrow">
+  {{if eq .AuthMode "register"}}
+  <h1>{{.D.RegisterTitle}}</h1>
+  <p class="lead">{{.D.RegisterLead}}</p>
+  {{else if eq .AuthMode "magic"}}
+  <h1>{{.D.MagicTitle}}</h1>
+  <p class="lead">{{.D.MagicLead}}</p>
+  {{else}}
+  <h1>{{.D.LoginTitle}}</h1>
+  <p class="lead">{{.D.LoginLead}}</p>
+  {{end}}
+  {{if .FormError}}<p class="error" role="alert">{{.FormError}}</p>{{end}}
+  {{if .DevLink}}<p class="devlink"><a href="{{.DevLink}}">{{.DevLink}}</a></p>{{end}}
+  {{if ne .AuthMode "magic"}}
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <label>{{.D.Email}}<input name="email" type="email" autocomplete="username" required></label>
+    <label>{{.D.Password}}<input name="password" type="password" autocomplete="current-password" required></label>
+    {{if eq .AuthMode "register"}}<label>{{.D.Password2}}<input name="password2" type="password" autocomplete="new-password" required></label>{{end}}
+    <button class="seal" type="submit">{{if eq .AuthMode "register"}}{{.D.SubmitRegister}}{{else}}{{.D.SubmitLogin}}{{end}}</button>
+  </form>
+  {{end}}
+  <form method="post" action="/{{.Lang}}/account/magic" class="minor">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <label>{{.D.Email}}<input name="email" type="email" required></label>
+    <button type="submit">{{.D.MagicSend}}</button>
+  </form>
+  <p class="switch">
+    {{if eq .AuthMode "register"}}<a href="/{{.Lang}}/account/login">{{.D.HaveAccount}}</a>{{else}}<a href="/{{.Lang}}/account/register">{{.D.NeedAccount}}</a>{{end}}
+  </p>
+</article>
+{{template "foot" .}}{{end}}
+
+{{define "dash"}}{{template "head" .}}
+<article class="sheet" id="dashboard">
+  <h1>{{.D.DashTitle}}</h1>
+  <p class="lead">{{.D.DashLead}}</p>
+  {{if .FormError}}<p class="error" role="alert">{{.FormError}}</p>{{end}}
+  <form method="post" action="/{{.Lang}}/account/child" class="card">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <h2>{{.D.AddChild}}</h2>
+    <label>{{.D.Name}}<input name="name" required maxlength="40"></label>
+    <label>{{.D.Age}}<input name="age" type="number" min="1" max="14" required></label>
+    <label>{{.D.LanguageWord}}
+      <select name="language">
+        <option value="et"{{if eq .Lang "et"}} selected{{end}}>Eesti</option>
+        <option value="ru"{{if eq .Lang "ru"}} selected{{end}}>Русский</option>
+        <option value="en"{{if eq .Lang "en"}} selected{{end}}>English</option>
+      </select>
+    </label>
+    <button class="seal" type="submit">{{.D.AddChild}}</button>
+  </form>
+  {{range .Dash.Children}}
+  <section class="card child">
+    <h2>{{.Child.FirstName}} · {{.Child.Age}}</h2>
+    {{if .Child.ConsentAt}}
+    <p><a class="seal" href="/{{$.Lang}}/call/{{.Child.ID}}">{{$.D.Start}}</a></p>
+    {{else}}
+    <form method="post" action="/{{$.Lang}}/account/child/{{.Child.ID}}/consent">
+      <input type="hidden" name="csrf" value="{{$.CSRF}}">
+      <label class="check"><input type="checkbox" name="consent" value="yes" required> {{$.D.ConsentText}}</label>
+      <button type="submit">{{$.D.ConsentSave}}</button>
+    </form>
+    {{end}}
+    <h3>{{$.D.Wishes}}</h3>
+    {{if not .Wishes}}<p>—</p>{{end}}
+    {{range .Wishes}}
+    <article class="wish">
+      <p>{{.Wish.Body}}</p>
+      <ul>{{range .Gifts}}<li><a href="{{.URL}}">{{.Title}}</a> <span>{{.Reason}}</span></li>{{end}}</ul>
+    </article>
+    {{end}}
+    <h3>{{$.D.Calls}}</h3>
+    <ul>{{range .Calls}}<li><a href="/{{$.Lang}}/account/call/{{.ID}}">{{.StartedAt}}</a></li>{{end}}</ul>
+    <form method="post" action="/{{$.Lang}}/account/child/{{.Child.ID}}/delete">
+      <input type="hidden" name="csrf" value="{{$.CSRF}}">
+      <button type="submit">{{$.D.DeleteChild}}</button>
+    </form>
+  </section>
+  {{end}}
+  {{if .Dash.Letters}}
+  <section class="card">
+    <h2>{{.D.LetterTitle}}</h2>
+    {{range .Dash.Letters}}<p><strong>{{.ChildName}}</strong> — {{.Body}}</p>{{end}}
+  </section>
+  {{end}}
+  <p><a href="/{{.Lang}}/account/export">{{.D.Export}}</a></p>
+  <form method="post" action="/{{.Lang}}/account/delete" class="danger">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <label class="check"><input type="checkbox" name="confirm" value="yes" required> {{.D.DeleteConfirm}}</label>
+    <button type="submit">{{.D.DeleteAll}}</button>
+  </form>
+  <form method="post" action="/{{.Lang}}/account/logout">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <button type="submit">{{.D.Logout}}</button>
+  </form>
+</article>
+{{template "foot" .}}{{end}}
+
+{{define "call"}}{{template "head" .}}
+<article class="sheet call" id="call-screen">
+  <p class="kicker">{{.Call.Child.FirstName}}</p>
+  <h1>{{.D.CallTitle}}</h1>
+  <p class="lead">{{.D.CallLead}}</p>
+  <p class="note">{{.D.ParentNote}}</p>
+  {{if .FormError}}<p class="error" role="alert">{{.FormError}}</p>{{end}}
+  {{if not .Call.Active}}
+    {{if not .Call.Child.ConsentAt}}
+    <form method="post" action="/{{.Lang}}/call/{{.Call.Child.ID}}/start">
+      <input type="hidden" name="csrf" value="{{.CSRF}}">
+      <label class="check"><input type="checkbox" name="consent" value="yes" required> {{.D.ConsentText}}</label>
+      <button class="seal" type="submit">{{.D.ConsentSave}}</button>
+    </form>
+    {{else}}
+    <form method="post" action="/{{.Lang}}/call/{{.Call.Child.ID}}/start">
+      <input type="hidden" name="csrf" value="{{.CSRF}}">
+      <button class="seal" type="submit">{{.D.Start}}</button>
+    </form>
+    {{end}}
+  {{else}}
+  <div class="stage">
+    <div class="hearth small" aria-hidden="true"><div class="fire"><i></i><i></i><i></i></div><div class="santa-mark"><span class="hat"></span><span class="beard"></span></div></div>
+    <p class="timer" data-start="{{.Call.Call.StartedAt}}" data-max="{{.Call.Call.MaxSeconds}}">{{.Call.Minutes}} min</p>
+    {{if .Call.Notice}}<p class="note">{{.Call.Notice}}</p>{{end}}
+    {{if .Call.Sandbox}}<p class="note">{{.D.SandboxNote}}</p>{{end}}
+    <ol class="lines">
+      {{range .Call.Lines}}<li class="{{.Role}}"><span>{{if eq .Role "santa"}}{{$.D.SantaName}}{{else}}{{$.D.You}}{{end}}</span> {{.Body}}</li>{{end}}
+    </ol>
+    <form method="post" action="/{{.Lang}}/call/{{.Call.Child.ID}}/turn">
+      <input type="hidden" name="csrf" value="{{.CSRF}}">
+      <label>{{.D.Say}}<input name="text" maxlength="500" required placeholder="{{.D.Placeholder}}"></label>
+      <button class="seal" type="submit">{{.D.Say}}</button>
+    </form>
+    <form method="post" action="/{{.Lang}}/call/{{.Call.Child.ID}}/end">
+      <input type="hidden" name="csrf" value="{{.CSRF}}">
+      <button type="submit">{{.D.End}}</button>
+    </form>
+  </div>
+  {{end}}
+  <p class="powered">{{.D.FooterPowered}}</p>
+  <p class="powered"><a href="https://jutusta.ee">{{.D.FooterVoice}}</a></p>
+</article>
+{{template "foot" .}}{{end}}
+
+{{define "transcript"}}{{template "head" .}}
+<article class="sheet">
+  <h1>{{.D.TranscriptTitle}}</h1>
+  <p class="lead">{{.Transcript.ChildName}} · {{.Transcript.When}}</p>
+  <ol class="lines">
+    {{range .Transcript.Lines}}<li class="{{.Role}}"><span>{{if eq .Role "santa"}}{{$.D.SantaName}}{{else}}{{$.D.You}}{{end}}</span> {{.Body}}</li>{{end}}
+  </ol>
+  <p><a href="/{{.Lang}}/account">{{.D.NavAccount}}</a></p>
+</article>
+{{template "foot" .}}{{end}}
+
+{{define "missing"}}{{template "head" .}}
+<article class="sheet"><h1>404</h1><p><a href="/{{.Lang}}/">{{.D.NavHome}}</a></p></article>
+{{template "foot" .}}{{end}}
