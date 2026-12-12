@@ -171,6 +171,8 @@ func (s *Service) Start(ctx context.Context, parent store.Parent, child store.Ch
 	if call.Mode == "lite" || call.Mode == "full" {
 		go p.keepAlive()
 	}
+	// The page connects within seconds of the tap. If nobody ever attaches, stop.
+	s.endIfAbandoned(call.ID, parent.ID, 45*time.Second)
 	return call, nil
 }
 
@@ -274,21 +276,42 @@ func (s *Service) Subscribe(callID string, fn func(Event)) func() {
 		return func() {}
 	}
 	p.mu.Lock()
-	p.subs = append(p.subs, fn)
+	id := p.nextSub
+	p.nextSub++
+	p.subs = append(p.subs, subscriber{id: id, fn: fn})
 	p.mu.Unlock()
 	return func() {
 		p.mu.Lock()
-		defer p.mu.Unlock()
-		next := p.subs[:0]
-		for _, f := range p.subs {
-			if &f != &fn {
-				next = append(next, f)
+		next := make([]subscriber, 0, len(p.subs))
+		for _, sb := range p.subs {
+			if sb.id != id {
+				next = append(next, sb)
 			}
 		}
-		// Function identity is unreliable; drop by rebuilding without the last match is messy.
-		// Keep all and let the handler ignore writes after close.
-		_ = next
+		p.subs = next
+		empty := len(next) == 0
+		p.mu.Unlock()
+		if empty {
+			s.endIfAbandoned(callID, p.call.ParentID, 20*time.Second)
+		}
 	}
+}
+
+// endIfAbandoned ends a call after d when no browser is attached to it, so
+// closed tabs and forgotten phones do not burn avatar minutes.
+func (s *Service) endIfAbandoned(callID, parentID string, d time.Duration) {
+	time.AfterFunc(d, func() {
+		p := s.pipe(callID)
+		if p == nil {
+			return
+		}
+		p.mu.Lock()
+		n := len(p.subs)
+		p.mu.Unlock()
+		if n == 0 {
+			_ = s.End(context.Background(), parentID, callID)
+		}
+	})
 }
 
 // AttachSTT opens Jutusta recognition for a LITE call. Audio is forwarded and not stored.
@@ -387,10 +410,10 @@ func (s *Service) emit(id string, ev Event) {
 		return
 	}
 	p.mu.Lock()
-	subs := append([]func(Event){}, p.subs...)
+	subs := append([]subscriber{}, p.subs...)
 	p.mu.Unlock()
-	for _, fn := range subs {
-		fn(ev)
+	for _, sb := range subs {
+		sb.fn(ev)
 	}
 }
 

@@ -51,6 +51,14 @@ type view struct {
 	Call                          callView
 	Transcript                    transcriptView
 	AuthMode                      string
+	BodyClass                     string
+	Kids                          []kidCard
+	SantaHref                     string
+}
+
+type kidCard struct {
+	ID, Name, Emoji, Href string
+	Hue                   int
 }
 
 type dashView struct {
@@ -256,13 +264,13 @@ func (s *Server) parent(r *http.Request) *store.Parent {
 }
 
 func (s *Server) loginParent(w http.ResponseWriter, id string) error {
-	raw, err := s.Store.CreateSession(id, 14*24*time.Hour)
+	raw, err := s.Store.CreateSession(id, 365*24*time.Hour)
 	if err != nil {
 		return err
 	}
 	http.SetCookie(w, &http.Cookie{
 		Name: "jv_session", Value: raw, Path: "/", HttpOnly: true,
-		SameSite: http.SameSiteLaxMode, Secure: s.secure(), MaxAge: 14 * 24 * 3600,
+		SameSite: http.SameSiteLaxMode, Secure: s.secure(), MaxAge: 365 * 24 * 3600,
 	})
 	return nil
 }
@@ -277,7 +285,7 @@ func (s *Server) csrf(w http.ResponseWriter, r *http.Request) string {
 	}
 	http.SetCookie(w, &http.Cookie{
 		Name: "jv_csrf", Value: raw, Path: "/", HttpOnly: true,
-		SameSite: http.SameSiteLaxMode, Secure: s.secure(), MaxAge: 14 * 24 * 3600,
+		SameSite: http.SameSiteLaxMode, Secure: s.secure(), MaxAge: 365 * 24 * 3600,
 	})
 	return raw
 }

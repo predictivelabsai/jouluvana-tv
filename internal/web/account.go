@@ -1,6 +1,7 @@
 package web
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"net/smtp"
@@ -58,9 +59,16 @@ func (s *Server) addChild(w http.ResponseWriter, r *http.Request, v *view) {
 	if !validLang(lang) {
 		lang = v.Lang
 	}
-	if _, err := s.Store.CreateChild(p.ID, name, lang, age); err != nil {
+	child, err := s.Store.CreateChild(p.ID, name, lang, age)
+	if err != nil {
 		s.failDash(w, r, v, p.ID, v.D.ErrGeneric)
 		return
+	}
+	if r.FormValue("consent") == "yes" {
+		if err := s.Store.SetConsent(child.ID, p.ID); err == nil {
+			http.Redirect(w, r, langPath(v.Lang, "/"), http.StatusFound)
+			return
+		}
 	}
 	s.flash(w, "saved")
 	http.Redirect(w, r, langPath(v.Lang, "/account"), http.StatusFound)
@@ -209,7 +217,10 @@ func (s *Server) callRoute(w http.ResponseWriter, r *http.Request, v *view, tail
 
 func (s *Server) showCall(w http.ResponseWriter, r *http.Request, v *view, p *store.Parent, child store.Child, errMsg string) {
 	cv := callView{Child: child, Minutes: s.Cfg.MaxCallSeconds / 60}
-	if active, err := s.Store.ActiveCallForChild(child.ID, p.ID); err == nil {
+	if active, err := s.Store.ActiveCallForChild(child.ID, p.ID); err == nil && r.Method == http.MethodGet && r.URL.Query().Get("keep") == "" {
+		// A page load never resumes a call: the child taps again. No idle minutes.
+		_ = s.Calls.End(r.Context(), p.ID, active.ID)
+	} else if err == nil {
 		cv.Active = true
 		cv.Call = active
 		cv.Lines, _ = s.Store.Lines(active.ID)
@@ -223,6 +234,9 @@ func (s *Server) showCall(w http.ResponseWriter, r *http.Request, v *view, p *st
 		}
 	}
 	v.Call = cv
+	e, h := kidFace(child.ID)
+	v.Kids = []kidCard{{ID: child.ID, Name: child.FirstName, Emoji: e, Hue: h}}
+	v.BodyClass = "kids callpage"
 	v.FormError = errMsg
 	v.OGTitle = v.Wordmark + " — " + v.D.CallTitle
 	s.render(w, r, "call", v)
@@ -242,12 +256,20 @@ func (s *Server) startCall(w http.ResponseWriter, r *http.Request, v *view, p *s
 		}
 	}
 	started, err := s.Calls.Start(r.Context(), *p, child, v.Lang, v.Profile)
+	wantsJSON := strings.Contains(r.Header.Get("Accept"), "application/json")
 	if err != nil {
+		if wantsJSON {
+			writeJSON(w, http.StatusConflict, map[string]string{"error": limitMessage(v, err)})
+			return
+		}
 		s.showCall(w, r, v, p, child, limitMessage(v, err))
 		return
 	}
-	_ = started
-	http.Redirect(w, r, langPath(v.Lang, "/call/"+child.ID), http.StatusFound)
+	if wantsJSON {
+		writeJSON(w, http.StatusOK, map[string]string{"call_id": started.ID, "mode": started.Mode, "notice": v.D.Notices[started.Notice]})
+		return
+	}
+	http.Redirect(w, r, langPath(v.Lang, "/call/"+child.ID)+"?keep=1", http.StatusFound)
 }
 
 func (s *Server) turnCall(w http.ResponseWriter, r *http.Request, v *view, p *store.Parent, child store.Child) {
@@ -275,7 +297,14 @@ func (s *Server) endCall(w http.ResponseWriter, r *http.Request, v *view, p *sto
 		return
 	}
 	_ = s.Calls.End(r.Context(), p.ID, active.ID)
-	http.Redirect(w, r, langPath(v.Lang, "/account/call/"+active.ID), http.StatusFound)
+	http.Redirect(w, r, langPath(v.Lang, "/"), http.StatusFound)
+}
+
+func writeJSON(w http.ResponseWriter, code int, body any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-store")
+	w.WriteHeader(code)
+	_ = json.NewEncoder(w).Encode(body)
 }
 
 func limitMessage(v *view, err error) string {
