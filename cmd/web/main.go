@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/predictivelabsai/jouluvana-tv/internal/call"
@@ -23,6 +24,10 @@ func main() {
 		log.Fatal(err)
 	}
 	defer st.Close()
+	if os.Getenv("PURGE_E2E_ACCOUNTS") == "1" {
+		n, err := st.PurgeE2E()
+		log.Printf("purged %d e2e test accounts (err=%v)", n, err)
+	}
 	brain := santa.Brain{Mistral: &mistral.Client{
 		Key: cfg.MistralKey, Base: cfg.MistralURL, Model: cfg.MistralModel, ModerationModel: cfg.ModerationModel,
 	}}
