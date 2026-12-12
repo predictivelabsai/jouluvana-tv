@@ -250,3 +250,6 @@ body.pa .top { background: rgba(255,255,255,.96); }
 }
 body.pa .colophon { padding-bottom: 5.5rem; }
 @media (min-width: 760px) { body.pa .colophon { padding-bottom: 2rem; } }
+
+.sister { font-size: .9rem; }
+.sister a { font-weight: 700; }

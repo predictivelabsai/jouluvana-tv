@@ -51,6 +51,7 @@
   <p>{{.D.FooterPowered}}</p>
   <p><a href="https://jutusta.ee">{{.D.FooterVoice}}</a></p>
   <p><a href="/{{.Lang}}/privacy">{{.D.NavPrivacy}}</a> · Predictive Labs OÜ · {{.Year}}</p>
+  {{if not .Kid}}<p class="sister"><a href="https://tehisaru.tv/uudised" target="_blank" rel="noopener">{{.D.P.Sister}}</a></p>{{end}}
   {{if .Kid}}<p class="plink"><a href="/{{.Lang}}/parents">👪 {{.D.P.Area}}</a></p>{{end}}
 </footer>
 <script src="/static/site.js"></script>
