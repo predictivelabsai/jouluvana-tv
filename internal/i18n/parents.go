@@ -2,16 +2,16 @@ package i18n
 
 // ParentCopy is the text of the parent and guardian area.
 type ParentCopy struct {
-	Area, AreaShort, GateLead, KidsNote, GateSignIn, GateCreate, GoogleBtn, Or             string
-	UnlockTitle, UnlockLead, UnlockBtn, ErrUnlock, BackToSanta                             string
-	TabKids, TabCalls, TabGifts, TabSettings                                               string
-	Hello, StatKids, StatCalls, StatWishes, StatMinutes                                    string
-	ChildrenTitle, ConsentOK, ConsentNo, LastCall, NeverCalled, EditBtn, AddFirst          string
-	CallsTitle, CallsLead, NoCalls, ReadTranscript, NoLines                                string
-	GiftsTitle, GiftsLead, NoWishes, BuyBtn, LettersTitle, GiftNote, NoLetters, NoGifts    string
-	SettingsTitle, SignInMethods, PasswordSet, PasswordNone, Connected, ConnectGoogle      string
-	NotConnected, DataTitle, LockBtn, LockNote, EditChild, SaveBtn, Back, BackCalls        string
-	GoogleFail, GoogleExists, GoogleTaken, GoogleSoon, ChildCalls, SignedInAs, DangerTitle string
+	Area, AreaShort, GateLead, KidsNote, GateSignIn, GateCreate, GoogleBtn, Or                     string
+	UnlockTitle, UnlockLead, UnlockBtn, ErrUnlock, BackToSanta                                     string
+	TabKids, TabCalls, TabGifts, TabSettings                                                       string
+	Hello, StatKids, StatCalls, StatWishes, StatMinutes                                            string
+	ChildrenTitle, ConsentOK, ConsentNo, LastCall, NeverCalled, EditBtn, AddFirst                  string
+	CallsTitle, CallsLead, NoCalls, ReadTranscript, NoLines                                        string
+	GiftsTitle, GiftsLead, NoWishes, BuyBtn, LettersTitle, GiftNote, NoLetters, NoGifts            string
+	SettingsTitle, SignInMethods, PasswordSet, PasswordNone, Connected, ConnectGoogle              string
+	NotConnected, DataTitle, LockBtn, LockNote, EditChild, SaveBtn, Back, BackCalls                string
+	GoogleFail, GoogleExists, GoogleTaken, GoogleSoon, ChildCalls, SignedInAs, DangerTitle, Sister string
 }
 
 func parentCopy(lang string) ParentCopy {
@@ -40,6 +40,7 @@ func parentCopy(lang string) ParentCopy {
 			GoogleFail: "Вход через Google не удался. Попробуйте ещё раз.", GoogleExists: "С этой почтой уже есть аккаунт с паролем. Войдите с паролем, а Google подключите в настройках.",
 			GoogleTaken: "Этот аккаунт Google уже подключён к другому профилю.", GoogleSoon: "Вход через Google скоро появится.",
 			ChildCalls: "Звонки ребёнка", SignedInAs: "Вы вошли как", DangerTitle: "Удаление",
+			Sister: "Сестринский канал: Tehisaru.tv – ИИ-новости на эстонском (бета)",
 		}
 	case "en":
 		return ParentCopy{
@@ -65,6 +66,7 @@ func parentCopy(lang string) ParentCopy {
 			GoogleFail: "Google sign-in did not work. Please try again.", GoogleExists: "There is already a password account with this email. Sign in with the password, then connect Google in Settings.",
 			GoogleTaken: "That Google account is already linked to another profile.", GoogleSoon: "Google sign-in is coming soon.",
 			ChildCalls: "This child's calls", SignedInAs: "Signed in as", DangerTitle: "Deletion",
+			Sister: "Sister channel: Tehisaru.tv – Estonian AI news TV (beta)",
 		}
 	}
 	return ParentCopy{
@@ -90,5 +92,6 @@ func parentCopy(lang string) ParentCopy {
 		GoogleFail: "Google'iga sisselogimine ei õnnestunud. Proovi uuesti.", GoogleExists: "Selle e-posti peal on juba parooliga konto. Logi sisse parooliga ja ühenda Google seadetes.",
 		GoogleTaken: "See Google'i konto on juba teise profiiliga seotud.", GoogleSoon: "Google'iga sisselogimine tuleb varsti.",
 		ChildCalls: "Lapse kõned", SignedInAs: "Sisse logitud:", DangerTitle: "Kustutamine",
+		Sister: "Sõsarkanal: Tehisaru.tv – AI-uudiste TV (beeta)",
 	}
 }

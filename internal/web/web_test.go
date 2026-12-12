@@ -276,6 +276,13 @@ func TestDeviceSessionIsNotParentMode(t *testing.T) {
 	if !strings.Contains(home, "santa-card") || !strings.Contains(home, "callbtn") {
 		t.Fatal("child view lost Santa")
 	}
+	if strings.Contains(home, "tehisaru.tv") {
+		t.Fatal("sister-channel link on the child view")
+	}
+	gateHTML := get(t, ts, h, "/et/parents")
+	if !strings.Contains(gateHTML, "https://tehisaru.tv/uudised") || !strings.Contains(gateHTML, "Sõsarkanal: Tehisaru.tv – AI-uudiste TV (beeta)") || !strings.Contains(gateHTML, "noopener") {
+		t.Fatal("sister-channel link missing from the footer")
+	}
 	// the home visit locked parent mode: the device still calls, but cannot read
 	if code, loc := rawStatus(t, http.MethodGet, base+"/et/parents/calls", h, jar, nil); code != http.StatusFound || !strings.Contains(loc, "/et/parents") {
 		t.Fatalf("locked calls → %d %s", code, loc)
@@ -288,6 +295,9 @@ func TestDeviceSessionIsNotParentMode(t *testing.T) {
 		t.Fatalf("locked delete → %d", code)
 	}
 	id := between(kids, "/et/parents/child/", "\"")
+	if cp := getFollow(t, client, base+"/et/call/"+id, h); strings.Contains(cp, "tehisaru.tv") {
+		t.Fatal("sister-channel link on the call screen")
+	}
 	if code, _ := rawStatus(t, http.MethodGet, base+"/et/call/"+id, h, jar, nil); code != http.StatusOK {
 		t.Fatalf("child call page while locked → %d", code)
 	}
