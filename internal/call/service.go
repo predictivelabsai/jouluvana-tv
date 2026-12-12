@@ -155,10 +155,12 @@ func (s *Service) Start(ctx context.Context, parent store.Parent, child store.Ch
 		return store.Call{}, err
 	}
 	p := &pipe{
-		call:   call,
-		token:  live.SessionToken,
-		wsURL:  live.WSURL,
-		client: s,
+		call:    call,
+		token:   live.SessionToken,
+		wsURL:   live.WSURL,
+		lkURL:   live.LiveKitURL,
+		lkToken: live.LiveKitToken,
+		client:  s,
 	}
 	s.mu.Lock()
 	s.pipes[call.ID] = p
@@ -319,6 +321,22 @@ func (s *Service) ForwardAudio(ctx context.Context, callID, b64 string, rate int
 		return jutusta.ErrNoKey
 	}
 	return p.stt.Send(ctx, b64, rate)
+}
+
+// LiveInfo returns the LiveKit join details for the browser of an open call.
+func (s *Service) LiveInfo(callID string) (url, token string, ok bool) {
+	p := s.pipe(callID)
+	if p == nil || p.lkURL == "" || p.lkToken == "" {
+		return "", "", false
+	}
+	return p.lkURL, p.lkToken, true
+}
+
+// Hello makes Santa greet once the browser is in the room (LITE only).
+func (s *Service) Hello(callID string) {
+	if p := s.pipe(callID); p != nil && p.call.Mode == "lite" {
+		p.sayHello()
+	}
 }
 
 // Interrupt stops the current utterance (barge-in).

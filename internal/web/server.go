@@ -112,6 +112,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/calls/{id}/turn", s.apiTurn)
 	mux.HandleFunc("POST /api/calls/{id}/end", s.apiEnd)
 	mux.HandleFunc("GET /api/calls/{id}/ws", s.callWS)
+	mux.HandleFunc("GET /api/calls/{id}/live", s.apiLive)
 	mux.HandleFunc("/", s.route)
 	return mux
 }

@@ -64,11 +64,7 @@
       <a class="textlink" href="/{{.Lang}}/story">{{.D.HeroSecondary}}</a>
     </p>
   </div>
-  <div class="hearth" aria-hidden="true">
-    <div class="mantle"></div>
-    <div class="fire"><i></i><i></i><i></i></div>
-    <div class="santa-mark"><span class="hat"></span><span class="beard"></span></div>
-  </div>
+  <figure class="hero-santa"><img src="/static/santa.webp" width="1280" height="720" alt="{{.D.HeroAlt}}" fetchpriority="high"></figure>
 </section>
 <section class="steps">
   <h2>{{.D.StepsTitle}}</h2>
@@ -231,7 +227,7 @@
 {{template "foot" .}}{{end}}
 
 {{define "call"}}{{template "head" .}}
-<article class="sheet call" id="call-screen">
+<article class="sheet call" id="call-screen"{{if .Call.Active}} data-call="{{.Call.Call.ID}}" data-mode="{{.Call.Call.Mode}}" data-busy="{{.D.LiveBusy}}" data-on="{{.D.LiveOn}}" data-fail="{{.D.LiveFail}}" data-micfail="{{.D.LiveMicFail}}"{{end}}>
   <p class="kicker">{{.Call.Child.FirstName}}</p>
   <h1>{{.D.CallTitle}}</h1>
   <p class="lead">{{.D.CallLead}}</p>
@@ -252,11 +248,20 @@
     {{end}}
   {{else}}
   <div class="stage">
-    <div class="hearth small" aria-hidden="true"><div class="fire"><i></i><i></i><i></i></div><div class="santa-mark"><span class="hat"></span><span class="beard"></span></div></div>
+    {{if or (eq .Call.Call.Mode "lite") (eq .Call.Call.Mode "full")}}
+    <div class="santa-video" id="santa-stage">
+      <img class="santa-poster" id="santa-poster" src="/static/santa.webp" alt="{{.D.HeroAlt}}">
+      <video id="santa-video" autoplay playsinline></video>
+      <button class="seal" type="button" id="live-connect">{{.D.LiveConnect}}</button>
+    </div>
+    <p class="note" id="live-status" role="status" aria-live="polite"></p>
+    {{else}}
+    <figure class="hero-santa small"><img src="/static/santa.webp" width="1280" height="720" alt="{{.D.HeroAlt}}"></figure>
+    {{end}}
     <p class="timer" data-start="{{.Call.Call.StartedAt}}" data-max="{{.Call.Call.MaxSeconds}}">{{.Call.Minutes}} min</p>
     {{if .Call.Notice}}<p class="note">{{.Call.Notice}}</p>{{end}}
     {{if .Call.Sandbox}}<p class="note">{{.D.SandboxNote}}</p>{{end}}
-    <ol class="lines">
+    <ol class="lines" id="call-lines">
       {{range .Call.Lines}}<li class="{{.Role}}"><span>{{if eq .Role "santa"}}{{$.D.SantaName}}{{else}}{{$.D.You}}{{end}}</span> {{.Body}}</li>{{end}}
     </ol>
     <form method="post" action="/{{.Lang}}/call/{{.Call.Child.ID}}/turn">
