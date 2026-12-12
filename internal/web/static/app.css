@@ -112,3 +112,13 @@ input, select, textarea { font: 1rem/1.4 var(--body); padding: .55rem .7rem; bor
   .hero, .trust { grid-template-columns: 1fr; }
   .hearth { min-height: 220px; }
 }
+.hero-santa { margin: 0; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(40,20,10,.35); background: var(--night); }
+.hero-santa img { display: block; width: 100%; height: auto; }
+.hero-santa.small { max-width: 28rem; }
+.santa-video { position: relative; border-radius: 20px; overflow: hidden; background: var(--night); aspect-ratio: 16 / 9; max-width: 44rem; box-shadow: 0 10px 30px rgba(40,20,10,.35); }
+.santa-video img, .santa-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.santa-video video { display: none; }
+.santa-video.live video { display: block; }
+.santa-video.live img, .santa-video.live button { display: none; }
+.santa-video button { position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%); }
+#partial { color: #6b5a4a; font-style: italic; min-height: 1.4em; }

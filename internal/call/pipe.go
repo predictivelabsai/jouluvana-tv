@@ -26,6 +26,10 @@ type pipe struct {
 	subs        []func(Event)
 	speakCancel context.CancelFunc
 	closed      bool
+	lkURL       string
+	lkToken     string
+	greet       string
+	greeted     bool
 }
 
 func (p *pipe) connectAgent(wsURL, greet string) {
@@ -43,9 +47,34 @@ func (p *pipe) connectAgent(wsURL, greet string) {
 		return
 	}
 	p.agent = agent
+	p.greet = greet
 	p.mu.Unlock()
 	_ = agent.Listen(context.Background())
-	p.speak(greet)
+}
+
+// sayHello speaks the greeting once, after the browser has joined the room,
+// so the child does not miss it.
+func (p *pipe) sayHello() {
+	p.mu.Lock()
+	if p.greeted || p.closed {
+		p.mu.Unlock()
+		return
+	}
+	p.greeted = true
+	p.mu.Unlock()
+	for i := 0; i < 40; i++ {
+		p.mu.Lock()
+		a, c, g := p.agent, p.closed, p.greet
+		p.mu.Unlock()
+		if c {
+			return
+		}
+		if a != nil && g != "" {
+			p.speak(g)
+			return
+		}
+		time.Sleep(500 * time.Millisecond)
+	}
 }
 
 func (p *pipe) speak(text string) {

@@ -54,6 +54,29 @@ func (s *Server) apiEnd(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
+// apiLive hands the signed-in parent's browser the LiveKit join details for
+// its own open call. The LiveAvatar API key never leaves the server.
+func (s *Server) apiLive(w http.ResponseWriter, r *http.Request) {
+	p := s.parent(r)
+	if p == nil {
+		http.Error(w, "auth", http.StatusUnauthorized)
+		return
+	}
+	session, err := s.Store.CallForParent(r.PathValue("id"), p.ID)
+	if err != nil || session.EndedAt != "" {
+		http.NotFound(w, r)
+		return
+	}
+	url, token, ok := s.Calls.LiveInfo(session.ID)
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-store")
+	_ = json.NewEncoder(w).Encode(map[string]string{"mode": session.Mode, "livekit_url": url, "token": token})
+}
+
 func (s *Server) callWS(w http.ResponseWriter, r *http.Request) {
 	p := s.parent(r)
 	if p == nil {
@@ -96,6 +119,8 @@ func (s *Server) callWS(w http.ResponseWriter, r *http.Request) {
 		switch msg.Type {
 		case "audio":
 			_ = s.Calls.ForwardAudio(ctx, session.ID, msg.Audio, msg.SampleRate)
+		case "ready":
+			go s.Calls.Hello(session.ID)
 		case "barge_in":
 			s.Calls.Interrupt(session.ID)
 		case "text":

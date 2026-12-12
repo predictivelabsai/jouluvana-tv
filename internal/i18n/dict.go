@@ -83,6 +83,12 @@ type Dict struct {
 	TranscriptTitle string
 	ContactLabel    string
 	SandboxNote     string
+	LiveConnect     string
+	LiveBusy        string
+	LiveOn          string
+	LiveFail        string
+	LiveMicFail     string
+	HeroAlt         string
 	Saved           string
 	Deleted         string
 	Notices         map[string]string
@@ -161,6 +167,7 @@ func chrome(lang string) Dict {
 			DeleteChild: "Удалить ребёнка", DeleteAll: "Удалить все мои данные",
 			DeleteConfirm: "Я понимаю, что это нельзя отменить", Export: "Скачать мои данные",
 			Say: "Сказать", Placeholder: "Напиши здесь, если микрофон молчит",
+			LiveConnect: "Включить видео и микрофон", LiveBusy: "Соединяем с Сантой…", LiveOn: "Санта на связи. Говорите.", LiveFail: "Не удалось подключить видео. Можно писать текстом ниже.", LiveMicFail: "Микрофон недоступен. Можно писать текстом ниже.", HeroAlt: "Санта у камина",
 			End: "Закончить звонок", You: "Ребёнок",
 			ParentNote:      "Родитель остаётся рядом. Звонок для ребёнка, список желаний — для взрослого.",
 			TranscriptTitle: "Текст разговора", ContactLabel: "Контакт",
@@ -193,6 +200,7 @@ func chrome(lang string) Dict {
 			DeleteChild: "Remove child", DeleteAll: "Delete all my data",
 			DeleteConfirm: "I understand this cannot be undone", Export: "Download my data",
 			Say: "Say", Placeholder: "Type here if the microphone is quiet",
+			LiveConnect: "Connect Santa’s video and microphone", LiveBusy: "Connecting to Santa…", LiveOn: "Santa is on the line. Go ahead and talk.", LiveFail: "Video could not connect. You can type below.", LiveMicFail: "Microphone unavailable. You can type below.", HeroAlt: "Santa by the fireplace",
 			End: "End the call", You: "Child",
 			ParentNote:      "A parent stays with the call. The conversation is for the child. The wish list is for the adult.",
 			TranscriptTitle: "Transcript", ContactLabel: "Contact",
@@ -225,6 +233,7 @@ func chrome(lang string) Dict {
 			DeleteChild: "Kustuta laps", DeleteAll: "Kustuta kõik minu andmed",
 			DeleteConfirm: "Ma saan aru, et seda ei saa tagasi võtta", Export: "Laadi minu andmed alla",
 			Say: "Ütle", Placeholder: "Kirjuta siia, kui mikrofon vaikib",
+			LiveConnect: "Ühenda jõuluvana video ja mikrofon", LiveBusy: "Ühendan jõuluvanaga…", LiveOn: "Jõuluvana on liinil. Räägi vabalt.", LiveFail: "Videot ei saanud ühendada. Võid allpool kirjutada.", LiveMicFail: "Mikrofon pole saadaval. Võid allpool kirjutada.", HeroAlt: "Jõuluvana kamina ääres",
 			End: "Lõpeta kõne", You: "Laps",
 			ParentNote:      "Vanem on kõne juures. Jutt on lapsele, soovide nimekiri jääb täiskasvanule.",
 			TranscriptTitle: "Kõne tekst", ContactLabel: "Kontakt",
