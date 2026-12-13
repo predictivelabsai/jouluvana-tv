@@ -60,6 +60,7 @@ type view struct {
 	Transcript                    transcriptView
 	Kid                           bool
 	LandingFooter                 bool
+	InstallLink                   bool
 	NavMode                       string
 	GoogleOn                      bool
 	Par                           parView
@@ -148,6 +149,10 @@ func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", s.health)
 	mux.HandleFunc("GET /robots.txt", s.robots)
+	mux.HandleFunc("GET /manifest.webmanifest", s.webManifest)
+	mux.HandleFunc("GET /sw.js", s.serviceWorker)
+	mux.HandleFunc("GET /apple-touch-icon.png", s.appleIcon)
+	mux.HandleFunc("GET /apple-touch-icon-precomposed.png", s.appleIcon)
 	mux.HandleFunc("GET /sitemap.xml", s.sitemap)
 	mux.HandleFunc("GET /favicon.ico", func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/static/favicon.svg", http.StatusFound)
@@ -289,6 +294,7 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, name string, v *
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
+	v.InstallLink = installAllowed(name)
 	if err := s.tmpl.ExecuteTemplate(w, name, v); err != nil {
 		log.Printf("template %s: %v", name, err)
 	}

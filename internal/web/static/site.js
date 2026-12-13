@@ -331,3 +331,50 @@
     }).catch(function (err) { console.error("call", err); if (my !== attempt) return; fail(err && err.message && !/^(TypeError|Failed|NetworkError|Load failed)/.test(err.message) && err.message.length < 160 ? err.message : D.trouble); });
   });
 })();
+
+// ---- installable app (PWA): service worker + optional install link on phones
+(function () {
+  "use strict";
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch(function () {});
+    });
+  }
+  var box = document.getElementById("install");
+  if (!box) return; // not on this page (e.g. the child call screen)
+  var KEY = "jv_install_dismissed";
+  function stored() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function standalone() {
+    return (window.matchMedia && (matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || matchMedia("(display-mode: minimal-ui)").matches)) || navigator.standalone === true;
+  }
+  var ua = navigator.userAgent || "";
+  var iOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var small = window.matchMedia && matchMedia("(max-width: 899px)").matches;
+  var touch = (navigator.maxTouchPoints || 0) > 0 || /Android|Mobile/.test(ua);
+  var phone = small && (touch || iOS);
+  if (!phone || standalone() || stored()) return;
+  var go = document.getElementById("install-go"), ios = document.getElementById("install-ios"), x = document.getElementById("install-x");
+  function hide() { box.hidden = true; }
+  x.addEventListener("click", function () { try { localStorage.setItem(KEY, "1"); } catch (e) {} hide(); });
+  window.addEventListener("appinstalled", function () { try { localStorage.setItem(KEY, "1"); } catch (e) {} hide(); });
+  if (iOS) {
+    // iOS has no install prompt: only Safari can add to the Home Screen.
+    var otherBrowser = /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+    if (otherBrowser) return;
+    ios.hidden = false; box.hidden = false; box.dataset.kind = "ios";
+    return;
+  }
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (stored() || standalone()) return;
+    go.hidden = false; box.hidden = false; box.dataset.kind = "android";
+  });
+  go.addEventListener("click", function () {
+    if (!deferred) return;
+    var p = deferred; deferred = null;
+    p.prompt();
+    Promise.resolve(p.userChoice).then(function (c) { if (c && c.outcome === "accepted") hide(); else hide(); }).catch(hide);
+  });
+})();
