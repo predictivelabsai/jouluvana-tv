@@ -133,7 +133,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/calls/{id}/ws", s.callWS)
 	mux.HandleFunc("GET /api/calls/{id}/live", s.apiLive)
 	mux.HandleFunc("/", s.route)
-	return mux
+	return s.keepSignedIn(mux)
 }
 
 func (s *Server) route(w http.ResponseWriter, r *http.Request) {
@@ -275,18 +275,42 @@ func (s *Server) parent(r *http.Request) *store.Parent {
 // loginParent is a fresh sign-in: it links this device to the family for a year
 // and opens parent mode for half an hour.
 func (s *Server) loginParent(w http.ResponseWriter, id string) error {
-	raw, err := s.Store.CreateSession(id, 365*24*time.Hour)
+	raw, err := s.Store.CreateSession(id, sessionTTL)
 	if err != nil {
 		return err
 	}
 	if err := s.unlockParent(w, id); err != nil {
 		return err
 	}
+	s.setSessionCookie(w, raw)
+	return nil
+}
+
+// sessionTTL is how long a device stays signed in after its last visit. The
+// cookie carries both Max-Age and Expires so it is never a browser-session cookie.
+const sessionTTL = 365 * 24 * time.Hour
+
+func (s *Server) setSessionCookie(w http.ResponseWriter, raw string) {
 	http.SetCookie(w, &http.Cookie{
 		Name: "jv_session", Value: raw, Path: "/", HttpOnly: true,
-		SameSite: http.SameSiteLaxMode, Secure: s.secure(), MaxAge: 365 * 24 * 3600,
+		SameSite: http.SameSiteLaxMode, Secure: s.secure(),
+		MaxAge: int(sessionTTL.Seconds()), Expires: time.Now().Add(sessionTTL).UTC(),
 	})
-	return nil
+}
+
+// keepSignedIn renews a live device session on use: the stored expiry and the
+// cookie both move out to a full year again (at most about once a day per
+// device). It never signs anyone out; the parent-mode re-lock is separate.
+func (s *Server) keepSignedIn(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if c, err := r.Cookie("jv_session"); err == nil && c.Value != "" &&
+			!strings.HasPrefix(r.URL.Path, "/static/") && r.URL.Path != "/healthz" {
+			if ok, err := s.Store.RenewSession(c.Value, sessionTTL, 24*time.Hour); err == nil && ok {
+				s.setSessionCookie(w, c.Value)
+			}
+		}
+		next.ServeHTTP(w, r)
+	})
 }
 
 func (s *Server) csrf(w http.ResponseWriter, r *http.Request) string {
