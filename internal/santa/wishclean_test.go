@@ -21,4 +21,3 @@ func TestCleanWish(t *testing.T) {
 		}
 	}
 }
-
