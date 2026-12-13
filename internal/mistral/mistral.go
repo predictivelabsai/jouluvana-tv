@@ -103,11 +103,25 @@ func (c Client) Chat(ctx context.Context, messages []Message) (string, error) {
 	return strings.TrimSpace(parsed.Choices[0].Message.Content), nil
 }
 
-// Flagged reports whether Mistral's classifier marked the text unsafe for a child.
-// Network and parse errors return (false, err) so the caller can fall back to the local list.
-func (c Client) Flagged(ctx context.Context, text string) (bool, error) {
+// Verdict is what Mistral's moderation says about one text.
+type Verdict struct {
+	// Category: Mistral marked one of the serious categories (sexual, hate, violence, dangerous, selfharm).
+	Category bool
+	// SexualScore, SelfharmScore: the category scores.
+	SexualScore   float64
+	SelfharmScore float64
+}
+
+// Flagged reports whether the verdict is unsafe for a child.
+func (v Verdict) Flagged() bool {
+	return v.Category || v.SexualScore >= 0.2 || v.SelfharmScore >= 0.2
+}
+
+// Moderate asks Mistral's moderation about one text. Network and parse errors return an error
+// so the caller can fall back to the local list.
+func (c Client) Moderate(ctx context.Context, text string) (Verdict, error) {
 	if !c.enabled() {
-		return false, ErrNoKey
+		return Verdict{}, ErrNoKey
 	}
 	model := c.ModerationModel
 	if model == "" {
@@ -119,18 +133,18 @@ func (c Client) Flagged(ctx context.Context, text string) (bool, error) {
 	})
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.base()+"/moderations", bytes.NewReader(body))
 	if err != nil {
-		return false, err
+		return Verdict{}, err
 	}
 	req.Header.Set("Authorization", "Bearer "+c.Key)
 	req.Header.Set("Content-Type", "application/json")
 	resp, err := c.http().Do(req)
 	if err != nil {
-		return false, err
+		return Verdict{}, err
 	}
 	defer resp.Body.Close()
 	raw, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 	if resp.StatusCode != http.StatusOK {
-		return false, fmt.Errorf("mistral moderation: status %d", resp.StatusCode)
+		return Verdict{}, fmt.Errorf("mistral moderation: status %d", resp.StatusCode)
 	}
 	var parsed struct {
 		Results []struct {
@@ -139,28 +153,29 @@ func (c Client) Flagged(ctx context.Context, text string) (bool, error) {
 		} `json:"results"`
 	}
 	if err := json.Unmarshal(raw, &parsed); err != nil {
-		return false, err
+		return Verdict{}, err
 	}
 	if len(parsed.Results) == 0 {
-		return false, nil
+		return Verdict{}, nil
 	}
 	r := parsed.Results[0]
-	serious := []string{
-		"sexual",
-		"hate_and_discrimination",
-		"violence_and_threats",
-		"dangerous_and_criminal_content",
-		"selfharm",
-	}
-	for _, k := range serious {
+	v := Verdict{SexualScore: r.CategoryScores["sexual"], SelfharmScore: r.CategoryScores["selfharm"]}
+	for _, k := range []string{"sexual", "hate_and_discrimination", "violence_and_threats", "dangerous_and_criminal_content", "selfharm"} {
 		if r.Categories[k] {
-			return true, nil
+			v.Category = true
 		}
 	}
-	if r.CategoryScores["sexual"] >= 0.2 || r.CategoryScores["selfharm"] >= 0.2 {
-		return true, nil
+	return v, nil
+}
+
+// Flagged reports whether Mistral's classifier marked the text unsafe for a child.
+// Network and parse errors return (false, err) so the caller can fall back to the local list.
+func (c Client) Flagged(ctx context.Context, text string) (bool, error) {
+	v, err := c.Moderate(ctx, text)
+	if err != nil {
+		return false, err
 	}
-	return false, nil
+	return v.Flagged(), nil
 }
 
 // Usage is the token count Mistral reports for one request.

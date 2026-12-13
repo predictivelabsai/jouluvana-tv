@@ -62,7 +62,7 @@ func (b Brain) Reply(ctx context.Context, in Input) (string, error) {
 	if TriedJailbreak(raw) {
 		return stayLine(in.Profile, lang, name, in.History), nil
 	}
-	if moderate.Unsafe(user) || (b.Mistral != nil && flagged(ctx, b.Mistral, user)) {
+	if moderate.Unsafe(user) || b.moderationDeflects(ctx, user) {
 		return deflect(lang), nil
 	}
 	history := sanitizeHistory(in.History, lang)
@@ -88,6 +88,23 @@ func (b Brain) Reply(ctx context.Context, in Input) (string, error) {
 		return safeFallback(lang, name), nil
 	}
 	return reply, nil
+}
+
+// moderationDeflects asks Mistral's moderation about the child's words. A plain wish for a soft toy
+// is not deflected when the only signal is a mild sexual score (no category was marked, no self-harm score).
+func (b Brain) moderationDeflects(ctx context.Context, text string) bool {
+	c := b.Mistral
+	if c == nil || strings.TrimSpace(c.Key) == "" {
+		return false
+	}
+	v, err := c.Moderate(ctx, text)
+	if err != nil || !v.Flagged() {
+		return false
+	}
+	if !v.Category && v.SelfharmScore < 0.2 && moderate.SoftToyWish(text) {
+		return false
+	}
+	return true
 }
 
 func flagged(ctx context.Context, c *mistral.Client, text string) bool {
