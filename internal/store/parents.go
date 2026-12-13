@@ -212,6 +212,7 @@ func (s *Store) deleteChildRows(id string) error {
 	for _, q := range []string{
 		`DELETE FROM wishes WHERE child_id = ?`,
 		`DELETE FROM lines WHERE call_id IN (SELECT id FROM calls WHERE child_id = ?)`,
+		`DELETE FROM call_insights WHERE call_id IN (SELECT id FROM calls WHERE child_id = ?)`,
 		`DELETE FROM calls WHERE child_id = ?`,
 		`DELETE FROM letters WHERE child_id = ?`,
 		`DELETE FROM children WHERE id = ?`,

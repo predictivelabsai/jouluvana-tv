@@ -1,0 +1,73 @@
+{{define "admin"}}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin · Santa sites</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#18181b;background:#f4f4f5}
+.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:#18181b;color:#e4e4e7;padding:20px 14px}aside h1{font-size:15px;margin:0 0 4px;color:#fff}aside .sub{font-size:12px;color:#a1a1aa;margin:0 0 18px}
+aside nav a{display:block;color:#d4d4d8;text-decoration:none;padding:8px 10px;border-radius:8px;margin-bottom:2px}aside nav a[aria-current]{background:#3f3f46;color:#fff}
+aside form{margin-top:18px}aside .who{font-size:12px;color:#a1a1aa;word-break:break-all;margin-top:24px}
+main{padding:22px 26px;max-width:1200px}h2{margin:0 0 14px;font-size:20px}h3{font-size:15px;margin:22px 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.kpi{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:12px 14px}.kpi b{display:block;font-size:22px}.kpi span{color:#52525b;font-size:12px}.kpi small{display:block;color:#a1a1aa;font-size:11px}
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:12px;margin-top:14px}
+.chart{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:12px 14px;margin:0}.chart figcaption{font-weight:600;margin-bottom:6px}.chart svg{width:100%;height:auto}
+.hb{display:grid;grid-template-columns:150px 1fr 40px;gap:8px;align-items:center;margin:5px 0}.hbt{background:#f4f4f5;border-radius:6px;height:14px;display:block}.hbt span{display:block;height:14px;border-radius:6px}.hbn{text-align:right;color:#52525b}.hbl{text-transform:capitalize}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e4e4e7;border-radius:12px;overflow:hidden}th,td{padding:8px 10px;border-bottom:1px solid #f0f0f2;text-align:left;vertical-align:top}th{background:#fafafa;font-size:12px;color:#52525b}
+.bar{height:8px;background:#e4e4e7;border-radius:4px;min-width:120px}.bar span{display:block;height:8px;border-radius:4px;background:#16a34a}.bar.warn span{background:#dc2626}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:1px 8px;font-size:11px;margin:1px}.flag{background:#fee2e2;color:#991b1b}.ok{background:#dcfce7;color:#166534}
+.muted{color:#71717a}.note{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:10px 14px;color:#52525b;font-size:12px}
+form.search{display:flex;gap:8px;margin-bottom:12px;align-items:center}input[type=search]{flex:1;padding:8px 10px;border:1px solid #d4d4d8;border-radius:8px}
+button,.btn{background:#18181b;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;font-size:13px}aside button{background:#3f3f46;width:100%}
+.tr{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:6px 0}.ln{display:grid;grid-template-columns:110px 70px 1fr;gap:10px;padding:6px 14px}.ln:nth-child(even){background:#fafafa}.ln .t{color:#a1a1aa;font-variant-numeric:tabular-nums;font-size:12px}.ln .r{font-weight:600}.ln.santa .r{color:#b91c1c}.ln.child .r{color:#1d4ed8}
+mark{background:#fef08a}
+.refused{max-width:520px;margin:12vh auto;background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:26px}
+@media(max-width:760px){.shell{grid-template-columns:1fr}aside{padding:12px}.charts{grid-template-columns:1fr}}
+</style></head><body>
+{{if eq .Page "refused"}}
+<div class="refused"><h2>Admin area: access refused</h2><p>{{.Message}}</p>{{if .GoogleOn}}<p><a class="btn" href="/auth/google/start?mode=admin">Sign in with Google</a></p>{{end}}<p class="muted">403 · This area is for site administrators only.</p></div>
+{{else}}
+<div class="shell">
+<aside><h1>🎅 Santa admin</h1><p class="sub">jouluvana.tv · talktosanta.tv</p>
+<nav>{{range .Nav}}<a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}</nav>
+<p class="who">Signed in as<br>{{.Email}}</p>
+<form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{.CSRF}}"><button>Sign out of admin</button></form>
+</aside>
+<main>
+{{if eq .Page "dashboard"}}
+<h2>Dashboard</h2>
+<div class="kpis">{{range .KPIs}}<div class="kpi"><span>{{.Label}}</span><b>{{.Value}}</b><small>{{.Note}}</small></div>{{end}}</div>
+<div class="charts">{{range .Charts}}{{.}}{{end}}</div>
+<h3>Limits vs usage</h3>
+<table><tr><th>Limit</th><th>Used</th><th>Cap</th><th></th><th>Note</th></tr>
+{{range .Limits}}<tr><td>{{.Label}}</td><td>{{.Used}}</td><td>{{.Cap}}</td><td>{{if .Pct}}<div class="bar{{if .Warn}} warn{{end}}"><span style="width:{{.Pct}}%"></span></div>{{end}}</td><td class="muted">{{.Note}}</td></tr>{{end}}</table>
+<h3>How costs are estimated</h3>
+<div class="note"><ul>{{range .Assumptions}}<li>{{.}}</li>{{end}}</ul></div>
+{{else if eq .Page "calls"}}
+<h2>Calls &amp; transcripts</h2>
+<form class="search" method="get" action="/admin/calls"><input type="search" name="q" value="{{.Query}}" placeholder="Search transcripts, child first name, parent e-mail or call id"><label><input type="checkbox" name="flagged" value="1"{{if .FlaggedOnly}} checked{{end}}> flagged only</label><button>Search</button></form>
+{{template "admincalls" .}}
+{{else if eq .Page "call"}}
+{{with .Call}}<h2>Call with {{.ChildName}} ({{.ChildAge}}) · {{.Day}}</h2>
+<p class="muted">{{.StartedAt}} · {{.DurationSec}} s · {{.Language}} · {{.Mode}}{{if .Sandbox}} (sandbox){{end}} · parent {{.Email}} · id {{.ID}}</p>
+{{if .Classified}}<div class="note"><b>Topics:</b> {{range .Insight.Topics}}<span class="tag">{{.}}</span>{{end}} <b>Wishes:</b> {{range .Insight.WishCategories}}<span class="tag ok">{{.}}</span>{{end}}<br>
+<b>Flags:</b> {{if .Insight.PersonalInfo}}<span class="tag flag">personal info</span>{{end}}{{if .Insight.Distress}}<span class="tag flag">distress</span>{{end}}{{if .Insight.Unsafe}}<span class="tag flag">unsafe</span>{{end}}{{if not (or .Insight.PersonalInfo .Insight.Distress .Insight.Unsafe)}}<span class="tag ok">none</span>{{end}} {{.Insight.Notes}}<br>
+<b>Summary:</b> {{.Insight.Summary}} <span class="muted">({{.Insight.Method}})</span></div>{{else}}<div class="note">Not classified yet.</div>{{end}}{{end}}
+<h3>Transcript</h3>
+<div class="tr">{{range .Lines}}<div class="ln {{.Role}}"><span class="t">{{.CreatedAt}}</span><span class="r">{{if eq .Role "santa"}}Santa{{else}}Child{{end}}</span><span>{{.Body}}</span></div>{{else}}<p class="muted" style="padding:0 14px">No lines.</p>{{end}}</div>
+{{else if eq .Page "topics"}}
+<h2>Topics &amp; safety</h2>
+<div class="note">{{.Notice}} Each finished call is classified once (Mistral, one request per transcript; keyword rules when no key). <form method="post" action="/admin/classify" style="display:inline"><input type="hidden" name="csrf" value="{{.CSRF}}"><button>Classify waiting calls now</button></form></div>
+<div class="charts">{{range .Charts}}{{.}}{{end}}</div>
+<h3>Flagged calls</h3>
+{{template "admincalls" .}}
+{{end}}
+</main></div>
+{{end}}
+</body></html>{{end}}
+
+{{define "admincalls"}}<table><tr><th>When</th><th>Child</th><th>Parent</th><th>Lang · mode</th><th>Length</th><th>Topics</th><th>Flags</th></tr>
+{{range .Calls}}<tr><td><a href="/admin/calls/{{.ID}}">{{.Day}}</a><br><span class="muted">{{.LineCount}} lines</span></td><td>{{.ChildName}} ({{.ChildAge}})</td><td class="muted">{{.Email}}</td><td>{{.Language}} · {{.Mode}}{{if .Sandbox}} · sandbox{{end}}</td><td>{{.DurationSec}} s</td>
+<td>{{range .Insight.Topics}}<span class="tag">{{.}}</span>{{end}}{{if .Snippet}}<br><span class="muted">“{{.Snippet}}”</span>{{end}}</td>
+<td>{{if .Insight.PersonalInfo}}<span class="tag flag">personal info</span>{{end}}{{if .Insight.Distress}}<span class="tag flag">distress</span>{{end}}{{if .Insight.Unsafe}}<span class="tag flag">unsafe</span>{{end}}{{if not .Classified}}<span class="muted">pending</span>{{end}}</td></tr>
+{{else}}<tr><td colspan="7" class="muted">No calls.</td></tr>{{end}}</table>{{end}}

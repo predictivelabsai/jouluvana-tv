@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"log"
 	"net/http"
 	"os"
@@ -37,6 +38,9 @@ func main() {
 	srv, err := web.New(st, cfg, calls)
 	if err != nil {
 		log.Fatal(err)
+	}
+	if cfg.AdminClassifier {
+		go srv.RunClassifier(context.Background())
 	}
 	addr := cfg.Host + ":" + cfg.Port
 	log.Printf("jouluvana listening on %s", addr)
