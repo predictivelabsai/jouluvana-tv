@@ -8,7 +8,7 @@ import (
 
 func (s *Server) robots(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-	fmt.Fprintf(w, "User-agent: *\nAllow: /\nSitemap: %s\n", s.canonical(r, "/sitemap.xml"))
+	fmt.Fprintf(w, "User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: %s\n", s.canonical(r, "/sitemap.xml"))
 }
 
 func (s *Server) sitemap(w http.ResponseWriter, r *http.Request) {

@@ -13,6 +13,8 @@ import (
 	"github.com/predictivelabsai/jouluvana-tv/internal/call"
 	"github.com/predictivelabsai/jouluvana-tv/internal/config"
 	"github.com/predictivelabsai/jouluvana-tv/internal/i18n"
+	"github.com/predictivelabsai/jouluvana-tv/internal/insights"
+	"github.com/predictivelabsai/jouluvana-tv/internal/mistral"
 	"github.com/predictivelabsai/jouluvana-tv/internal/store"
 )
 
@@ -26,6 +28,8 @@ type Server struct {
 	Calls  *call.Service
 	tmpl   *template.Template
 	google googleEndpoints
+
+	classifier insights.Classifier
 }
 
 type navLink struct {
@@ -111,7 +115,12 @@ func New(st *store.Store, cfg config.Config, calls *call.Service) (*Server, erro
 	if err != nil {
 		return nil, err
 	}
-	return &Server{Store: st, Cfg: cfg, Calls: calls, tmpl: tmpl, google: defaultGoogle()}, nil
+	srv := &Server{Store: st, Cfg: cfg, Calls: calls, tmpl: tmpl, google: defaultGoogle()}
+	srv.classifier = insights.Classifier{Model: cfg.MistralModel}
+	if strings.TrimSpace(cfg.MistralKey) != "" {
+		srv.classifier.LLM = &mistral.Client{Key: cfg.MistralKey, Base: cfg.MistralURL, Model: cfg.MistralModel}
+	}
+	return srv, nil
 }
 
 // Handler is the HTTP router.
@@ -135,6 +144,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/calls/{id}/end", s.apiEnd)
 	mux.HandleFunc("GET /api/calls/{id}/ws", s.callWS)
 	mux.HandleFunc("GET /api/calls/{id}/live", s.apiLive)
+	mux.HandleFunc("/admin", s.adminRoute)
+	mux.HandleFunc("/admin/", s.adminRoute)
 	mux.HandleFunc("/", s.route)
 	return s.keepSignedIn(mux)
 }

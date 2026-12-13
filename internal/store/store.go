@@ -174,7 +174,10 @@ func (s *Store) q(query string) string {
 }
 
 func (s *Store) migrate() error {
-	_, err := s.db.Exec(schema)
+	if _, err := s.db.Exec(schema); err != nil {
+		return err
+	}
+	_, err := s.db.Exec(adminSchema)
 	return err
 }
 

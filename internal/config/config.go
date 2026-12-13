@@ -19,6 +19,12 @@ const (
 	DefaultCallsPerChild   = 3
 	DefaultDailyMinutes    = 120
 	DefaultMaxConcurrent   = 2
+	DefaultAdminEmails     = "kaljuvee@gmail.com"
+	// LiveAvatar Essential plan: $99 for 1,110 credits, overage $0.095 (docs.liveavatar.com/docs/faq/credits).
+	DefaultCreditUSD = 0.09
+	// mistral-small list price per million tokens.
+	DefaultMistralInUSD  = 0.10
+	DefaultMistralOutUSD = 0.30
 )
 
 // Config is everything the process needs. Secrets stay on the server.
@@ -71,6 +77,15 @@ type Config struct {
 
 	ContactEmail string
 	Sites        Sites
+
+	// AdminEmails may open /admin after a verified Google sign-in. Nothing else grants admin.
+	AdminEmails []string
+	// AdminClassifier runs the after-call topic and safety classifier in the background.
+	AdminClassifier bool
+	// Cost estimate inputs for the admin dashboard (USD). They are estimates, not invoices.
+	CostCreditUSD     float64
+	CostMistralInUSD  float64
+	CostMistralOutUSD float64
 }
 
 // Load reads the process environment. Missing keys are empty, and the app
@@ -116,6 +131,16 @@ func Load() Config {
 		GoogleClientSecret:  os.Getenv("GOOGLE_CLIENT_SECRET"),
 	}
 	c.Sites = loadSites()
+	c.AdminEmails = parseEmails(env("ADMIN_EMAILS", DefaultAdminEmails))
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("ADMIN_CLASSIFIER"))) {
+	case "0", "false", "no", "off":
+		c.AdminClassifier = false
+	default:
+		c.AdminClassifier = true
+	}
+	c.CostCreditUSD = envFloat("COST_LIVEAVATAR_USD_PER_CREDIT", DefaultCreditUSD)
+	c.CostMistralInUSD = envFloat("COST_MISTRAL_USD_PER_M_IN", DefaultMistralInUSD)
+	c.CostMistralOutUSD = envFloat("COST_MISTRAL_USD_PER_M_OUT", DefaultMistralOutUSD)
 	switch strings.ToLower(strings.TrimSpace(os.Getenv("LIVEAVATAR_SANDBOX"))) {
 	case "0", "false", "no", "off":
 		c.LiveAvatarSandbox = false
@@ -203,4 +228,42 @@ func envInt(k string, def int) int {
 		return def
 	}
 	return n
+}
+
+// IsAdmin reports whether a Google-verified address is on the admin allowlist.
+// The comparison is exact after lower-casing; an empty address is never admin.
+func (c Config) IsAdmin(email string) bool {
+	e := strings.ToLower(strings.TrimSpace(email))
+	if e == "" {
+		return false
+	}
+	for _, a := range c.AdminEmails {
+		if a == e {
+			return true
+		}
+	}
+	return false
+}
+
+func parseEmails(v string) []string {
+	var out []string
+	for _, p := range strings.FieldsFunc(v, func(r rune) bool { return r == ',' || r == ';' || r == ' ' || r == '\n' }) {
+		p = strings.ToLower(strings.TrimSpace(p))
+		if strings.Count(p, "@") == 1 && !strings.HasPrefix(p, "@") && !strings.HasSuffix(p, "@") {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+func envFloat(k string, def float64) float64 {
+	v := strings.TrimSpace(os.Getenv(k))
+	if v == "" {
+		return def
+	}
+	f, err := strconv.ParseFloat(v, 64)
+	if err != nil || f < 0 {
+		return def
+	}
+	return f
 }
