@@ -48,6 +48,9 @@ type view struct {
 	Year                          int
 	Page                          i18n.Page
 	HasPage                       bool
+	LegalHTML                     template.HTML
+	LegalTitle, LegalKicker       string
+	Legal                         []navLink
 	Dash                          dashView
 	Call                          callView
 	Transcript                    transcriptView
@@ -179,8 +182,8 @@ func (s *Server) dispatch(w http.ResponseWriter, r *http.Request, lang, rest str
 		s.article(w, r, v, "helpers")
 	case rest == "/traditions":
 		s.article(w, r, v, "traditions")
-	case rest == "/privacy":
-		s.article(w, r, v, "privacy")
+	case rest == "/privacy" || rest == "/terms" || rest == "/cookies":
+		s.legal(w, r, v, strings.TrimPrefix(rest, "/"))
 	case rest == "/faq":
 		s.faq(w, r, v)
 	case rest == "/letter":
@@ -240,7 +243,6 @@ func (s *Server) prepare(w http.ResponseWriter, r *http.Request, lang, rest stri
 		{"/letter", d.NavLetter},
 		{"/traditions", d.NavTraditions},
 		{"/faq", d.NavFAQ},
-		{"/privacy", d.NavPrivacy},
 		{"/parents", d.P.Area},
 	}
 	for _, it := range items {
@@ -248,6 +250,7 @@ func (s *Server) prepare(w http.ResponseWriter, r *http.Request, lang, rest stri
 			Href: langPath(lang, it.path), Label: it.label, Current: rest == it.path || (it.path == "" && (rest == "" || rest == "/")),
 		})
 	}
+	v.Legal = legalLinks(lang, rest)
 	return v
 }
 

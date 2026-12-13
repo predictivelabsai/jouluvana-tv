@@ -261,3 +261,17 @@ body.pa .colophon { padding-bottom: 5.5rem; }
 
 .sister { font-size: .9rem; }
 .sister a { font-weight: 700; }
+
+/* Legal pages */
+.legal { max-width: 46rem; margin-inline: auto; line-height: 1.6; }
+.legal h2 { margin: 1.6rem 0 .4rem; font-size: 1.2rem; }
+.legal ul { padding-left: 1.2rem; }
+.legal li { margin: .3rem 0; }
+.legal .tw { overflow-x: auto; margin: .8rem 0; }
+.legal table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.legal th, .legal td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+.legal th { background: var(--soft); }
+.legal code { background: var(--soft); border-radius: 6px; padding: .05rem .35rem; }
+.legal-links { display: flex; flex-wrap: wrap; gap: .1rem .3rem; margin: .7rem 0 0; padding-top: .7rem; border-top: 1px solid var(--line); }
+.legal-links a { font-size: .9rem; font-weight: 600; opacity: .85; }
+.legal-foot a { text-decoration: underline; text-underline-offset: 2px; }

@@ -32,6 +32,7 @@
         {{else if eq .NavMode "parent"}}{{range .Nav}}<a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}<a href="/{{.Lang}}/">🎅 {{.D.P.BackToSanta}}</a>
         {{else}}{{range .Nav}}<a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}{{end}}
       </nav>
+      <p class="legal-links">{{range .Legal}}<a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}</p>
       <p class="langs">
         <a href="{{.HrefET}}" hreflang="et" lang="et"{{if eq .Lang "et"}} aria-current="true"{{end}}>Eesti</a>
         <a href="{{.HrefRU}}" hreflang="ru" lang="ru"{{if eq .Lang "ru"}} aria-current="true"{{end}}>Русский</a>
@@ -50,7 +51,7 @@
 <footer class="colophon">
   <p>{{.D.FooterPowered}}</p>
   <p><a href="https://jutusta.ee">{{.D.FooterVoice}}</a></p>
-  <p><a href="/{{.Lang}}/privacy">{{.D.NavPrivacy}}</a> · Predictive Labs OÜ · {{.Year}}</p>
+  <p class="legal-foot">{{range .Legal}}<a href="{{.Href}}">{{.Label}}</a> · {{end}}Predictive Labs OÜ · {{.Year}}</p>
   {{if not .Kid}}<p class="sister"><a href="https://tehisaru.tv/uudised" target="_blank" rel="noopener">{{.D.P.Sister}}</a></p>{{end}}
   {{if .Kid}}<p class="plink"><a href="/{{.Lang}}/parents">👪 {{.D.P.Area}}</a></p>{{end}}
 </footer>
@@ -89,7 +90,14 @@
     {{if .Bullets}}<ul>{{range .Bullets}}<li>{{.}}</li>{{end}}</ul>{{end}}
   </section>
   {{end}}
-  {{if eq .Rest "/privacy"}}<p class="contact">{{.D.ContactLabel}}: <a href="mailto:{{.Contact}}">{{.Contact}}</a></p>{{end}}
+</article>
+{{template "foot" .}}{{end}}
+
+{{define "legal"}}{{template "head" .}}
+<article class="sheet legal">
+  <p class="kicker">{{.LegalKicker}}</p>
+  <h1>{{.LegalTitle}}</h1>
+  {{.LegalHTML}}
 </article>
 {{template "foot" .}}{{end}}
 
