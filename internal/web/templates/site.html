@@ -17,6 +17,12 @@
 <meta property="og:locale" content="{{.OGLocale}}">
 <meta name="csrf" content="{{.CSRF}}">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{{.Wordmark}}">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body class="{{.BodyClass}}">
@@ -48,6 +54,7 @@
 
 {{define "foot"}}
 </main>
+{{if .InstallLink}}{{template "install" .}}{{end}}
 <footer class="colophon">
   <p>{{footerPowered .D.FooterPowered}}</p>
   <p><a href="https://jutusta.ee">{{.D.FooterVoice}}</a></p>
@@ -59,6 +66,12 @@
 </body>
 </html>
 {{end}}
+
+{{define "install"}}<aside class="install" id="install" hidden data-kind="">
+  <button class="install-go" type="button" id="install-go" hidden><span aria-hidden="true">📲</span> <span>{{.D.InstallApp}}</span></button>
+  <p class="install-ios" id="install-ios" hidden><span aria-hidden="true">📲</span> {{.D.InstallIOS}}</p>
+  <button class="install-x" type="button" id="install-x" aria-label="{{.D.InstallClose}}">✕</button>
+</aside>{{end}}
 
 {{define "home"}}{{template "head" .}}
 <section class="stage" id="home">

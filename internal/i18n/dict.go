@@ -17,6 +17,9 @@ type Dict struct {
 	NavAccount      string
 	FooterPowered   string
 	FooterVoice     string
+	InstallApp      string
+	InstallIOS      string
+	InstallClose    string
 	HeroKicker      string
 	HeroTitle       string
 	HeroLead        string
@@ -173,7 +176,8 @@ func chrome(lang string) Dict {
 			Menu: "Меню", Skip: "К содержанию",
 			FooterPowered: "Работает на Mistral AI — сила европейского суверенного Санты",
 			FooterVoice:   "Голос: Jutusta",
-			Email:         "Эл. почта", Password: "Пароль", Password2: "Пароль ещё раз",
+			InstallApp:    "Установить приложение", InstallIOS: "Нажми «Поделиться», затем «На экран „Домой“»", InstallClose: "Закрыть",
+			Email: "Эл. почта", Password: "Пароль", Password2: "Пароль ещё раз",
 			SubmitLogin: "Войти", SubmitRegister: "Создать аккаунт",
 			HaveAccount: "Уже есть аккаунт", NeedAccount: "Нужен аккаунт",
 			MagicSend: "Прислать ссылку", Logout: "Выйти",
@@ -210,7 +214,8 @@ func chrome(lang string) Dict {
 			Menu: "Menu", Skip: "Skip to content",
 			FooterPowered: "Powered by Mistral AI – powering European Sovereign Santa",
 			FooterVoice:   "Voice: Jutusta",
-			Email:         "Email", Password: "Password", Password2: "Password again",
+			InstallApp:    "Install the app", InstallIOS: "Tap Share, then “Add to Home Screen”", InstallClose: "Close",
+			Email: "Email", Password: "Password", Password2: "Password again",
 			SubmitLogin: "Log in", SubmitRegister: "Create account",
 			HaveAccount: "I already have an account", NeedAccount: "I need an account",
 			MagicSend: "Email me a link", Logout: "Log out",
@@ -247,7 +252,8 @@ func chrome(lang string) Dict {
 			Menu: "Menüü", Skip: "Sisu juurde",
 			FooterPowered: "Töötab Mistral AI toel – Euroopa suveräänse jõuluvana jõud",
 			FooterVoice:   "Hääl: Jutusta",
-			Email:         "E-post", Password: "Parool", Password2: "Parool veel kord",
+			InstallApp:    "Paigalda äpp", InstallIOS: "Puuduta Jaga, siis „Lisa avakuvale“", InstallClose: "Sulge",
+			Email: "E-post", Password: "Parool", Password2: "Parool veel kord",
 			SubmitLogin: "Sisene", SubmitRegister: "Loo konto",
 			HaveAccount: "Mul on juba konto", NeedAccount: "Vajan kontot",
 			MagicSend: "Saada link", Logout: "Välju",
