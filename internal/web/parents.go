@@ -18,6 +18,9 @@ import (
 // sign-in creates, so a child holding the device cannot open it.
 const unlockTTL = 30 * time.Minute
 
+// maxCallerAge is the highest age accepted for a caller profile. Adults may call Santa too.
+const maxCallerAge = 120
+
 func (s *Server) unlockParent(w http.ResponseWriter, parentID string) error {
 	raw, err := s.Store.CreateUnlock(parentID, unlockTTL)
 	if err != nil {
@@ -384,7 +387,7 @@ func (s *Server) addChild(w http.ResponseWriter, r *http.Request, v *view, p *st
 		s.failParent(w, r, v, p, v.D.ErrName)
 		return
 	}
-	if err != nil || age < 1 || age > 14 {
+	if err != nil || age < 1 || age > maxCallerAge {
 		s.failParent(w, r, v, p, v.D.ErrAge)
 		return
 	}
@@ -429,7 +432,7 @@ func (s *Server) childRoute(w http.ResponseWriter, r *http.Request, v *view, p *
 		name, ok := cleanName(r.FormValue("name"))
 		age, aerr := strconv.Atoi(strings.TrimSpace(r.FormValue("age")))
 		lang := r.FormValue("language")
-		if !ok || aerr != nil || age < 1 || age > 14 || !validLang(lang) {
+		if !ok || aerr != nil || age < 1 || age > maxCallerAge || !validLang(lang) {
 			v.FormError = v.D.ErrName
 			if ok {
 				v.FormError = v.D.ErrAge

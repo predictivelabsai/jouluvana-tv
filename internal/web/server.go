@@ -59,6 +59,7 @@ type view struct {
 	Call                          callView
 	Transcript                    transcriptView
 	Kid                           bool
+	LandingFooter                 bool
 	NavMode                       string
 	GoogleOn                      bool
 	Par                           parView

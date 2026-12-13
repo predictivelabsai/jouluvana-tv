@@ -88,7 +88,7 @@
   <h2>{{.D.AddChild}}</h2>
   <div class="frow">
     <label>{{.D.Name}}<input name="name" required maxlength="40" autocomplete="off"></label>
-    <label>{{.D.Age}}<input name="age" type="number" inputmode="numeric" min="1" max="14" required></label>
+    <label>{{.D.Age}}<input name="age" type="number" inputmode="numeric" min="1" max="120" required></label>
   </div>
   <label>{{.D.LanguageWord}}
     <select name="language">
@@ -202,7 +202,7 @@
     <input type="hidden" name="csrf" value="{{$.CSRF}}">
     <div class="frow">
       <label>{{$.D.Name}}<input name="name" required maxlength="40" value="{{.Child.FirstName}}"></label>
-      <label>{{$.D.Age}}<input name="age" type="number" inputmode="numeric" min="1" max="14" required value="{{.Child.Age}}"></label>
+      <label>{{$.D.Age}}<input name="age" type="number" inputmode="numeric" min="1" max="120" required value="{{.Child.Age}}"></label>
     </div>
     <label>{{$.D.LanguageWord}}
       <select name="language">
