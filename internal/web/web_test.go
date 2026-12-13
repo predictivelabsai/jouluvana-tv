@@ -212,7 +212,7 @@ func TestParentMockCall(t *testing.T) {
 	}
 	callCSRF := csrfOfPage(t, client, base+"/et/call/"+id, h)
 	callPage := getFollow(t, client, base+"/et/call/"+id, h)
-	if !strings.Contains(callPage, "Liisu") || !strings.Contains(callPage, "id=\"call-screen\"") || !strings.Contains(callPage, "id=\"call-btn\"") {
+	if !strings.Contains(callPage, "Liisu") || !strings.Contains(callPage, "id=\"call-screen\"") || !strings.Contains(callPage, "id=\"call-btn\"") || !strings.Contains(callPage, "id=\"cc-btn\"") || !strings.Contains(callPage, "Subtiitrid") {
 		t.Fatal("call screen")
 	}
 	post(t, client, base+"/et/call/"+id+"/start", h, url.Values{"csrf": {callCSRF}})
