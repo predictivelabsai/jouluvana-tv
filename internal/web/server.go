@@ -156,6 +156,13 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 	// No language in the path: always the host default (jouluvana.tv -> et,
 	// talktosanta.tv -> en). A saved jv_lang cookie must not move the root.
 	def := s.Cfg.Sites.Language(hostOf(r))
+	// Never cache the root redirect, so no browser keeps an old target.
+	w.Header().Set("Cache-Control", "no-store")
+	// Drop a saved language cookie left over from older versions.
+	if _, err := r.Cookie("jv_lang"); err == nil {
+		http.SetCookie(w, &http.Cookie{Name: "jv_lang", Value: "", Path: "/", MaxAge: -1,
+			SameSite: http.SameSiteLaxMode, Secure: s.secure()})
+	}
 	http.Redirect(w, r, langPath(def, path), http.StatusFound)
 }
 
