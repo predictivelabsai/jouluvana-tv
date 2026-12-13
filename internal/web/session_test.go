@@ -52,13 +52,9 @@ func TestSessionPersistsAndIdleRelockNeverSignsOut(t *testing.T) {
 	}
 	res.Body.Close()
 	var sess string
-	for _, c := range jar.Cookies(mustURL(t, "http://"+h+"/")) {
-		if c.Name == "jv_session" {
-			sess = c.Value
-		}
-	}
+	sess = jarCookie(jar, base, h, "jv_session")
 	if sess == "" {
-		t.Fatalf("no session cookie after sign-up: status %d jar %v", res.StatusCode, jar.Cookies(mustURL(t, "http://"+h+"/")))
+		t.Fatalf("no session cookie after sign-up: status %d jar %v", res.StatusCode, jarCookies(jar, base, h))
 	}
 	// look at the raw Set-Cookie of a fresh login
 	dash := getFollow(t, client, base+"/et/parents", h)
@@ -190,6 +186,36 @@ func TestGoogleButtonLabelsAndLogo(t *testing.T) {
 	if strings.Contains(get(t, ts, "jouluvana.tv", "/en/account/login"), "gbtn") {
 		t.Fatal("button shown without Google configured")
 	}
+}
+
+// jarCookies lists the jar's cookies for the test server. Go 1.22 keys the
+// cookie jar by the request URL host (127.0.0.1) even when the request sets a
+// Host header; newer Go versions key it by that Host header. Look in both.
+func jarCookies(jar http.CookieJar, base, host string) []*http.Cookie {
+	seen := map[string]bool{}
+	var out []*http.Cookie
+	for _, raw := range []string{base + "/", "http://" + host + "/"} {
+		u, err := url.Parse(raw)
+		if err != nil {
+			continue
+		}
+		for _, c := range jar.Cookies(u) {
+			if !seen[c.Name] {
+				seen[c.Name] = true
+				out = append(out, c)
+			}
+		}
+	}
+	return out
+}
+
+func jarCookie(jar http.CookieJar, base, host, name string) string {
+	for _, c := range jarCookies(jar, base, host) {
+		if c.Name == name {
+			return c.Value
+		}
+	}
+	return ""
 }
 
 func mustURL(t *testing.T, raw string) *url.URL {
