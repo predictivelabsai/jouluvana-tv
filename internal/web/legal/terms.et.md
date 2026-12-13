@@ -1,5 +1,14 @@
 Viimati uuendatud: 13.12.2026.
 
+### 🎅 Jõuluvana lubadus (lastele)
+
+- Jõuluvana on **arvutitegelane**, kes armastab vestelda.
+- Jõuluvana seab üles sinu **täiskasvanu**. Lapsed ise sisse ei logi.
+- Jõuluvana on **sõbralik** ega **luba** kindlat kingitust.
+- Kõne ajal võiks täiskasvanu olla **lähedal**.
+- Kui miski tundub vale, **ütle täiskasvanule**.
+
+
 ## 1. Kes me oleme ja mida need tingimused hõlmavad
 
 Need kasutustingimused (**tingimused**) reguleerivad veebilehtede **jouluvana.tv** ja **talktosanta.tv** (koos **teenus**) kasutamist. Teenuse pakkuja on:

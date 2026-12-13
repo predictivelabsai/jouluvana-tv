@@ -1,5 +1,14 @@
 Last updated: 13.12.2026.
 
+### 🎅 Santa's promise (for children)
+
+- Santa is a **computer character** who likes to chat.
+- Your **grown-up** sets up Santa. Children do not log in.
+- Santa is **kind** and does **not promise** a special present.
+- A grown-up should be **near** when you call.
+- If something feels wrong, **tell a grown-up**.
+
+
 ## 1. Who we are and what these terms cover
 
 These terms and conditions (the **terms**) govern the use of the websites **jouluvana.tv** and **talktosanta.tv** (together, the **Service**), operated by:
