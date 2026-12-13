@@ -110,3 +110,5 @@ Same pattern as tehisaru-tv.
 ```bash
 go test ./...
 ```
+
+End-to-end tests and Santa conversation evals (the shipping gate): see [tests/README.md](tests/README.md). Short version: `cd tests/e2e && npm ci && E2E_TARGET=staging npm test`.
