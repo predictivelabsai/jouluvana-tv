@@ -1,0 +1,27 @@
+import { chromium } from '@playwright/test';
+import fs from 'node:fs';
+const [lang, name] = process.argv.slice(2);
+const creds = Object.fromEntries(fs.readFileSync('/workspace/jouluvana-gifs/.demo-creds', 'utf8').trim().split('\n').map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]));
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+const page = await (await browser.newContext({ baseURL: 'https://jouluvana.tv' })).newPage();
+await page.goto('/' + lang + '/account/login');
+await page.fill('input[name=email]', creds.email); await page.fill('input[name=password]', creds.password);
+await Promise.all([page.waitForLoadState('networkidle'), page.locator('form button[type=submit], form input[type=submit]').first().click()]);
+await page.goto('/' + lang + '/parents/gifts');
+if (await page.locator('form[action$="/parents/unlock"]').count()) { await page.fill('form[action$="/parents/unlock"] input[type=password]', creds.password); await Promise.all([page.waitForLoadState('networkidle'), page.locator('form[action$="/parents/unlock"] button').first().click()]); await page.goto('/' + lang + '/parents/gifts'); }
+console.log('GIFTS(Masha):', (await page.locator('main').innerText()).replace(/\s+/g, ' ').match(/Masha.{0,160}/)?.[0]);
+await page.goto('/' + lang + '/parents');
+const card = page.locator('article.kcard', { hasText: name });
+const href = await card.locator('a[href*="/parents/child/"]').first().getAttribute('href');
+console.log('child page', href);
+await page.goto(href);
+const del = page.locator('form[action$="/delete"]').first();
+console.log('delete form', await del.count());
+page.on('dialog', d => d.accept());
+const csrf = await page.locator('meta[name=csrf]').getAttribute('content');
+const action = await del.getAttribute('action');
+const r = await page.request.post(action, { form: { csrf }, maxRedirects: 0 });
+console.log('delete status', r.status());
+await page.goto('/' + lang + '/');
+console.log((await page.locator('.kid').allInnerTexts()).map(t => t.replace(/\s+/g, ' ')).join(' | '));
+await browser.close();
