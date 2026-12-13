@@ -172,6 +172,9 @@ func (p *pipe) readSTT(ctx context.Context) {
 	for {
 		ev, err := p.stt.Read(ctx)
 		if err != nil {
+			if ctx.Err() == nil {
+				log.Printf("stt read ended (call %s): %v", p.call.ID, err)
+			}
 			return
 		}
 		switch ev.Type {
