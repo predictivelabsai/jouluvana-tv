@@ -60,8 +60,9 @@ func (t Template) Ideas(_ context.Context, q Query) ([]Idea, error) {
 		return nil, nil
 	}
 	lang := q.Lang
-	if lang != "ru" && lang != "en" {
-		lang = "et"
+	if lang != "ru" && lang != "en" && lang != "et" {
+		// Added languages: parent-facing gift notes in English for now; the search link keeps hl=<lang>.
+		lang = "en"
 	}
 	primary := Idea{
 		Title:    title(lang, wish),
@@ -83,7 +84,11 @@ func (t Template) Ideas(_ context.Context, q Query) ([]Idea, error) {
 	}
 	out := []Idea{primary, companion, together}
 	for i := range out {
-		out[i].URL = Apply(t.Template, out[i].Query, lang, q.Age)
+		hl := q.Lang
+		if hl == "" {
+			hl = lang
+		}
+		out[i].URL = Apply(t.Template, out[i].Query, hl, q.Age)
 	}
 	return out, nil
 }
