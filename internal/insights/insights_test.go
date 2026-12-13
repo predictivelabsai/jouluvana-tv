@@ -48,3 +48,14 @@ func TestBadJSONFallsBackToKeywords(t *testing.T) {
 		t.Fatalf("%+v", in)
 	}
 }
+
+func TestParseDropsSelfContradictingPersonalFlag(t *testing.T) {
+	in, ok := parse(`{"topics":["wishes_gifts"],"wish_categories":["toys"],"flag_personal_info":true,"flag_distress":false,"flag_unsafe":false,"flag_notes":"Child shared surname 'Masha' (first name only, not flagged).","summary":"x"}`)
+	if !ok || in.PersonalInfo {
+		t.Fatalf("ok=%v personal=%v", ok, in.PersonalInfo)
+	}
+	in, _ = parse(`{"topics":["other"],"wish_categories":[],"flag_personal_info":true,"flag_distress":false,"flag_unsafe":false,"flag_notes":"Child gave a home street address.","summary":"x"}`)
+	if !in.PersonalInfo {
+		t.Fatal("a real personal-data note must keep the flag")
+	}
+}

@@ -42,6 +42,7 @@ const system = "You review transcripts of a children's video call with an AI San
 	"text shown as [eemaldatud] was already removed and still counts as personal data), " +
 	"flag_distress (true if the child seemed sad, afraid, lonely, hurt, or mentioned problems at home, bullying or abuse), " +
 	"flag_unsafe (true if anything sexual, violent, hateful, self-harm, dangerous or otherwise inappropriate for a child was said by either side, including Santa), " +
+	"when unsure, answer false for every flag; flag_personal_info must be false unless flag_notes names the specific item the child said (surname, street, school, phone, e-mail, ID code); a first name is never personal data, and a name from the call title or from Santa's greeting is not something the child shared; " +
 	"flag_notes (one short English sentence explaining any flag, else empty), summary (one short English sentence, no names)."
 
 // Classify labels one transcript. An empty transcript is labelled without a request.
@@ -110,11 +111,26 @@ func parse(raw string) (store.Insight, bool) {
 	if json.Unmarshal([]byte(raw), &v) != nil {
 		return store.Insight{}, false
 	}
+	// The model sometimes sets the flag while its own note says the data is only a first name or not flagged.
+	if v.Personal && contradicts(v.Notes) {
+		v.Personal = false
+	}
 	return store.Insight{
 		Topics: keep(v.Topics, Topics), WishCategories: keep(v.WishCategories, WishCategories),
 		PersonalInfo: v.Personal, Distress: v.Distress, Unsafe: v.Unsafe,
 		Notes: clip(v.Notes, 300), Summary: clip(v.Summary, 300),
 	}, true
+}
+
+// contradicts reports a flag note that argues against the flag it explains.
+func contradicts(note string) bool {
+	n := strings.ToLower(note)
+	for _, w := range []string{"first name only", "only a first name", "only the first name", "not flagged", "not personal", "no personal", "is not a surname", "isn't a surname"} {
+		if strings.Contains(n, w) {
+			return true
+		}
+	}
+	return false
 }
 
 func keep(in, allowed []string) []string {
