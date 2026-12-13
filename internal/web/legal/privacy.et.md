@@ -87,7 +87,25 @@ Sul on õigus taotleda juurdepääsu enda ja lapse andmetele, nende parandamist,
 
 Veebileht töötab HTTPS-iga. Paroole hoitakse bcrypt-räsina ja tõendeid ainult räsina. Vanemate ala on kaitstud serveris, mitte ainult lehel, ja lapse vaates ei ole vanema andmeid. Kõnede pikkus ja arv on piiratud. Ükski süsteem ei ole täiesti turvaline; kui andmeleke seab sind ohtu, teavitame sind ja ametiasutust seaduses ettenähtud viisil.
 
-## 10. Muudatused
+## 10. Töötajate ligipääs, ohutuskontroll ja analüüs (administraatori ala)
+
+Predictive Labs OÜ-l on **ainult administraatoritele mõeldud ala**, mida lapsevanemad ega lapsed ei näe. Seal saavad volitatud töötajad:
+
+- **vaadata kõnede täielikke ärakirju**, mida hoitakse auditiks ja ohutuse tagamiseks;
+- käivitada kõnede üle **automaatse teemaanalüüsi**: millest lapsed räägivad, soovide kategooriad ja ohtliku sisu märkimine;
+- näha **kasutusstatistikat**: registreerumised, aktiivsed kontod, kõned ja minutid ning kulu.
+
+**Eesmärk ja õiguslik alus.** Teeme seda, et hoida teenus lastele ohutu (sobimatute vastuste, kuritarvituste ja väärkasutuse leidmine ja parandamine), auditeerida tehisaru käitumist, teenust parandada ja selle kulu hallata. Alus on meie **õigustatud huvi** (IKÜM art 6 lg 1 p f) ohutuse ning teenuse parandamise ja haldamise vastu ning **vanema nõusolek** (art 6 lg 1 p a) lapse kõneärakirjade töötlemiseks, mille annad lapse lisamisel. Statistika registreerumiste, kontode, kõnede, minutite ja kulu kohta on arvud ja summad. Teemade ja soovide analüüs otsib üldisi mustreid; me ei kasuta seda reklaamiks, lapse profileerimiseks ega inimest puudutavateks otsusteks.
+
+**Kes pääseb ligi.** Ainult **nimeliselt määratud Predictive Labsi töötajad**, kes on serveris hoitavas lubatud nimekirjas. Nad logivad sisse Google'iga ja ligipääs kontrollitakse serveris igal päringul. Lapsevanemad, lapsed ja teised kasutajad ei pääse administraatori alale. Töötajad tohivad ärakirju kasutada ainult ülaltoodud eesmärkidel ja peavad neid konfidentsiaalsena.
+
+**Mistral AI.** Automaatne teemaanalüüs kasutab **Mistral AI-d** (Prantsusmaa), sama teenusepakkujat mis vestlusmudel (jaotis 6). Ta saab analüüsimiseks antud ärakirja teksti, ilma vanema e-posti aadressita.
+
+**Säilitamine.** Administraatori ala loeb samu salvestatud ärakirju mis vanemate ala; täistekstist eraldi koopiat see ei hoia. Ärakirju ja kõnega seotud analüüsitulemusi (teemasildid, soovide kategooriad, ohutusmärked) hoitakse seni, kuni kõne kirje on olemas, see tähendab kuni vanem lapse või konto kustutab (jaotis 7). Statistika on summad ja arvud, mis last ei tuvasta.
+
+**Vanem saab ärakirjad kustutada.** Kui vanem kustutab lapse või konto (jaotis 8), kustutatakse nende kõnede ärakirjad ja analüüsitulemused meie andmebaasist ja need kaovad administraatori alalt. Kui peame ohutuse või õiguslikel põhjustel kirje alles hoidma, näiteks väärkasutusteate lahendamiseks, hoiame ainult vajaliku ja ainult nii kaua, kui vaja.
+
+## 11. Muudatused
 
 Võime seda poliitikat uuendada, nt kui teenus või seadus muutub. Kehtiv versioon ja selle kuupäev on alati sellel lehel. Olulistest muudatustest teatame vanemate alas.
 

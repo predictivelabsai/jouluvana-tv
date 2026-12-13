@@ -87,7 +87,25 @@ You have the right to request access to your and your child's data, rectificatio
 
 The website runs over HTTPS. Passwords are stored as bcrypt hashes and tokens only as hashes. The parents' area is guarded on the server, not only in the page, and the child's screen contains no parent data. Calls are limited in length and number. No system is perfectly secure; if a data breach puts you at risk, we will tell you and the authority as the law requires.
 
-## 10. Changes
+## 10. Staff access, safety review and analysis (admin area)
+
+Predictive Labs OÜ runs an **admin-only area** that is not visible to parents or children. In it, authorised staff can:
+
+- **review full call transcripts**, which are stored for audit and safety;
+- run **automated topic analysis** across calls: what children talk about, categories of wishes, and flagging of unsafe content;
+- see **usage statistics**: sign-ups, active accounts, calls and minutes, and cost.
+
+**Purpose and legal basis.** We do this to keep the Service safe for children (finding and fixing unsuitable answers, abuse and misuse), to audit how the AI behaves, to improve the Service and to manage its running cost. The basis is our **legitimate interest** (GDPR Art. 6(1)(f)) in safety and in improving and running the Service, and the **parent's consent** (Art. 6(1)(a)) to the processing of the child's call transcripts, which you give when you add a child. Statistics about sign-ups, accounts, calls, minutes and cost are counts and totals. Analysis of topics and wishes looks for general patterns; we do not use it for advertising, profiling a child or decisions about a person.
+
+**Who has access.** Only **named Predictive Labs staff** on an allowlist kept on the server. They sign in with Google, and access is checked on the server for every request. Parents, children and other users cannot open the admin area. Staff may use transcripts only for the purposes above and must keep them confidential.
+
+**Mistral AI.** The automated topic analysis uses **Mistral AI** (France), the same provider as the conversation model (section 6). It receives the transcript text it is asked to analyse, without the parent's e-mail address.
+
+**Retention.** The admin area reads the same stored transcripts as the parents' area; it does not keep a separate copy of the full text. Transcripts and the analysis results attached to a call (topic labels, wish categories, safety flags) are kept for as long as the call record exists, that is until the parent deletes the child or the account (section 7). Statistics are totals and counts that do not identify a child.
+
+**Parents can delete transcripts.** When a parent deletes a child or the account (section 8), the transcripts and the analysis results of those calls are deleted from our database and disappear from the admin area. If we have to keep a record for safety or legal reasons, for example to deal with a report of abuse, we will keep only what is necessary and only for as long as needed.
+
+## 11. Changes
 
 We may update this policy, for example when the Service or the law changes. The current version and its date are always on this page. We will announce material changes in the parents' area.
 
