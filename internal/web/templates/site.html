@@ -172,7 +172,7 @@
 {{template "foot" .}}{{end}}
 
 {{define "call"}}{{template "head" .}}
-<section class="phone" id="call-screen" data-start="/{{.Lang}}/call/{{.Call.Child.ID}}/start" data-home="/{{.Lang}}/" data-csrf="{{.CSRF}}" data-busy="{{.D.Calling}}" data-on="{{.D.LiveOn}}" data-fail="{{.D.LiveFail}}" data-micfail="{{.D.LiveMicFail}}" data-santa="{{.D.SantaName}}" data-you="{{.D.You}}" data-mute="{{.D.MuteLabel}}" data-talk="{{.D.TalkLabel}}" data-cc="{{.D.CCLabel}}">
+<section class="phone" id="call-screen" data-start="/{{.Lang}}/call/{{.Call.Child.ID}}/start" data-home="/{{.Lang}}/" data-csrf="{{.CSRF}}" data-busy="{{.D.Calling}}" data-on="{{.D.LiveOn}}" data-fail="{{.D.LiveFail}}" data-micfail="{{.D.LiveMicFail}}" data-santa="{{.D.SantaName}}" data-you="{{.D.You}}" data-mute="{{.D.MuteLabel}}" data-talk="{{.D.TalkLabel}}" data-cc="{{.D.CCLabel}}" data-trouble="{{.D.CallTrouble}}" data-micask="{{.D.MicAsk}}">
   <div class="screen">
     <div class="santa-frame" id="santa-stage">
       <img class="santa-poster santa-img" id="santa-poster" src="/static/santa.webp" alt="{{.D.HeroAlt}}">
@@ -183,6 +183,7 @@
       {{range .Kids}}<span class="whochip" style="--h:{{.Hue}}"><span class="face sm">{{.Emoji}}</span> {{.Name}}</span>{{end}}
     </div>
     <audio id="santa-audio" autoplay playsinline></audio>
+    <div class="callnote" id="call-note" role="alertdialog" aria-live="assertive" aria-labelledby="cn-text" hidden><div class="cn-card"><span class="cn-emoji" aria-hidden="true">🎅</span><p id="cn-text"></p><button class="cn-ok" type="button" id="cn-ok">{{.D.CallOK}}</button></div></div>
     <p class="status" id="live-status" role="status" aria-live="polite">{{if .FormError}}😴 {{.FormError}}{{end}}</p>
     {{if not .Call.Child.ConsentAt}}
     <form class="consentbox" method="post" action="/{{.Lang}}/call/{{.Call.Child.ID}}/start">

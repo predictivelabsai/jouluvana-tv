@@ -114,6 +114,10 @@ type Dict struct {
 	ErrLimitNow     string
 	ErrConsent      string
 	ErrGeneric      string
+
+	CallTrouble string
+	CallOK      string
+	MicAsk      string
 }
 
 // Block is a short titled paragraph.
@@ -188,12 +192,15 @@ func chrome(lang string) Dict {
 			ErrEmail: "Нужен нормальный адрес почты.", ErrPassword: "Пароль не короче 8 знаков.",
 			ErrMatch: "Пароли не совпадают.", ErrLogin: "Почта или пароль не подходят.",
 			ErrName: "Имя — это имя, без фамилии и цифр.", ErrAge: "Возраст от 1 до 120.",
-			ErrLimitChild: "На сегодня звонков этому ребёнку уже достаточно.",
-			ErrLimitDay:   "Дневной лимит минут исчерпан.",
-			ErrLimitNow:   "Сейчас слишком много звонков сразу. Попробуй чуть позже.",
+			ErrLimitChild: "Дед Мороз сегодня уже много раз говорил с этим малышом 🎅 Позвони завтра!",
+			ErrLimitDay:   "Дед Мороз сегодня уже устал и отдыхает 😴 Позвони завтра!",
+			ErrLimitNow:   "Линия Деда Мороза сейчас занята 📞 Попробуй через пару минут!",
 			ErrConsent:    "Сначала нужно согласие родителя.",
 			ErrGeneric:    "Что-то не вышло. Попробуй ещё раз.",
-			LetterLabel:   "Текст письма", LetterSend: "Сохранить письмо родителю",
+
+			CallTrouble: "Дед Мороз сейчас не отвечает 😴 Попробуй ещё раз через минуту.", CallOK: "Хорошо", MicAsk: "Нажми «Разрешить» в браузере, чтобы Дед Мороз тебя слышал 🎤",
+
+			LetterLabel: "Текст письма", LetterSend: "Сохранить письмо родителю",
 			LetterLogin: "Чтобы сохранить письмо, войди в аккаунт родителя.",
 			LetterSaved: "Письмо сохранено в аккаунте родителя.",
 			LetterPick:  "Для кого письмо",
@@ -222,12 +229,15 @@ func chrome(lang string) Dict {
 			ErrEmail: "Enter a real email address.", ErrPassword: "Use at least 8 characters.",
 			ErrMatch: "The passwords do not match.", ErrLogin: "That email or password does not match.",
 			ErrName: "A first name only, with no digits.", ErrAge: "Age should be from 1 to 120.",
-			ErrLimitChild: "This child has had enough calls for today.",
-			ErrLimitDay:   "Today's minute limit is used up.",
-			ErrLimitNow:   "Too many calls are happening at once. Try again in a little while.",
+			ErrLimitChild: "Santa has already chatted a lot today 🎅 Call again tomorrow!",
+			ErrLimitDay:   "Santa is resting for today 😴 Call again tomorrow!",
+			ErrLimitNow:   "Santa's line is busy right now 📞 Try again in a few minutes!",
 			ErrConsent:    "A parent needs to consent first.",
 			ErrGeneric:    "That did not work. Please try again.",
-			LetterLabel:   "The letter", LetterSend: "Save the letter for the parent",
+
+			CallTrouble: "Santa could not pick up just now 😴 Please try again in a minute.", CallOK: "OK", MicAsk: "Press “Allow” in your browser so Santa can hear you 🎤",
+
+			LetterLabel: "The letter", LetterSend: "Save the letter for the parent",
 			LetterLogin: "Log in as a parent to keep the letter.",
 			LetterSaved: "The letter is saved in the parent account.",
 			LetterPick:  "Who is the letter for",
@@ -256,12 +266,15 @@ func chrome(lang string) Dict {
 			ErrEmail: "Sisesta päris e-posti aadress.", ErrPassword: "Parool olgu vähemalt 8 märki.",
 			ErrMatch: "Paroolid ei klapi.", ErrLogin: "E-post või parool ei sobi.",
 			ErrName: "Ainult eesnimi, ilma numbriteta.", ErrAge: "Vanus olgu 1 kuni 120.",
-			ErrLimitChild: "Sellele lapsele on tänaseks kõnesid küll.",
-			ErrLimitDay:   "Tänane minutite piir on täis.",
-			ErrLimitNow:   "Korraga on kõnesid liiga palju. Proovi varsti uuesti.",
+			ErrLimitChild: "Jõuluvana on täna juba palju juttu ajanud 🎅 Helista homme jälle!",
+			ErrLimitDay:   "Jõuluvana puhkab täna 😴 Helista homme jälle!",
+			ErrLimitNow:   "Jõuluvana liin on praegu kinni 📞 Proovi mõne minuti pärast uuesti!",
 			ErrConsent:    "Enne on vaja vanema nõusolekut.",
 			ErrGeneric:    "See ei õnnestunud. Proovi uuesti.",
-			LetterLabel:   "Kirja tekst", LetterSend: "Salvesta kiri vanemale",
+
+			CallTrouble: "Jõuluvana ei saanud praegu vastata 😴 Proovi minuti pärast uuesti.", CallOK: "Selge", MicAsk: "Vajuta brauseris „Luba”, et jõuluvana sind kuuleks 🎤",
+
+			LetterLabel: "Kirja tekst", LetterSend: "Salvesta kiri vanemale",
 			LetterLogin: "Kirja hoidmiseks sisene vanema kontoga.",
 			LetterSaved: "Kiri on vanema kontol.",
 			LetterPick:  "Kelle kiri see on",

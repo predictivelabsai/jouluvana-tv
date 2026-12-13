@@ -94,6 +94,10 @@ func (s *Service) Start(ctx context.Context, parent store.Parent, child store.Ch
 		return store.Call{}, ErrClosed
 	}
 	s.closeStale()
+	// A new tap replaces an earlier attempt for the same child (a call that never connected must not hold a slot).
+	if prev, err := s.Store.ActiveCallForChild(child.ID, parent.ID); err == nil {
+		_ = s.End(ctx, parent.ID, prev.ID)
+	}
 	loc := tallinn()
 	day := time.Now().In(loc).Format("2006-01-02")
 	usage, err := s.Store.UsageOn(child.ID, day)
@@ -459,7 +463,14 @@ func (s *Service) closeStale() {
 	}
 	now := time.Now()
 	for _, c := range active {
-		if expired(c, now) {
+		// A call with no live pipe in this process (the server restarted, or the page never attached) cannot recover: release its slot.
+		orphan := false
+		if s.pipe(c.ID) == nil {
+			if st, err := time.Parse(time.RFC3339, c.StartedAt); err == nil && now.Sub(st) > 60*time.Second {
+				orphan = true
+			}
+		}
+		if orphan || expired(c, now) {
 			start, err := time.Parse(time.RFC3339, c.StartedAt)
 			dur := c.MaxSeconds
 			if err == nil {
