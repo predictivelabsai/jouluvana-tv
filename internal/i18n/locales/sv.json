@@ -1,0 +1,388 @@
+{
+ "MetaDescription": "Ett kort videosamtal med Jultomten. Föräldern har kontot, och önskelistan också.",
+ "Menu": "Meny",
+ "Skip": "Hoppa till innehåll",
+ "NavHome": "Start",
+ "NavStory": "Jultomtens historia",
+ "NavPlace": "Var han bor",
+ "NavHelpers": "Tomtar och renar",
+ "NavLetter": "Ett brev",
+ "NavTraditions": "Traditioner",
+ "NavFAQ": "Vanliga frågor",
+ "NavPrivacy": "Integritet",
+ "NavAccount": "Föräldrakonto",
+ "FooterPowered": "Drivs av Mistral AI – kraften bakom Europas suveräna jultomte",
+ "FooterVoice": "Röst: Jutusta",
+ "HeroKicker": "För föräldrar",
+ "HeroTitle": "Prata med Jultomten",
+ "HeroLead": "Ett kort direktsamtal för ett barn. En förälder öppnar kontot, ger samtycke och läser önskningarna efteråt. Barnet ser aldrig något pris.",
+ "HeroPrimary": "Föräldrakonto",
+ "HeroSecondary": "Historien",
+ "StepsTitle": "Så fungerar det",
+ "Steps": [
+  {
+   "Title": "Föräldern",
+   "Text": "Öppnar ett konto med sin egen e-post. Barnet registrerar sig inte."
+  },
+  {
+   "Title": "En profil",
+   "Text": "Förnamn, ålder och språk. Föräldern ger samtycke innan samtalet."
+  },
+  {
+   "Title": "Ett kort samtal",
+   "Text": "Några minuter med Jultomten. Föräldern behåller texten. Ljudet sparas inte."
+  }
+ ],
+ "Trust": [
+  {
+   "Title": "Ingen ljudfil",
+   "Text": "Rått ljud skrivs inte till disk. Föräldern behåller utskriften."
+  },
+  {
+   "Title": "Hålls kort",
+   "Text": "Samtalet avslutas av sig självt. Videominuter kostar pengar, så det finns en gräns."
+  },
+  {
+   "Title": "Önskningar för vuxna",
+   "Text": "Bara föräldern ser listan och presentidéerna. Barnet ser inte länkarna."
+  }
+ ],
+ "Pages": {
+  "helpers": {
+   "Kicker": "Hjälpare",
+   "Title": "Tomtar och renar",
+   "Lead": "Tomtar i verkstaden, nio renar framför släden.",
+   "Sections": [
+    {
+     "Heading": "Tomtar",
+     "Paragraphs": [
+      "De läser brev, lagar leksaker och bakar kakor. De är inte där för att skrämma någon."
+     ],
+     "Bullets": [
+      "Brev",
+      "Leksaker",
+      "Kakor"
+     ]
+    },
+    {
+     "Heading": "Renar",
+     "Paragraphs": [
+      "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen och Rudolph med den röda näsan."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "korvatunturi": {
+   "Kicker": "Hem",
+   "Title": "Var Jultomten bor",
+   "Lead": "Han bor långt upp i norr, i en varm verkstad.",
+   "Sections": [
+    {
+     "Heading": "Två gamla berättelser",
+     "Paragraphs": [
+      "En berättelse kallar hemmet för Nordpolen. En annan, en nordisk, kallar det Korvatunturi, fjället där önskningar kan höras. Vilket som är tillräckligt för ett barn: snö, en verkstad och renar. Vi frågar inte efter en stad."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Brev",
+     "Paragraphs": [
+      "Ditt eget postkontor vet vart brev till Jultomten ska skickas. På den här sidan stannar brevet hos föräldern, utan gata och utan telefonnummer."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "privacy": {
+   "Kicker": "Data",
+   "Title": "Integritet",
+   "Lead": "Kontot tillhör föräldern. Vi frågar inte vilket land du bor i.",
+   "Sections": [
+    {
+     "Heading": "Vem som är ansvarig",
+     "Paragraphs": [
+      "Personuppgiftsansvarig är Predictive Labs OÜ, Estland. Du kan skriva till adressen längst ner på den här sidan."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Vad vi sparar",
+     "Paragraphs": [
+      "Förälderns e-post, barnets förnamn, ålder, språk, utskriften, önskningar, presentidéer och brev. Rått ljud skrivs inte till disk och sparas inte hos oss i webbläsaren."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Varför",
+     "Paragraphs": [
+      "För att genomföra samtalet som föräldern bett om, och för att visa dem texten och önskningarna. Grunden är avtalet och förälderns samtycke. Ett samtal startar inte utan det samtycket."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Vem mer",
+     "Paragraphs": [
+      "Mistral AI skriver svaren och kan kontrollera texten för säkerhet. Jutusta gör den estniska och engelska rösten. LiveAvatar visar ansiktet. De får inte något efternamn, någon adress eller något telefonnummer: vi ber att sådana inte ska efterfrågas, och vi klipper bort nummer ur texten."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Hur länge, och dina rättigheter",
+     "Paragraphs": [
+      "Uppgifterna sparas tills föräldern raderar dem. På instrumentpanelen finns knappar för att radera och ladda ner. Du kan begära utdrag, rättelse och radering. Ett klagomål kan skickas till Estlands dataskyddsinspektion."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "story": {
+   "Kicker": "Historia",
+   "Title": "Vem Jultomten är",
+   "Lead": "Jultomten är den varma gästen som barn väntar på vid jul, på julafton eller på juldagens morgon.",
+   "Sections": [
+    {
+     "Heading": "Namnet",
+     "Paragraphs": [
+      "Han är jultomten och tomtefar. I samtalet är han Jultomten. Han frågar inte vilket land du bor i, och han håller ingen föreläsning om ett ställe seder."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Vad samtalet är",
+     "Paragraphs": [
+      "Ett barn pratar med honom några minuter. Jultomten frågar hur de mår och vad de önskar sig. Han frågar inte efter en adress, en skola eller ett telefonnummer. Han lovar inte någon särskild present. Det bestämmer de vuxna."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "traditions": {
+   "Kicker": "Hemma",
+   "Title": "Jultraditioner",
+   "Lead": "Familjer firar jul på olika sätt. Båda är vanliga.",
+   "Sections": [
+    {
+     "Heading": "När",
+     "Paragraphs": [
+      "Vissa familjer samlas på julafton, och vissa på juldagens morgon. För många börjar advent fyra söndagar före, med ett ljus eller en kalender."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Rummet och bordet",
+     "Paragraphs": [
+      "En gran eller en kvist, sånger, och maten din familj redan lagar. Vi utser inte någon rätt rätt, och vi nämner inga priser."
+     ],
+     "Bullets": [
+      "En gran och lite ljus",
+      "Maten din familj lagar",
+      "Presenter när din familj brukar ge dem"
+     ]
+    }
+   ]
+  }
+ },
+ "FAQTitle": "Frågor föräldrar ställer",
+ "FAQLead": "Kort och tydligt.",
+ "FAQ": [
+  {
+   "Q": "Vem är kunden?",
+   "A": "Föräldern. Barnet har inget konto."
+  },
+  {
+   "Q": "Spelas samtalet in?",
+   "A": "Ljudet sparas inte. Föräldern kan läsa utskriften och kan radera den."
+  },
+  {
+   "Q": "Hur långt är ett samtal?",
+   "A": "Fem minuter som standard, och aldrig över dagens gräns."
+  },
+  {
+   "Q": "Vilka språk talar han?",
+   "A": "Estniska, ryska, engelska, finska, franska, svenska, danska, litauiska och lettiska; Jutusta står för rösten på estniska och engelska, de andra språken använder LiveAvatars egen röst."
+  },
+  {
+   "Q": "Är det här den riktiga Jultomten?",
+   "A": "För barnet är det ett besök. För föräldern säger vi det rakt ut: ansiktet är en avatar, replikerna kommer från Mistral AI, den estniska och engelska rösten är Jutusta, och bilden är LiveAvatar."
+  },
+  {
+   "Q": "Kommer han att fråga efter vår adress?",
+   "A": "Nej. Efternamn, adress, telefon eller skola ska inte efterfrågas. Vi klipper bort telefonnummer ur texten."
+  },
+  {
+   "Q": "Vad kostar det?",
+   "A": "Den här versionen är instrumentpanelen och ett demosamtal. Senare kan en förälder betala för ett samtal eller en säsong för hela familjen. Det finns inget pris i samtalet, och vi sätter inte något på pund eller dollar."
+  },
+  {
+   "Q": "Hur raderar jag uppgifterna?",
+   "A": "En knapp på instrumentpanelen tar bort barnen, texterna, önskningarna och kontot."
+  }
+ ],
+ "LetterTitle": "Ett brev till Jultomten",
+ "LetterLead": "Skriv det på papper, eller spara det här. Vi frågar inte efter en hemadress.",
+ "LetterBody": [
+  "Vissa familjer firar jul på julafton, och vissa på juldagens morgon. Brevet kan ligga vid brasan, på en fönsterbräda, eller hos en förälder.",
+  "På många håll tar postkontoret emot brev till Jultomten och skriver ibland tillbaka. Ditt eget postkontor vet vart de breven ska. Vi samlar inte in den adressen.",
+  "På den här sidan stannar brevet i föräldrakontot. Det finns inget fält för en gata eller ett telefonnummer."
+ ],
+ "LetterLabel": "Brevet",
+ "LetterSend": "Spara brevet åt föräldern",
+ "LetterLogin": "Logga in som förälder för att spara brevet.",
+ "LetterSaved": "Brevet är sparat i föräldrakontot.",
+ "LetterPick": "Vem är brevet till",
+ "LoginTitle": "Föräldrainloggning",
+ "LoginLead": "Ett barn har inget eget konto.",
+ "RegisterTitle": "Föräldrakonto",
+ "RegisterLead": "E-post och lösenord. En engångslänk fungerar när e-post är konfigurerad.",
+ "Email": "E-post",
+ "Password": "Lösenord",
+ "Password2": "Lösenord igen",
+ "SubmitLogin": "Logga in",
+ "SubmitRegister": "Skapa konto",
+ "HaveAccount": "Jag har redan ett konto",
+ "NeedAccount": "Jag behöver ett konto",
+ "MagicTitle": "En länk för att logga in",
+ "MagicLead": "En länk, tjugo minuter.",
+ "MagicSend": "Mejla mig en länk",
+ "MagicSent": "Om e-post är konfigurerad är länken på väg.",
+ "NoSMTP": "E-post är inte konfigurerad. Använd ett lösenord.",
+ "Logout": "Logga ut",
+ "DashTitle": "Föräldrapanelen",
+ "DashLead": "Profiler, utskrifter och önskningar. Vi sparar inte ljudet.",
+ "AddChild": "Lägg till ett barn",
+ "Name": "Förnamn",
+ "Age": "Ålder",
+ "LanguageWord": "Språk",
+ "ConsentText": "Jag är förälder och jag tillåter det här samtalet. Ljudet sparas inte. Texten stannar hos mig, och jag kan radera den.",
+ "ConsentSave": "Jag ger samtycke",
+ "Start": "Starta samtalet",
+ "NoConsent": "Samtycke kommer först.",
+ "Wishes": "Önskningar",
+ "Gifts": "Presentidéer",
+ "Calls": "Samtal",
+ "Open": "Öppna",
+ "DeleteChild": "Ta bort barn",
+ "DeleteAll": "Radera alla mina uppgifter",
+ "DeleteConfirm": "Jag förstår att detta inte kan ångras",
+ "Export": "Ladda ner mina uppgifter",
+ "CallTitle": "Ett samtal med Jultomten",
+ "CallLead": "Turas om. Han frågar inte efter en adress, en skola eller ett efternamn.",
+ "Say": "Säg",
+ "Placeholder": "Skriv här om mikrofonen är tyst",
+ "End": "Avsluta samtalet",
+ "You": "Barn",
+ "SantaName": "Jultomten",
+ "ParentNote": "En förälder är med under samtalet. Samtalet är för barnet. Önskelistan är för den vuxna.",
+ "TranscriptTitle": "Utskrift",
+ "ContactLabel": "Kontakt",
+ "SandboxNote": "LiveAvatar-sandbox: ansiktet på skärmen är testavatar. Stäng av sandlådan för den vanliga Jultomten.",
+ "LiveConnect": "Anslut Jultomtens video och mikrofon",
+ "LiveBusy": "Ansluter till Jultomten…",
+ "LiveOn": "Jultomten är på linjen. Varsågod att prata.",
+ "LiveFail": "Videon kunde inte ansluta. Du kan skriva nedanför.",
+ "LiveMicFail": "Mikrofonen är inte tillgänglig. Du kan skriva nedanför.",
+ "HeroAlt": "Jultomten vid brasan",
+ "CallSanta": "Ring Jultomten!",
+ "Calling": "Ringer…",
+ "PickWho": "Vem ringer?",
+ "Hangup": "Hej då!",
+ "MuteLabel": "Tyst",
+ "TalkLabel": "Prata",
+ "ParentArea": "Föräldrar",
+ "TypeLabel": "Skriv",
+ "CCLabel": "Undertexter",
+ "HoHoHo": "Ho ho ho!",
+ "Saved": "Sparat",
+ "Deleted": "Raderat",
+ "Notices": {
+  "full": "Ryska använder LiveAvatar full-läge, eftersom Jutusta inte talar ryska.",
+  "full_en": "Engelska använder LiveAvatar full-läge eftersom Jutusta-nyckeln saknas.",
+  "lite": "Levande avatar. Estniska och engelska röster kommer från Jutusta.",
+  "mock_et_needs_jutusta": "Estnisk video behöver Jutusta-rösten. Jultomten svarar i text just nu.",
+  "mock_live_failed": "Videotjänsten svarade inte. Samtalet fortsätter i text, och utskriften sparas fortfarande.",
+  "mock_needs_public": "Video på det här språket behöver en offentlig webbadress så att LiveAvatar kan fråga Mistral om svaret. Det här samtalet är text just nu.",
+  "mock_no_avatar": "Demo: ingen LiveAvatar-nyckel, så Jultomten svarar i text på den här sidan.",
+  "full_lang": "Detta språk använder rösten och taligenkänningen från LiveAvatar. Jultomtens ord kommer fortfarande från Mistral AI."
+ },
+ "P": {
+  "Area": "Föräldrar och vårdnadshavare",
+  "AreaShort": "Föräldrar",
+  "GateLead": "Här lägger föräldrar till barn, läser chattarna med Jultomten och ser önskelistor med presentidéer.",
+  "KidsNote": "Barn loggar aldrig in. De ringer bara Jultomten. Den här delen är bara för vuxna.",
+  "GateSignIn": "Logga in",
+  "GateCreate": "Skapa ett konto",
+  "GoogleBtn": "Fortsätt med Google",
+  "Or": "eller",
+  "UnlockTitle": "Bara för vuxna",
+  "UnlockLead": "Bekräfta att det är du. Ange ditt lösenord för att öppna föräldraområdet. Det stängs av sig självt efter 30 tysta minuter.",
+  "UnlockBtn": "Öppna",
+  "ErrUnlock": "Det lösenordet stämde inte.",
+  "BackToSanta": "Tillbaka till Jultomten",
+  "TabKids": "Barn",
+  "TabCalls": "Samtal",
+  "TabGifts": "Önskningar & presenter",
+  "TabSettings": "Inställningar",
+  "Hello": "Hej",
+  "StatKids": "Barn",
+  "StatCalls": "Samtal",
+  "StatWishes": "Önskningar",
+  "StatMinutes": "Minuter med Jultomten",
+  "ChildrenTitle": "Barn",
+  "ConsentOK": "Samtycke givet",
+  "ConsentNo": "Samtycke behövs",
+  "LastCall": "Senaste samtalet",
+  "NeverCalled": "Inga samtal än",
+  "EditBtn": "Redigera",
+  "AddFirst": "Lägg till ditt första barn så väntar Jultomten på samtalet.",
+  "CallsTitle": "Samtalshistorik",
+  "CallsLead": "Varje chatt med Jultomten kan läsas här. Bara du kan se den.",
+  "NoCalls": "Inga samtal än. När ett barn ringer Jultomten visas chatten här.",
+  "ReadTranscript": "Läs chatten",
+  "NoLines": "Inga rader spelades in i det här samtalet.",
+  "GiftsTitle": "Önskningar & presentidéer",
+  "GiftsLead": "Vad varje barn berättade för Jultomten, och vad du skulle kunna köpa. Barn ser aldrig detta.",
+  "NoWishes": "Inga önskningar än. De visas efter en chatt med Jultomten.",
+  "BuyBtn": "Köp",
+  "LettersTitle": "Brev till Jultomten",
+  "GiftNote": "Länkar öppnar en butikssökning. Du väljer vad du ska köpa.",
+  "NoLetters": "Inga brev än.",
+  "NoGifts": "Inga idéer än.",
+  "SettingsTitle": "Inställningar",
+  "SignInMethods": "Sätt att logga in",
+  "PasswordSet": "Lösenord är satt",
+  "PasswordNone": "Inget lösenord, du loggar in med Google",
+  "Connected": "Google är anslutet",
+  "ConnectGoogle": "Anslut Google",
+  "NotConnected": "Google är inte anslutet",
+  "DataTitle": "Dina uppgifter",
+  "LockBtn": "Lås föräldraområdet",
+  "LockNote": "Det låser sig också självt efter 30 minuter, och när ett barn öppnar Jultomten.",
+  "EditChild": "Barnprofil",
+  "SaveBtn": "Spara",
+  "Back": "← Barn",
+  "BackCalls": "← Samtal",
+  "GoogleFail": "Google-inloggningen fungerade inte. Försök igen.",
+  "GoogleExists": "Det finns redan ett lösenordskonto med den här e-posten. Logga in med lösenordet, och anslut sedan Google i Inställningar.",
+  "GoogleTaken": "Det Google-kontot är redan kopplat till en annan profil.",
+  "GoogleSoon": "Google-inloggning kommer snart.",
+  "ChildCalls": "Det här barnets samtal",
+  "SignedInAs": "Inloggad som",
+  "DangerTitle": "Radering",
+  "Sister": "Systerkanal: Tehisaru.tv – estnisk AI-nyhets-TV (beta)"
+ },
+ "ErrEmail": "Ange en riktig e-postadress.",
+ "ErrPassword": "Använd minst 8 tecken.",
+ "ErrMatch": "Lösenorden stämmer inte överens.",
+ "ErrLogin": "Den e-posten eller lösenordet stämmer inte.",
+ "ErrName": "Bara ett förnamn, utan siffror.",
+ "ErrAge": "Åldern ska vara från 1 till 120.",
+ "ErrLimitChild": "Jultomten har redan pratat mycket idag 🎅 Ring igen imorgon!",
+ "ErrLimitDay": "Jultomten vilar idag 😴 Ring igen imorgon!",
+ "ErrLimitNow": "Jultomtens linje är upptagen just nu 📞 Försök igen om några minuter!",
+ "ErrConsent": "En förälder måste ge samtycke först.",
+ "ErrGeneric": "Det fungerade inte. Försök igen.",
+ "CallTrouble": "Jultomten kunde inte svara just nu 😴 Försök igen om en stund.",
+ "CallOK": "OK",
+ "MicAsk": "Tryck på ”Tillåt” i din webbläsare så att Jultomten kan höra dig 🎤"
+}

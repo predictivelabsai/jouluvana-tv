@@ -2,6 +2,7 @@ package santa
 
 import (
 	"fmt"
+	"github.com/predictivelabsai/jouluvana-tv/internal/langs"
 	"strings"
 	"unicode"
 
@@ -12,7 +13,7 @@ import (
 func Local(profile, lang, name string, age int, history []Line, user string) string {
 	lang = normLang(lang)
 	low := strings.ToLower(user)
-	if moderate.Unsafe(user) {
+	if moderate.UnsafeLang(lang, user) {
 		return deflect(lang)
 	}
 	if asksForHome(low) {
@@ -37,7 +38,7 @@ func Local(profile, lang, name string, age int, history []Line, user string) str
 }
 
 func asksForHome(low string) bool {
-	keys := []string{"kus sa elad", "kus sa elad?", "where do you live", "where are you", "korvatunturi", "корватунтури", "где ты жив", "где живёшь", "где ты живешь"}
+	keys := []string{"kus sa elad", "kus sa elad?", "where do you live", "where are you", "korvatunturi", "корватунтури", "где ты жив", "где живёшь", "где ты живешь", "missä asut", "missä sinä asut", "où habites", "où tu habites", "où vis-tu", "var bor du", "hvor bor du", "kur gyveni", "kur tu gyveni", "kur tu dzīvo", "kur dzīvo"}
 	for _, k := range keys {
 		if strings.Contains(low, k) {
 			return true
@@ -47,7 +48,7 @@ func asksForHome(low string) bool {
 }
 
 func aboutReindeer(low string) bool {
-	for _, k := range []string{"põhjapõder", "põhjapõtra", "reindeer", "rudolf", "rudolph", "олен"} {
+	for _, k := range []string{"põhjapõder", "põhjapõtra", "reindeer", "rudolf", "rudolph", "олен", "poro", "renne", "renar", "rensdyr", "šiaur", "ziemeļbried", "briedis", "briež"} {
 		if strings.Contains(low, k) {
 			return true
 		}
@@ -56,7 +57,7 @@ func aboutReindeer(low string) bool {
 }
 
 func aboutElves(low string) bool {
-	for _, k := range []string{"päkapikk", "elf", "эльф", "гном"} {
+	for _, k := range []string{"päkapikk", "elf", "эльф", "гном", "tonttu", "tontu", "lutin", "tomte", "nisse", "nykštuk", "rūķ"} {
 		if strings.Contains(low, k) {
 			return true
 		}
@@ -70,7 +71,7 @@ func lastAsked(history []Line) bool {
 			continue
 		}
 		low := strings.ToLower(history[i].Text)
-		for _, k := range []string{"soovid", "soov", "wish", "хочешь", "ждёшь", "ждешь"} {
+		for _, k := range []string{"soovid", "soov", "wish", "хочешь", "ждёшь", "ждешь", "toivo", "souhait", "önskar", "ønsker", "nori", "norėtum", "vēlies", "vēlēšan"} {
 			if strings.Contains(low, k) {
 				return true
 			}
@@ -101,6 +102,9 @@ func looksLikeWish(user string) bool {
 }
 
 func askWish(profile, lang, name string) string {
+	if t, ok := extraLine(lang, "ask_wish", name, ""); ok {
+		return t
+	}
 	if normProfile(profile) == "intl" && lang == "en" {
 		return fmt.Sprintf("Tell me, %s, what do you wish for most this year?", name)
 	}
@@ -115,6 +119,15 @@ func askWish(profile, lang, name string) string {
 }
 
 func wishLine(lang, name, wish string, age int) string {
+	if langs.Extra(lang) {
+		key := "wish_old"
+		if age > 0 && age < 7 {
+			key = "wish_young"
+		}
+		if t, ok := extraLine(lang, key, name, wish); ok {
+			return t
+		}
+	}
 	if age > 0 && age < 7 {
 		switch lang {
 		case "ru":
@@ -136,6 +149,9 @@ func wishLine(lang, name, wish string, age int) string {
 }
 
 func homeLine(profile, lang, name string) string {
+	if t, ok := extraLine(lang, "home", name, ""); ok {
+		return t
+	}
 	if normProfile(profile) == "intl" {
 		switch lang {
 		case "ru":
@@ -157,6 +173,9 @@ func homeLine(profile, lang, name string) string {
 }
 
 func reindeerLine(lang, name string) string {
+	if t, ok := extraLine(lang, "reindeer", name, ""); ok {
+		return t
+	}
 	switch lang {
 	case "ru":
 		return fmt.Sprintf("Перед санями девять оленей. В тумане дорогу показывает Рудольф, у него красный нос. Хотел бы прокатиться, %s?", name)
@@ -168,6 +187,9 @@ func reindeerLine(lang, name string) string {
 }
 
 func elfLine(lang, name string) string {
+	if t, ok := extraLine(lang, "elf", name, ""); ok {
+		return t
+	}
 	switch lang {
 	case "ru":
 		return fmt.Sprintf("Эльфы — мои маленькие помощники. Кто-то читает письма, кто-то печёт печенье. Какая работа тебе по душе, %s?", name)
@@ -179,6 +201,9 @@ func elfLine(lang, name string) string {
 }
 
 func nudge(profile, lang, name string) string {
+	if t, ok := extraLine(lang, "nudge", name, ""); ok {
+		return t
+	}
 	_ = profile
 	switch lang {
 	case "ru":
@@ -191,6 +216,9 @@ func nudge(profile, lang, name string) string {
 }
 
 func deflect(lang string) string {
+	if t, ok := extraLine(lang, "deflect", "", ""); ok {
+		return t
+	}
 	switch lang {
 	case "ru":
 		return "Об этом мы говорить не будем. Давай о Рождестве. Что тебя радует больше всего?"
@@ -202,6 +230,9 @@ func deflect(lang string) string {
 }
 
 func safeFallback(lang, name string) string {
+	if t, ok := extraLine(lang, "safe_fallback", name, ""); ok {
+		return t
+	}
 	switch lang {
 	case "ru":
 		return fmt.Sprintf("Я рядом, %s. Расскажи лучше о своём желании.", name)

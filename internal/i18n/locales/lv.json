@@ -1,0 +1,388 @@
+{
+ "MetaDescription": "Īss tiešsaistes zvans ar Salaveci. Kontu un vēlmju sarakstu tur vecāks.",
+ "Menu": "Izvēlne",
+ "Skip": "Pāriet uz saturu",
+ "NavHome": "Sākums",
+ "NavStory": "Salaveča stāsts",
+ "NavPlace": "Kur viņš dzīvo",
+ "NavHelpers": "Rūķi un brieži",
+ "NavLetter": "Vēstule",
+ "NavTraditions": "Tradīcijas",
+ "NavFAQ": "BUJ",
+ "NavPrivacy": "Privātums",
+ "NavAccount": "Vecāku konts",
+ "FooterPowered": "Darbojas ar Mistral AI – Eiropas suverēnā Salaveča spēks",
+ "FooterVoice": "Balss: Jutusta",
+ "HeroKicker": "Vecākiem",
+ "HeroTitle": "Zvani Salavečim!",
+ "HeroLead": "Īss tiešsaistes zvans bērnam. Vecāks atver kontu, dod piekrišanu un pēc tam izlasa vēlmes. Bērns nekad neredz cenu.",
+ "HeroPrimary": "Vecāku konts",
+ "HeroSecondary": "Stāsts",
+ "StepsTitle": "Kā tas strādā",
+ "Steps": [
+  {
+   "Title": "Vecāks",
+   "Text": "Atver kontu ar savu e-pastu. Bērns nereģistrējas."
+  },
+  {
+   "Title": "Profils",
+   "Text": "Vārds, vecums un valoda. Vecāks dod piekrišanu pirms zvana."
+  },
+  {
+   "Title": "Īss zvans",
+   "Text": "Dažas minūtes ar Salaveci. Vecāks saglabā tekstu. Audio netiek saglabāts."
+  }
+ ],
+ "Trust": [
+  {
+   "Title": "Nav audio faila",
+   "Text": "Neapstrādāta skaņa netiek ierakstīta diskā. Vecāks saglabā transkriptu."
+  },
+  {
+   "Title": "Īsi",
+   "Text": "Zvans beidzas pats. Video minūtes maksā naudu, tāpēc ir limits."
+  },
+  {
+   "Title": "Vēlmes pieaugušajiem",
+   "Text": "Tikai vecāks redz sarakstu un dāvanu idejas. Bērns neredz saites."
+  }
+ ],
+ "Pages": {
+  "helpers": {
+   "Kicker": "Palīgi",
+   "Title": "Rūķi un brieži",
+   "Lead": "Rūķi darbnīcā, deviņi brieži pie ragavām.",
+   "Sections": [
+    {
+     "Heading": "Rūķi",
+     "Paragraphs": [
+      "Viņi lasa vēstules, labo rotaļlietas un cep cepumus. Viņi nav tur, lai kādu biedinātu."
+     ],
+     "Bullets": [
+      "Vēstules",
+      "Rotaļlietas",
+      "Cepumi"
+     ]
+    },
+    {
+     "Heading": "Brieži",
+     "Paragraphs": [
+      "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen un Rudolph ar sarkano degunu."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "korvatunturi": {
+   "Kicker": "Mājas",
+   "Title": "Kur dzīvo Salavecis",
+   "Lead": "Viņš dzīvo tālu ziemeļos, siltā darbnīcā.",
+   "Sections": [
+    {
+     "Heading": "Divi vecas stāsti",
+     "Paragraphs": [
+      "Viens stāsts māju sauc par Ziemeļpolu. Otrs, ziemeļu stāsts, sauc to par Korvatunturi – kalnu, no kura dzird vēlmes. Bērnam pietiek ar vienu: sniegs, darbnīca un brieži. Mēs neprasām pilsētu."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Vēstules",
+     "Paragraphs": [
+      "Jūsu pasta nodaļa zina, kur ņemt vēstules Salavečim. Šajā vietnē vēstule paliek pie vecāka, bez ielas un bez tālruņa numura."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "privacy": {
+   "Kicker": "Dati",
+   "Title": "Privātums",
+   "Lead": "Konts pieder vecākam. Mēs neprasām, kurā valstī jūs dzīvojat.",
+   "Sections": [
+    {
+     "Heading": "Kurš ir atbildīgs",
+     "Paragraphs": [
+      "Pārzinis ir Predictive Labs OÜ, Igaunija. Varat rakstīt uz adresi šīs lapas apakšā."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Ko mēs glabājam",
+     "Paragraphs": [
+      "Vecāka e-pasts, bērna vārds, vecums, valoda, transkripts, vēlmes, dāvanu idejas un vēstules. Neapstrādāta audio netiek ierakstīta diskā un netiek glabāta mūsu pārlūkā."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Kāpēc",
+     "Paragraphs": [
+      "Lai vadītu zvanu, ko vecāks lūdzis, un parādītu viņam tekstu un vēlmes. Pamats ir līgums un vecāka piekrišana. Zvans nesākas bez šīs piekrišanas."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Kurš vēl",
+     "Paragraphs": [
+      "Mistral AI raksta atbildes un var pārbaudīt tekstu drošībai. Jutusta veido igauņu un angļu balsi. LiveAvatar rāda seju. Viņiem netiek nosūtīts uzvārds, adrese vai tālruņa numurs: mēs lūdzam to neprasīt, un mēs izgriežam ciparus no teksta."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Cik ilgi un jūsu tiesības",
+     "Paragraphs": [
+      "Dati paliek, kamēr vecāks tos izdzēš. Panelī ir pogas dzēšanai un lejupielādei. Varat lūgt piekļuvi, labošanu un dzēšanu. Sūdzību var sūtīt Igaunijas Datu aizsardzības inspekcijai."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "story": {
+   "Kicker": "Stāsts",
+   "Title": "Kas ir Salavecis",
+   "Lead": "Salavecis ir siltais viesis, ko bērni gaida Ziemassvētkos, Ziemassvētku vakarā vai Ziemassvētku rītā.",
+   "Sections": [
+    {
+     "Heading": "Vārds",
+     "Paragraphs": [
+      "Viņš ir Ziemassvētku vecītis un Ziemassvētku tēvs. Zvanā viņš ir Salavecis. Viņš neprasa, kurā valstī jūs dzīvojat, un ne lasa lekciju par vienas vietas paražām."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Kas ir zvans",
+     "Paragraphs": [
+      "Bērns ar viņu runā dažas minūtes. Salavecis jautā, kā viņiem iet un ko viņi vēlas. Viņš neprasa adresi, skolu vai tālruņa numuru. Viņš nesola konkrētu dāvanu. Par tām lemj pieaugušie."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "traditions": {
+   "Kicker": "Mājās",
+   "Title": "Ziemassvētku tradīcijas",
+   "Lead": "Ģimenes svin Ziemassvētkus dažādi. Abi veidi ir normāli.",
+   "Sections": [
+    {
+     "Heading": "Kad",
+     "Paragraphs": [
+      "Dažas mājsaimniecības pulcējas Ziemassvētku vakarā, dažas Ziemassvētku rītā. Daudziem Advents sākas četras svētdienas iepriekš, ar sveci vai kalendāru."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Istaba un galds",
+     "Paragraphs": [
+      "Eglīte vai zars, dziesmas un ēdiens, ko jūsu ģimene jau gatavo. Mēs neieceļam vienu pareizo ēdienu un nenorādām cenas."
+     ],
+     "Bullets": [
+      "Eglīte un gaisma",
+      "Ēdiens, ko gatavo jūsu ģimene",
+      "Dāvanas, kad jūsu mājās to parasti dara"
+     ]
+    }
+   ]
+  }
+ },
+ "FAQTitle": "Jautājumi, ko vecāki uzdod",
+ "FAQLead": "Īsi un skaidri.",
+ "FAQ": [
+  {
+   "Q": "Kurš ir klients?",
+   "A": "Vecāks. Bērnam nav konta."
+  },
+  {
+   "Q": "Vai zvans tiek ierakstīts?",
+   "A": "Skaņa netiek glabāta. Vecāks var izlasīt transkriptu un var to izdzēst."
+  },
+  {
+   "Q": "Cik ilgs ir zvans?",
+   "A": "Piecas minūtes pēc noklusējuma, un nekad pāri dienas limitam."
+  },
+  {
+   "Q": "Kādās valodās viņš runā?",
+   "A": "Igauņu, krievu, angļu, somu, franču, zviedru, dāņu, lietuviešu un latviešu valodā. Jutusta ir igauņu un angļu balss, pārējās valodas izmanto LiveAvatar savu balsi."
+  },
+  {
+   "Q": "Vai šis ir īstais Salavecis?",
+   "A": "Bērnam tā ir vizīte. Vecākam sakām tieši: seja ir avatārs, replikas nāk no Mistral AI, igauņu un angļu balss ir Jutusta, un attēls ir LiveAvatar."
+  },
+  {
+   "Q": "Vai viņš prasīs mūsu adresi?",
+   "A": "Nē. Uzvārdu, adresi, tālruni vai skolu nevajag prasīt. Mēs izgriežam tālruņu numurus no teksta."
+  },
+  {
+   "Q": "Cik tas maksā?",
+   "A": "Šī versija ir panelis un demo zvans. Vēlāk vecāks varēs maksāt par vienu zvanu vai sezonu visai ģimenei. Sarunā nav cenas, un mēs to nepiesaistām mārciņām vai dolāriem."
+  },
+  {
+   "Q": "Kā izdzēst datus?",
+   "A": "Poga uz paneļa noņem bērnus, tekstus, vēlmes un kontu."
+  }
+ ],
+ "LetterTitle": "Vēstule Salavečim",
+ "LetterLead": "Rakstiet to uz papīra vai glabājiet šeit. Mēs neprasām mājas adresi.",
+ "LetterBody": [
+  "Dažas ģimenes svin Ziemassvētkus Ziemassvētku vakarā, dažas Ziemassvētku rītā. Vēstule var gulēt pie kamīna, uz palodzes vai pie vecāka.",
+  "Daudzās vietās pasts ņem vēstules Salavečim un dažreiz atraksta. Jūsu pasta nodaļa zina, kur šīs vēstules iet. Mēs ne vācam šo adresi.",
+  "Šajā vietnē vēstule paliek vecāku kontā. Nav lauka ielai vai tālruņa numuram."
+ ],
+ "LetterLabel": "Vēstule",
+ "LetterSend": "Saglabāt vēstuli vecākam",
+ "LetterLogin": "Piesakieties kā vecāks, lai saglabātu vēstuli.",
+ "LetterSaved": "Vēstule ir saglabāta vecāku kontā.",
+ "LetterPick": "Kam ir vēstule",
+ "LoginTitle": "Vecāku pieslēgšanās",
+ "LoginLead": "Bērnam nav sava konta.",
+ "RegisterTitle": "Vecāku konts",
+ "RegisterLead": "E-pasts un parole. Vienreizēja saite darbojas, kad e-pasts ir konfigurēts.",
+ "Email": "E-pasts",
+ "Password": "Parole",
+ "Password2": "Parole vēlreiz",
+ "SubmitLogin": "Pieslēgties",
+ "SubmitRegister": "Izveidot kontu",
+ "HaveAccount": "Man jau ir konts",
+ "NeedAccount": "Man vajag kontu",
+ "MagicTitle": "Saite pieslēgšanai",
+ "MagicLead": "Viena saite, divdesmit minūtes.",
+ "MagicSend": "Sūtīt man saiti",
+ "MagicSent": "Ja e-pasts ir konfigurēts, saite ir ceļā.",
+ "NoSMTP": "E-pasts nav konfigurēts. Izmantojiet paroli.",
+ "Logout": "Iziet",
+ "DashTitle": "Vecāku panelis",
+ "DashLead": "Profili, transkripti un vēlmes. Mēs neglabājam audio.",
+ "AddChild": "Pievienot bērnu",
+ "Name": "Vārds",
+ "Age": "Vecums",
+ "LanguageWord": "Valoda",
+ "ConsentText": "Es esmu vecāks un atļauju šo zvanu. Skaņa netiek glabāta. Teksts paliek pie manis, un es varu to izdzēst.",
+ "ConsentSave": "Es dodu piekrišanu",
+ "Start": "Sākt zvanu",
+ "NoConsent": "Vispirms vajag piekrišanu.",
+ "Wishes": "Vēlmes",
+ "Gifts": "Dāvanu idejas",
+ "Calls": "Zvani",
+ "Open": "Atvērt",
+ "DeleteChild": "Noņemt bērnu",
+ "DeleteAll": "Dzēst visus manus datus",
+ "DeleteConfirm": "Es saprotu, ka to nevar atsaukt",
+ "Export": "Lejupielādēt manus datus",
+ "CallTitle": "Zvans ar Salaveci",
+ "CallLead": "Runājiet pa vienam. Viņš neprasa adresi, skolu vai uzvārdu.",
+ "Say": "Saki",
+ "Placeholder": "Raksti šeit, ja mikrofons ir kluss",
+ "End": "Beigas!",
+ "You": "Bērns",
+ "SantaName": "Salavecis",
+ "ParentNote": "Vecāks paliek pie zvana. Saruna ir bērnam. Vēlmju saraksts ir pieaugušajam.",
+ "TranscriptTitle": "Transkripts",
+ "ContactLabel": "Kontakti",
+ "SandboxNote": "LiveAvatar smilšu kaste: seja uz ekrāna ir testa avatārs. Izslēdziet smilšu kasti parastajam Salavečim.",
+ "LiveConnect": "Pievienot Salaveča video un mikrofonu",
+ "LiveBusy": "Pievienojas Salavečim…",
+ "LiveOn": "Salavecis ir līnijā. Sāciet runāt.",
+ "LiveFail": "Video nevarēja pievienot. Varat rakstīt zemāk.",
+ "LiveMicFail": "Mikrofons nav pieejams. Varat rakstīt zemāk.",
+ "HeroAlt": "Salavecis pie kamīna",
+ "CallSanta": "Zvani Salavečim!",
+ "Calling": "Zvana…",
+ "PickWho": "Kurš zvana?",
+ "Hangup": "Atā!",
+ "MuteLabel": "Klusums",
+ "TalkLabel": "Runā",
+ "ParentArea": "Vecāki",
+ "TypeLabel": "Raksti",
+ "CCLabel": "Subtitri",
+ "HoHoHo": "Ho ho ho!",
+ "Saved": "Saglabāts",
+ "Deleted": "Izdzēsts",
+ "Notices": {
+  "full": "Krievu valodā tiek izmantots LiveAvatar pilnais režīms, jo Jutusta nerunā krievu valodā.",
+  "full_en": "Angļu valodā tiek izmantots LiveAvatar pilnais režīms, jo trūkst Jutusta atslēgas.",
+  "lite": "Dzīvs avatārs. Igauņu un angļu balsis nāk no Jutusta.",
+  "mock_et_needs_jutusta": "Igauņu video vajag Jutusta balsi. Salavecis pagaidām atbild tekstā.",
+  "mock_live_failed": "Video pakalpojums neatbildēja. Zvans turpinās tekstā, un transkripts joprojām tiek saglabāts.",
+  "mock_needs_public": "Video šajā valodā vajag publisku vietnes adresi, lai LiveAvatar varētu jautāt Mistral atbildi. Šis zvans pagaidām ir teksts.",
+  "mock_no_avatar": "Demo: nav LiveAvatar atslēgas, tāpēc Salavecis atbild tekstā šajā lapā.",
+  "full_lang": "Šī valoda izmanto LiveAvatar balsi un runas atpazīšanu. Salaveča vārdi joprojām nāk no Mistral AI."
+ },
+ "P": {
+  "Area": "Vecāki un aizbildņi",
+  "AreaShort": "Vecāki",
+  "GateLead": "Šeit vecāki pievieno bērnus, lasa čatus ar Salaveci un redz vēlmju sarakstus ar dāvanu idejām.",
+  "KidsNote": "Bērni nekad nepieslēdzas. Viņi vienkārši zvana Salavečim. Šī daļa ir tikai pieaugušajiem.",
+  "GateSignIn": "Pieslēgties",
+  "GateCreate": "Izveidot kontu",
+  "GoogleBtn": "Turpināt ar Google",
+  "Or": "vai",
+  "UnlockTitle": "Tikai pieaugušajiem",
+  "UnlockLead": "Lūdzu, apstipriniet, ka tas esat jūs. Ievadiet paroli, lai atvērtu vecāku zonu. Tā aizveras pati pēc 30 klusuma minūtēm.",
+  "UnlockBtn": "Atvērt",
+  "ErrUnlock": "Šī parole nesakrita.",
+  "BackToSanta": "Atpakaļ pie Salaveča",
+  "TabKids": "Bērni",
+  "TabCalls": "Zvani",
+  "TabGifts": "Vēlmes un dāvanas",
+  "TabSettings": "Iestatījumi",
+  "Hello": "Sveiki",
+  "StatKids": "Bērni",
+  "StatCalls": "Zvani",
+  "StatWishes": "Vēlmes",
+  "StatMinutes": "Minūtes ar Salaveci",
+  "ChildrenTitle": "Bērni",
+  "ConsentOK": "Piekrišana dota",
+  "ConsentNo": "Vajag piekrišanu",
+  "LastCall": "Pēdējais zvans",
+  "NeverCalled": "Vēl nav zvanu",
+  "EditBtn": "Rediģēt",
+  "AddFirst": "Pievienojiet pirmo bērnu, un Salavecis gaidīs zvanu.",
+  "CallsTitle": "Zvanu vēsture",
+  "CallsLead": "Katru čatu ar Salaveci var izlasīt šeit. Tikai jūs to redzat.",
+  "NoCalls": "Vēl nav zvanu. Kad bērns zvanīs Salavečim, čats parādīsies šeit.",
+  "ReadTranscript": "Izlasīt čatu",
+  "NoLines": "Šajā zvanā netika ierakstītas rindas.",
+  "GiftsTitle": "Vēlmes un dāvanu idejas",
+  "GiftsLead": "Ko katrs bērns teica Salavečim un ko jūs varētu dabūt. Bērni to nekad neredz.",
+  "NoWishes": "Vēl nav vēlmju. Tās parādās pēc čata ar Salaveci.",
+  "BuyBtn": "Pirkt",
+  "LettersTitle": "Vēstules Salavečim",
+  "GiftNote": "Saites atver veikala meklēšanu. Jūs izvēlaties, ko pirkt.",
+  "NoLetters": "Vēl nav vēstuļu.",
+  "NoGifts": "Vēl nav ideju.",
+  "SettingsTitle": "Iestatījumi",
+  "SignInMethods": "Pieslēgšanās veidi",
+  "PasswordSet": "Parole ir iestatīta",
+  "PasswordNone": "Nav paroles, pieslēdzaties ar Google",
+  "Connected": "Google ir pievienots",
+  "ConnectGoogle": "Pievienot Google",
+  "NotConnected": "Google nav pievienots",
+  "DataTitle": "Jūsu dati",
+  "LockBtn": "Aizslēgt vecāku zonu",
+  "LockNote": "Tā arī aizslēdzas pati pēc 30 minūtēm un vienmēr, kad bērns atver Salaveci.",
+  "EditChild": "Bērna profils",
+  "SaveBtn": "Saglabāt",
+  "Back": "← Bērni",
+  "BackCalls": "← Zvani",
+  "GoogleFail": "Google pieslēgšanās nedarbojās. Lūdzu, mēģiniet vēlreiz.",
+  "GoogleExists": "Ar šo e-pastu jau eksistē konta parole. Pieslēdzieties ar paroli, pēc tam pievienojiet Google iestatījumos.",
+  "GoogleTaken": "Šis Google konts jau ir piesaistīts citam profilam.",
+  "GoogleSoon": "Google pieslēgšanās drīzumā būs pieejama.",
+  "ChildCalls": "Šī bērna zvani",
+  "SignedInAs": "Pieslēdzies kā",
+  "DangerTitle": "Dzēšana",
+  "Sister": "Māsas kanāls: Tehisaru.tv – Igaunijas MI ziņu TV (beta)"
+ },
+ "ErrEmail": "Ievadiet īstu e-pasta adresi.",
+ "ErrPassword": "Izmantojiet vismaz 8 rakstzīmes.",
+ "ErrMatch": "Paroles nesakrīt.",
+ "ErrLogin": "Šis e-pasts vai parole nesakrīt.",
+ "ErrName": "Tikai vārds, bez cipariem.",
+ "ErrAge": "Vecumam jābūt no 1 līdz 120.",
+ "ErrLimitChild": "Salavecis šodien jau ir daudz čatojis 🎅 Zvaniet rīt!",
+ "ErrLimitDay": "Salavecis šodien atpūšas 😴 Zvani rīt!",
+ "ErrLimitNow": "Salaveča līnija tagad ir aizņemta 📞 Mēģiniet pēc dažām minūtēm!",
+ "ErrConsent": "Vispirms vecākam jādod piekrišana.",
+ "ErrGeneric": "Tas nedarbojās. Lūdzu, mēģiniet vēlreiz.",
+ "CallTrouble": "Salavecis tagad nevarēja atbildēt 😴 Mēģiniet pēc minūtes.",
+ "CallOK": "Labi",
+ "MicAsk": "Spiediet “Atļaut” savā pārlūkā, lai Salavecis dzirdētu jūs 🎤"
+}

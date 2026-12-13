@@ -40,9 +40,8 @@
       </nav>
       <p class="legal-links">{{range .Legal}}<a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}</p>
       <p class="langs">
-        <a href="{{.HrefET}}" hreflang="et" lang="et"{{if eq .Lang "et"}} aria-current="true"{{end}}>Eesti</a>
-        <a href="{{.HrefRU}}" hreflang="ru" lang="ru"{{if eq .Lang "ru"}} aria-current="true"{{end}}>Русский</a>
-        <a href="{{.HrefEN}}" hreflang="en" lang="en"{{if eq .Lang "en"}} aria-current="true"{{end}}>English</a>
+        {{range .LangLinks}}<a href="{{.Href}}" hreflang="{{.Code}}" lang="{{.Code}}"{{if .Current}} aria-current="true"{{end}}>{{.Label}}</a>
+        {{end}}
       </p>
       {{if and .LoggedIn (ne .NavMode "kid")}}<p class="who">{{.Email}}</p>{{end}}
     </div>
