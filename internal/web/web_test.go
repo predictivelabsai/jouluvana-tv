@@ -93,8 +93,55 @@ func TestLangOverridesHost(t *testing.T) {
 		t.Fatal(err)
 	}
 	res.Body.Close()
-	if res.Header.Get("Location") != "/et/" {
+	// A saved cookie must not move the root away from the host default.
+	if res.Header.Get("Location") != "/en/" {
 		t.Fatal(res.Header.Get("Location"))
+	}
+}
+
+func TestRootIgnoresCookieAndAcceptLanguage(t *testing.T) {
+	ts := newTest(t)
+	defer ts.Close()
+	for _, host := range []string{"jouluvana.tv", "santa.example"} {
+		want := "/et/"
+		if host == "santa.example" {
+			want = "/en/"
+		}
+		for _, cookie := range []string{"", "et", "ru", "en"} {
+			for _, al := range []string{"", "ru", "ru-RU,ru;q=0.9", "en-GB", "et"} {
+				req, _ := http.NewRequest(http.MethodGet, ts.URL+"/", nil)
+				req.Host = host
+				if cookie != "" {
+					req.AddCookie(&http.Cookie{Name: "jv_lang", Value: cookie})
+				}
+				if al != "" {
+					req.Header.Set("Accept-Language", al)
+				}
+				res, err := redirectStop().Do(req)
+				if err != nil {
+					t.Fatal(err)
+				}
+				res.Body.Close()
+				if res.StatusCode != http.StatusFound || res.Header.Get("Location") != want {
+					t.Fatalf("%s cookie=%q al=%q → %d %s", host, cookie, al, res.StatusCode, res.Header.Get("Location"))
+				}
+			}
+		}
+	}
+	// An explicit /ru/ path is Russian even with an Estonian cookie.
+	for _, host := range []string{"jouluvana.tv", "santa.example"} {
+		req, _ := http.NewRequest(http.MethodGet, ts.URL+"/ru/", nil)
+		req.Host = host
+		req.AddCookie(&http.Cookie{Name: "jv_lang", Value: "et"})
+		res, err := ts.Client().Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, _ := io.ReadAll(res.Body)
+		res.Body.Close()
+		if res.StatusCode != 200 || !strings.Contains(string(body), `<html lang="ru">`) {
+			t.Fatalf("%s /ru/ → %d", host, res.StatusCode)
+		}
 	}
 }
 

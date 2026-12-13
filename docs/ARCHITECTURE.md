@@ -10,7 +10,7 @@ For a request:
 
 1. `?lang=` if it is `et`, `ru` or `en` wins, sets cookie `jv_lang`, and redirects onto `/{lang}/…`.
 2. A path that already starts with `/et/`, `/ru/` or `/en/` is the language, and refreshes the cookie.
-3. Cookie `jv_lang` wins over the host when the path has no language.
+3. A path with no language always uses `Sites.Language(host)`, whatever the `jv_lang` cookie or `Accept-Language` says. The cookie is still written but not read for routing.
 4. Otherwise `Sites.Language(host)` is used. `www` copies the apex when the www host was not set. `localhost` and `127.0.0.1` use Estonian. Any other unknown host uses `LANG_FALLBACK` (English).
 
 `ee` and `intl` are copy profiles, not countries guessed from the IP. `intl` pages do not describe Estonian Christmas foods or assume the family lives in Estonia. The privacy page on both profiles names Predictive Labs OÜ as controller.
