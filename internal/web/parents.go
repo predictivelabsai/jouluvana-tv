@@ -99,6 +99,7 @@ type pKid struct {
 type pCall struct {
 	At, ID, When, Duration, ChildName, Emoji, Preview, Lang, Mode string
 	Hue, Lines                                                    int
+	Flags                                                         []pFlag
 }
 
 type pStats struct{ Kids, Calls, Wishes, Minutes int }
@@ -297,6 +298,7 @@ func (s *Server) buildKid(v *view, k store.Child) pKid {
 		pk.Calls = append(pk.Calls, pCall{
 			At: c.StartedAt, ID: c.ID, When: s.fmtWhen(v, c.StartedAt), Duration: fmtDur(c.DurationSec), ChildName: k.FirstName,
 			Emoji: e, Hue: h, Preview: preview, Lang: strings.ToUpper(c.Language), Mode: c.Mode, Lines: len(lines),
+			Flags: s.callFlags(c.ID, v.Lang),
 		})
 	}
 	pk.NumCalls = len(pk.Calls)
@@ -514,6 +516,6 @@ func (s *Server) transcript(w http.ResponseWriter, r *http.Request, v *view, p *
 	v.Par.Tab = "calls"
 	v.Transcript = transcriptView{ChildName: child.FirstName, When: s.fmtWhen(v, c.StartedAt), Lines: lines}
 	v.Par.Kid = pKid{Child: child, Emoji: e, Hue: h}
-	v.Par.Calls = []pCall{{ID: c.ID, Duration: fmtDur(c.DurationSec), Lang: strings.ToUpper(c.Language), Mode: c.Mode}}
+	v.Par.Calls = []pCall{{ID: c.ID, Duration: fmtDur(c.DurationSec), Lang: strings.ToUpper(c.Language), Mode: c.Mode, Flags: s.callFlags(c.ID, v.Lang)}}
 	s.render(w, r, "ptranscript", v)
 }

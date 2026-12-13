@@ -225,6 +225,12 @@ CREATE TABLE IF NOT EXISTS calls (
   day TEXT NOT NULL,
   profile TEXT NOT NULL DEFAULT 'ee'
 );
+CREATE TABLE IF NOT EXISTS call_flags (
+  id TEXT PRIMARY KEY,
+  call_id TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS lines (
   id TEXT PRIMARY KEY,
   call_id TEXT NOT NULL,

@@ -295,3 +295,6 @@ body.pa .colophon { padding-bottom: 5.5rem; }
 article.legal h3 { margin: 1rem 0 .6rem; padding: .8rem 1rem .2rem; font-size: 1.35rem; background: var(--soft); border-radius: 18px 18px 0 0; }
 article.legal h3 + ul { margin: 0 0 1.2rem; padding: .2rem 1rem 1rem 2.4rem; background: var(--soft); border-radius: 0 0 18px 18px; font-size: 1.15rem; }
 article.legal h3 + ul li { margin: .45rem 0; }
+
+.flagnote { margin: .4rem 0 0; padding: .5rem .75rem; border-radius: 12px; background: #fff4d6; color: #6b4a00; font-weight: 700; font-size: .9rem; }
+.flagnote.distress { background: #ffe1e1; color: #8a1111; }
