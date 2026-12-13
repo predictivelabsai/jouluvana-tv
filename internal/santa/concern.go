@@ -88,7 +88,7 @@ func privateWords(history []Line, user, firstName string) []string {
 	add := func(w string) {
 		w = strings.Trim(w, ".,;:!?'\"()«»")
 		lw := strings.ToLower(w)
-		if len([]rune(w)) < 4 || seen[lw] || strings.EqualFold(w, firstName) {
+		if len([]rune(w)) < 4 || seen[lw] || nameWord(w, firstName) {
 			return
 		}
 		seen[lw] = true
@@ -162,4 +162,14 @@ func sanitizeHistory(h []Line, lang string) []Line {
 		}
 	}
 	return out
+}
+
+// nameWord is true when w is one of the words of the child's own first name.
+func nameWord(w, firstName string) bool {
+	for _, p := range strings.Fields(firstName) {
+		if strings.EqualFold(w, strings.Trim(p, ".,")) {
+			return true
+		}
+	}
+	return false
 }
