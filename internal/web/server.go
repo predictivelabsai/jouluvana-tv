@@ -153,10 +153,8 @@ func (s *Server) route(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, langPath(q, path), http.StatusFound)
 		return
 	}
-	if c, err := r.Cookie("jv_lang"); err == nil && validLang(c.Value) {
-		http.Redirect(w, r, langPath(c.Value, path), http.StatusFound)
-		return
-	}
+	// No language in the path: always the host default (jouluvana.tv -> et,
+	// talktosanta.tv -> en). A saved jv_lang cookie must not move the root.
 	def := s.Cfg.Sites.Language(hostOf(r))
 	http.Redirect(w, r, langPath(def, path), http.StatusFound)
 }

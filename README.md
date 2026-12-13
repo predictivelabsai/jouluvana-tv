@@ -23,7 +23,7 @@ Order:
 
 1. `?lang=et|ru|en` sets the `jv_lang` cookie and redirects to that prefix.
 2. A `/{lang}/` URL is an explicit choice and refreshes the cookie.
-3. The cookie is used when someone opens `/`.
+3. A path with no language, including `/`, always uses the host default from `DOMAIN_DEFAULT_LANG`. The saved `jv_lang` cookie does not change it.
 4. Otherwise the host default from `DOMAIN_DEFAULT_LANG` is used.
 5. Unknown hosts use `LANG_FALLBACK` (English). `localhost` and `127.0.0.1` use Estonian unless you list them in `DOMAIN_DEFAULT_LANG`.
 
