@@ -94,7 +94,7 @@ func (c Client) post(ctx context.Context, path, token string, body any, dest any
 	defer resp.Body.Close()
 	raw, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return fmt.Errorf("liveavatar: %s status %d", path, resp.StatusCode)
+		return fmt.Errorf("liveavatar: %s status %d%s", path, resp.StatusCode, errDetail(raw))
 	}
 	if dest == nil {
 		return nil
@@ -219,22 +219,134 @@ func (c Client) CreateContext(ctx context.Context, name, prompt, opening string)
 	return data.ID, nil
 }
 
-// CreateSecret stores the proxy bearer LiveAvatar will send back to us.
+// errDetail returns a short, key-free reason from a LiveAvatar error body (FastAPI validation errors).
+func errDetail(raw []byte) string {
+	var e struct {
+		Detail  json.RawMessage `json:"detail"`
+		Message string          `json:"message"`
+	}
+	if json.Unmarshal(raw, &e) != nil {
+		return ""
+	}
+	var items []struct {
+		Loc []any  `json:"loc"`
+		Msg string `json:"msg"`
+	}
+	if json.Unmarshal(e.Detail, &items) == nil && len(items) > 0 {
+		var parts []string
+		for _, it := range items {
+			var loc []string
+			for _, l := range it.Loc {
+				loc = append(loc, fmt.Sprint(l))
+			}
+			parts = append(parts, strings.Join(loc, ".")+": "+it.Msg)
+		}
+		return " (" + strings.Join(parts, "; ") + ")"
+	}
+	if e.Message != "" {
+		return " (" + e.Message + ")"
+	}
+	return ""
+}
+
+func (c Client) get(ctx context.Context, path string, dest any) error {
+	if !c.enabled() {
+		return ErrNoKey
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, c.base()+path, nil)
+	if err != nil {
+		return err
+	}
+	req.Header.Set("X-API-KEY", c.Key)
+	resp, err := c.http().Do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+	raw, _ := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return fmt.Errorf("liveavatar: GET %s status %d%s", path, resp.StatusCode, errDetail(raw))
+	}
+	var env envelope
+	if err := json.Unmarshal(raw, &env); err != nil {
+		return err
+	}
+	// data is either a list or {"results": [...]}
+	var wrapped struct {
+		Results json.RawMessage `json:"results"`
+	}
+	if json.Unmarshal(env.Data, &wrapped) == nil && len(wrapped.Results) > 0 {
+		return json.Unmarshal(wrapped.Results, dest)
+	}
+	if len(env.Data) == 0 || string(env.Data) == "null" {
+		return nil
+	}
+	return json.Unmarshal(env.Data, dest)
+}
+
+// Named is a stored LiveAvatar object found by name.
+type Named struct {
+	ID      string
+	Name    string
+	BaseURL string
+	Model   string
+}
+
+type listItem struct {
+	ID          string `json:"id"`
+	Name        string `json:"name"`
+	SecretName  string `json:"secret_name"`
+	DisplayName string `json:"display_name"`
+	BaseURL     string `json:"base_url"`
+	ModelName   string `json:"model_name"`
+}
+
+func (i listItem) named() Named {
+	n := i.Name
+	if n == "" {
+		n = i.SecretName
+	}
+	if n == "" {
+		n = i.DisplayName
+	}
+	return Named{ID: i.ID, Name: n, BaseURL: i.BaseURL, Model: i.ModelName}
+}
+
+func (c Client) list(ctx context.Context, path string) ([]Named, error) {
+	var items []listItem
+	if err := c.get(ctx, path, &items); err != nil {
+		return nil, err
+	}
+	out := make([]Named, 0, len(items))
+	for _, i := range items {
+		out = append(out, i.named())
+	}
+	return out, nil
+}
+
+// ListSecrets, ListLLMConfigs and ListContexts let callers reuse what already exists instead of
+// creating a new object on every start.
+func (c Client) ListSecrets(ctx context.Context) ([]Named, error) { return c.list(ctx, "/v1/secrets") }
+func (c Client) ListLLMConfigs(ctx context.Context) ([]Named, error) {
+	return c.list(ctx, "/v1/llm-configurations")
+}
+func (c Client) ListContexts(ctx context.Context) ([]Named, error) {
+	return c.list(ctx, "/v1/contexts")
+}
+
+// CreateSecret stores the proxy bearer LiveAvatar will send back to us. LiveAvatar's secret types are
+// provider keys; our proxy speaks the OpenAI protocol, so the secret is stored as an OPENAI_API_KEY.
 func (c Client) CreateSecret(ctx context.Context, name, value string) (string, error) {
 	var data struct {
-		ID       string `json:"id"`
-		SecretID string `json:"secret_id"`
+		ID string `json:"id"`
 	}
 	err := c.post(ctx, "/v1/secrets", "", map[string]string{
-		"secret_type":  "LLM_API_KEY",
+		"secret_type":  "OPENAI_API_KEY",
 		"secret_name":  name,
 		"secret_value": value,
 	}, &data)
 	if err != nil {
 		return "", err
-	}
-	if data.SecretID != "" {
-		return data.SecretID, nil
 	}
 	return data.ID, nil
 }
@@ -242,10 +354,9 @@ func (c Client) CreateSecret(ctx context.Context, name, value string) (string, e
 // CreateLLMConfig points FULL mode at our /api/llm proxy.
 func (c Client) CreateLLMConfig(ctx context.Context, name, model, secretID, baseURL string) (string, error) {
 	var data struct {
-		ID                 string `json:"id"`
-		LLMConfigurationID string `json:"llm_configuration_id"`
+		ID string `json:"id"`
 	}
-	err := c.post(ctx, "/v1/llm_configurations", "", map[string]string{
+	err := c.post(ctx, "/v1/llm-configurations", "", map[string]string{
 		"display_name": name,
 		"model_name":   model,
 		"secret_id":    secretID,
@@ -253,9 +364,6 @@ func (c Client) CreateLLMConfig(ctx context.Context, name, model, secretID, base
 	}, &data)
 	if err != nil {
 		return "", err
-	}
-	if data.LLMConfigurationID != "" {
-		return data.LLMConfigurationID, nil
 	}
 	return data.ID, nil
 }

@@ -4,7 +4,8 @@ package call
 
 import (
 	"context"
-	"encoding/json"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"log"
 	"os"
@@ -51,6 +52,8 @@ type Service struct {
 	mu     sync.Mutex
 	pipes  map[string]*pipe
 	ctxs   map[string]string
+	laMu   sync.Mutex // guards ctxs and llmID while objects are looked up or created at LiveAvatar
+	llmID  string
 }
 
 // New builds a service. Providers may be empty; the call still runs in mock mode.
@@ -575,31 +578,53 @@ func (s *Service) MatchFullCall(messagesJSON string) (store.Call, store.Child, b
 	return chosen, child, true
 }
 
-// ensureLLM creates the custom LLM configuration once.
+// ensureLLM returns the LiveAvatar LLM configuration for FULL mode, reusing one that already exists
+// (looked up by name and endpoint) and creating the secret and configuration only when missing.
 func (s *Service) ensureLLM(ctx context.Context) (string, error) {
 	if s.Cfg.LiveAvatarLLMConfig != "" {
 		return s.Cfg.LiveAvatarLLMConfig, nil
 	}
-	path := filepath.Join(s.Cfg.DataDir, "liveavatar_llm.json")
-	var cached struct {
-		ConfigID string `json:"config_id"`
+	s.laMu.Lock()
+	defer s.laMu.Unlock()
+	if s.llmID != "" {
+		return s.llmID, nil
 	}
-	if b, err := os.ReadFile(path); err == nil {
-		_ = json.Unmarshal(b, &cached)
-		if cached.ConfigID != "" {
-			return cached.ConfigID, nil
+	baseURL := strings.TrimRight(s.Cfg.BaseURL, "/") + "/api/llm"
+	const cfgName = "Jouluvana Mistral"
+	if cfgs, err := s.LA.ListLLMConfigs(ctx); err == nil {
+		for _, c := range cfgs {
+			if c.Name == cfgName && strings.TrimRight(c.BaseURL, "/") == baseURL && (c.Model == "" || c.Model == s.Cfg.MistralModel) {
+				s.llmID = c.ID
+				return c.ID, nil
+			}
+		}
+	} else {
+		log.Printf("liveavatar: list llm configs: %v", err)
+	}
+	// The secret name carries a short hash of the proxy secret, so a rotated secret gets a new entry.
+	sum := sha256.Sum256([]byte(s.ProxySecret()))
+	secretName := "Jouluvana LLM proxy " + hex.EncodeToString(sum[:4])
+	secretID := ""
+	if secrets, err := s.LA.ListSecrets(ctx); err == nil {
+		for _, x := range secrets {
+			if x.Name == secretName {
+				secretID = x.ID
+				break
+			}
 		}
 	}
-	secretID, err := s.LA.CreateSecret(ctx, "Jouluvana LLM proxy", s.ProxySecret())
+	if secretID == "" {
+		id, err := s.LA.CreateSecret(ctx, secretName, s.ProxySecret())
+		if err != nil {
+			return "", err
+		}
+		secretID = id
+	}
+	id, err := s.LA.CreateLLMConfig(ctx, cfgName, s.Cfg.MistralModel, secretID, baseURL)
 	if err != nil {
 		return "", err
 	}
-	id, err := s.LA.CreateLLMConfig(ctx, "Jouluvana Mistral", s.Cfg.MistralModel, secretID, strings.TrimRight(s.Cfg.BaseURL, "/")+"/api/llm")
-	if err != nil {
-		return "", err
-	}
-	buf, _ := json.Marshal(map[string]string{"config_id": id, "secret_id": secretID})
-	_ = os.WriteFile(path, buf, 0o600)
+	s.llmID = id
 	return id, nil
 }
 
@@ -611,25 +636,34 @@ func (s *Service) ensureContext(ctx context.Context, lang, profile string) (stri
 		return s.Cfg.LiveAvatarContextEN, nil
 	}
 	key := profile + ":" + lang
-	s.mu.Lock()
+	s.laMu.Lock()
+	defer s.laMu.Unlock()
 	if id := s.ctxs[key]; id != "" {
-		s.mu.Unlock()
 		return id, nil
 	}
-	s.mu.Unlock()
 	prompt := santa.SystemPrompt(profile, lang, "${child_name}", 0)
 	prompt = strings.ReplaceAll(prompt, "0 years old", "${child_age} years old")
 	opening := santa.Opening(profile, lang, "${child_name}")
-	name := "Santa " + lang
+	// The name carries a hash of the text, so a changed prompt makes a new context and an unchanged one is reused.
+	sum := sha256.Sum256([]byte(prompt + "\n" + opening))
+	name := "Santa " + lang + " " + profile + " " + hex.EncodeToString(sum[:4])
 	if len(name) > 64 {
 		name = name[:64]
+	}
+	if ctxs, err := s.LA.ListContexts(ctx); err == nil {
+		for _, c := range ctxs {
+			if c.Name == name {
+				s.ctxs[key] = c.ID
+				return c.ID, nil
+			}
+		}
+	} else {
+		log.Printf("liveavatar: list contexts: %v", err)
 	}
 	id, err := s.LA.CreateContext(ctx, name, prompt, opening)
 	if err != nil {
 		return "", err
 	}
-	s.mu.Lock()
 	s.ctxs[key] = id
-	s.mu.Unlock()
 	return id, nil
 }
