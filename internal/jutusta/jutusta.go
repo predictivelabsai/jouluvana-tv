@@ -11,6 +11,8 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"sync"
+	"time"
 
 	"github.com/coder/websocket"
 )
@@ -167,6 +169,11 @@ func (s *STT) Close() error { return s.conn.Close(websocket.StatusNormalClosure,
 // TTS is one open synthesis socket. PCM is handed to the callback and dropped.
 type TTS struct {
 	conn *websocket.Conn
+	// Every cancel is answered by one cancelDone. A cancel sent while Santa was already quiet leaves its
+	// cancelDone in the socket, and the next Speak used to read it and stop before saying anything.
+	mu        sync.Mutex
+	cancels   int // cancels sent
+	cancelAck int // cancelDone answers read
 }
 
 // OpenTTS starts a stream-input session and sends the required space init frame.
@@ -192,6 +199,13 @@ func (t *TTS) Speak(ctx context.Context, text string, onPCM func([]byte) error) 
 	if text == "" {
 		return nil
 	}
+	// Read away what is left of earlier, cancelled speech: its audio and the cancelDone answers.
+	if err := t.drain(ctx); err != nil {
+		return err
+	}
+	t.mu.Lock()
+	base := t.cancels
+	t.mu.Unlock()
 	payload, _ := json.Marshal(map[string]any{"text": text + " ", "flush": true})
 	if err := t.conn.Write(ctx, websocket.MessageText, payload); err != nil {
 		return err
@@ -211,6 +225,13 @@ func (t *TTS) Speak(ctx context.Context, text string, onPCM func([]byte) error) 
 			continue
 		}
 		if msg.CancelDone {
+			t.mu.Lock()
+			t.cancelAck++
+			stale := t.cancelAck <= base
+			t.mu.Unlock()
+			if stale {
+				continue // answer to a cancel sent before this text
+			}
 			return context.Canceled
 		}
 		if msg.Audio != nil && *msg.Audio != "" && onPCM != nil {
@@ -230,7 +251,41 @@ func (t *TTS) Speak(ctx context.Context, text string, onPCM func([]byte) error) 
 
 // Cancel drops audio that has not been spoken yet (barge-in).
 func (t *TTS) Cancel(ctx context.Context) error {
-	return t.conn.Write(ctx, websocket.MessageText, []byte(`{"cancel":true}`))
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	if err := t.conn.Write(ctx, websocket.MessageText, []byte(`{"cancel":true}`)); err != nil {
+		return err
+	}
+	t.cancels++
+	return nil
+}
+
+// drainWait bounds how long Speak waits for answers to earlier cancels.
+var drainWait = 3 * time.Second
+
+func (t *TTS) drain(ctx context.Context) error {
+	for {
+		t.mu.Lock()
+		left := t.cancels - t.cancelAck
+		t.mu.Unlock()
+		if left <= 0 {
+			return nil
+		}
+		rctx, stop := context.WithTimeout(ctx, drainWait)
+		_, data, err := t.conn.Read(rctx)
+		stop()
+		if err != nil {
+			return err
+		}
+		var msg struct {
+			CancelDone bool `json:"cancelDone"`
+		}
+		if json.Unmarshal(data, &msg) == nil && msg.CancelDone {
+			t.mu.Lock()
+			t.cancelAck++
+			t.mu.Unlock()
+		}
+	}
 }
 
 // Close ends the socket.

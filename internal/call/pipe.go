@@ -84,7 +84,20 @@ func (p *pipe) sayHello() {
 	}
 }
 
-func (p *pipe) speak(text string) {
+func (p *pipe) speak(text string) { p.speakOnce(text, true) }
+
+func (p *pipe) dropTTS(t *jutusta.TTS) {
+	p.mu.Lock()
+	if p.tts == t {
+		p.tts = nil
+	}
+	p.mu.Unlock()
+	if t != nil {
+		_ = t.Close()
+	}
+}
+
+func (p *pipe) speakOnce(text string, retry bool) {
 	if p.client.JT == nil || strings.TrimSpace(p.client.Cfg.JutustaKey) == "" {
 		return
 	}
@@ -128,7 +141,9 @@ func (p *pipe) speak(text string) {
 	_ = agent.Interrupt(context.Background())
 	id := auth.NewID()
 	buf := make([]byte, 0, 48000)
+	got := 0
 	err = tts.Speak(ctx, text, func(pcm []byte) error {
+		got += len(pcm)
 		buf = append(buf, pcm...)
 		if len(buf) < 24000*2 {
 			return nil
@@ -137,12 +152,37 @@ func (p *pipe) speak(text string) {
 		buf = buf[:0]
 		return agent.WritePCM(ctx, id, chunk, false)
 	})
+	if err != nil && ctx.Err() == nil && got == 0 && retry {
+		// The socket is broken (or out of step): drop it and say the line once more on a fresh one.
+		log.Printf("speak: %v (call %s); retrying on a new tts socket", err, p.call.ID)
+		p.dropTTS(tts)
+		cancel()
+		p.speakOnce(text, false)
+		return
+	}
+	if err != nil {
+		// A cancelled read closes the socket, so the next line must open a new one.
+		p.dropTTS(tts)
+	}
 	if err != nil && ctx.Err() == nil {
 		log.Printf("speak: %v", err)
 	}
 	if ctx.Err() == nil {
 		_ = agent.WritePCM(context.Background(), id, buf, true)
+		if err == nil {
+			log.Printf("santa spoke (call %s): %d ms of audio", p.call.ID, got/48)
+		}
 	}
+}
+
+// logHeard records that speech was recognised. Real families' words never go to the log:
+// only demo and test accounts (@example.com) get the text, for end-to-end proof.
+func (p *pipe) logHeard(text string) {
+	if par, err := p.client.Store.ParentByID(p.call.ParentID); err == nil && strings.HasSuffix(strings.ToLower(par.Email), "@example.com") {
+		log.Printf("stt heard (call %s, %s, demo): %q", p.call.ID, p.call.Language, text)
+		return
+	}
+	log.Printf("stt heard (call %s, %s): %d chars", p.call.ID, p.call.Language, len([]rune(text)))
 }
 
 func (p *pipe) keepAlive() {
@@ -188,6 +228,7 @@ func (p *pipe) readSTT(ctx context.Context) {
 				continue
 			}
 			p.client.emit(p.call.ID, Event{Type: "heard", Text: text})
+			p.logHeard(text)
 			p.interrupt()
 			if _, err := p.client.Turn(ctx, p.call.ParentID, p.call.ID, text); err != nil {
 				log.Printf("stt turn: %v", err)
