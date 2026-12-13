@@ -30,6 +30,9 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request, v *view) {
 	v.BodyClass = "kids"
 	v.Kid = true
 	v.NavMode = "kid"
+	// Logged-out landing page: show the full site footer, including the sister-channel link.
+	// A logged-in family's child home and the call screen keep the kid footer without it.
+	v.LandingFooter = !v.LoggedIn
 	s.lockParent(w, r)
 	v.SantaHref = langPath(v.Lang, "/account/register")
 	if p := s.parent(r); p != nil {
