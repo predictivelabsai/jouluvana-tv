@@ -28,6 +28,12 @@ func main() {
 		n, err := st.PurgeE2E()
 		log.Printf("purged %d e2e test accounts (err=%v)", n, err)
 	}
+	// One-off, idempotent clean-up: wishes stored as the child's whole sentence become short item names.
+	if ch, rm, err := st.CleanWishes(santa.CleanWish); err != nil {
+		log.Printf("clean wishes: %v", err)
+	} else if ch+rm > 0 {
+		log.Printf("clean wishes: rewrote %d, removed %d duplicates", ch, rm)
+	}
 	brain := santa.Brain{Mistral: &mistral.Client{
 		Key: cfg.MistralKey, Base: cfg.MistralURL, Model: cfg.MistralModel, ModerationModel: cfg.ModerationModel,
 	}}
