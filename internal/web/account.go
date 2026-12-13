@@ -3,6 +3,7 @@ package web
 import (
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 	"net/smtp"
 	"strings"
@@ -95,6 +96,7 @@ func (s *Server) startCall(w http.ResponseWriter, r *http.Request, v *view, p *s
 	started, err := s.Calls.Start(r.Context(), *p, child, v.Lang, v.Profile)
 	wantsJSON := strings.Contains(r.Header.Get("Accept"), "application/json")
 	if err != nil {
+		log.Printf("call start refused: %v", err)
 		if wantsJSON {
 			writeJSON(w, http.StatusConflict, map[string]string{"error": limitMessage(v, err)})
 			return

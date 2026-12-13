@@ -99,7 +99,26 @@
   var stage = document.getElementById("santa-stage"), video = document.getElementById("santa-video"), audioEl = document.getElementById("santa-audio");
   var statusEl = document.getElementById("live-status"), incall = document.getElementById("incall");
   var lines = document.getElementById("call-lines"), panel = document.getElementById("parent-panel");
-  var callId = null, mode = null, ws = null, room = null, micStream = null, proc = null, muted = false, over = false, stopRing = null;
+  var callId = null, mode = null, ws = null, room = null, micStream = null, proc = null, over = false, stopRing = null;
+  // Hands-free: the microphone opens by itself when the call connects. There is no mute or push-to-talk button.
+  var santaAn = null, santaBuf = null, santaLoud = 0;
+  function watchSanta(track) {
+    try {
+      var c = ctx(); if (!c || !track.mediaStreamTrack) return;
+      var src = c.createMediaStreamSource(new MediaStream([track.mediaStreamTrack]));
+      santaAn = c.createAnalyser(); santaAn.fftSize = 512; santaBuf = new Uint8Array(santaAn.fftSize);
+      src.connect(santaAn);
+    } catch (e) { santaAn = null; }
+  }
+  // Listening pauses while Santa is talking (and for a moment after), so his own voice is never taken for the child's.
+  function santaSpeaking() {
+    if (!santaAn) return false;
+    santaAn.getByteTimeDomainData(santaBuf);
+    var m = 0; for (var i = 0; i < santaBuf.length; i++) { var v = Math.abs(santaBuf[i] - 128); if (v > m) m = v; }
+    var now = Date.now(); if (m > 5) santaLoud = now;
+    return now - santaLoud < 700;
+  }
+  function showTyping() { var tb = document.getElementById("type-btn"); if (tb) tb.hidden = false; }
   var SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 
   function say(t) { statusEl.textContent = t || ""; }
@@ -166,14 +185,6 @@
     if (!v || !ws || ws.readyState !== 1) return;
     ws.send(JSON.stringify({ type: "text", text: v })); inp.value = "";
   });
-  document.getElementById("mute-btn").addEventListener("click", function () {
-    muted = !muted;
-    this.setAttribute("aria-pressed", muted ? "true" : "false");
-    document.getElementById("mute-ic").textContent = muted ? "🔇" : "🎤";
-    document.getElementById("mute-tx").textContent = muted ? D.talk : D.mute;
-    if (micStream) micStream.getAudioTracks().forEach(function (t) { t.enabled = !muted; });
-    if (room && mode === "full") room.localParticipant.setMicrophoneEnabled(!muted);
-  });
 
   function cleanup() {
     try { if (proc) proc.disconnect(); } catch (e) {}
@@ -189,10 +200,18 @@
   function post(url, extra) {
     return fetch(url, { method: "POST", credentials: "same-origin", headers: { "Accept": "application/json", "X-CSRF": D.csrf, "Content-Type": "application/x-www-form-urlencoded" }, body: "csrf=" + encodeURIComponent(D.csrf) + (extra || "") });
   }
+  // A refused or failed call is shown as a big kind card, never as a tiny line the child can miss.
+  var cn = document.getElementById("call-note"), cnText = document.getElementById("cn-text"), cnOk = document.getElementById("cn-ok");
+  function note(msg) { if (!cn) return; cnText.textContent = msg; cn.hidden = false; try { cnOk.focus(); } catch (e) {} }
+  if (cnOk) cnOk.addEventListener("click", function () { cn.hidden = true; });
+  var attempt = 0, micDone = true;
   function fail(msg) {
+    msg = msg || D.trouble;
+    attempt++;
     if (stopRing) { stopRing(); stopRing = null; }
     stage.classList.remove("ringing");
     say("😴 " + msg);
+    note(msg);
     btn.disabled = false;
     if (callId) { post(D.start.replace(/start$/, "end")).catch(function () {}); callId = null; }
     cleanup();
@@ -222,7 +241,7 @@
     proc = c.createScriptProcessor(4096, 1, 1);
     var sink = c.createGain(); sink.gain.value = 0;
     proc.onaudioprocess = function (e) {
-      if (!ws || ws.readyState !== 1 || muted) return;
+      if (!ws || ws.readyState !== 1 || santaSpeaking()) return;
       var f = e.inputBuffer.getChannelData(0), rate = c.sampleRate, out = f;
       if (rate !== 16000) {
         var ratio = rate / 16000, n = Math.floor(f.length / ratio); out = new Float32Array(n);
@@ -239,7 +258,7 @@
   function live() {
     stage.classList.remove("ringing"); stage.classList.add("live");
     if (stopRing) { stopRing(); stopRing = null; }
-    btn.hidden = true; incall.hidden = false; say("");
+    btn.hidden = true; incall.hidden = false; say(D.on); var onTxt = D.on; setTimeout(function () { if (statusEl.textContent === onTxt) say(""); }, 5000);
   }
 
   btn.addEventListener("click", function () {
@@ -250,20 +269,42 @@
     setTimeout(function () { if (!over && !stage.classList.contains("live")) stopRing = ringing(); }, 1500);
     try { audioEl.src = SILENT; audioEl.play().catch(function () {}); video.muted = true; video.play().catch(function () {}); } catch (e) {}
     stage.classList.add("ringing"); say(D.busy);
+    if (cn) cn.hidden = true;
+    var my = ++attempt;
+    // The call never waits for the microphone prompt: a laptop tap that sits on an unanswered prompt used to look like nothing happening.
+    micDone = false;
     var micP = (navigator.mediaDevices && navigator.mediaDevices.getUserMedia)
-      ? navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } }).catch(function () { return null; })
+      ? navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } }).catch(function () { return null; })
       : Promise.resolve(null);
-    var startP = post(D.start).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || D.fail); return j; }); });
-    Promise.all([startP, micP, loadLib()]).then(function (res) {
+    micP.then(function (s) {
+      micDone = true;
+      if (!s) { if (callId && !over && !micStream) { say("🎤 " + D.micfail); showTyping(); } return; }
+      if (s === micStream) return;
+      if (over || my !== attempt || !callId || mode === "full" || micStream) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+      micStream = s; say(""); if (ws && ws.readyState <= 1) pump(s);
+    });
+    var micGate = Promise.race([micP, new Promise(function (ok) { setTimeout(function () { ok(null); }, 3500); })]);
+    setTimeout(function () { if (my === attempt && !micDone && !stage.classList.contains("live")) say("🎤 " + D.micask); }, 1200);
+    // Never leave the child waiting for ever.
+    setTimeout(function () { if (my === attempt && !over && !stage.classList.contains("live")) fail(D.trouble); }, 30000);
+    var startP = post(D.start).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null; try { j = JSON.parse(t); } catch (e) {}
+        if (!r.ok || !j || !j.call_id) throw new Error((j && j.error) || D.trouble);
+        return j;
+      });
+    }, function () { throw new Error(D.trouble); });
+    Promise.all([startP, micGate, loadLib()]).then(function (res) {
+      if (my !== attempt) { if (res[0] && res[0].call_id) post(D.start.replace(/start$/, "end")).catch(function () {}); if (res[1]) res[1].getTracks().forEach(function (t) { t.stop(); }); return; }
       var j = res[0]; micStream = res[1]; callId = j.call_id; mode = j.mode;
-      if (j.mode === "mock") { fail(j.notice || D.fail); return; }
+      if (j.mode === "mock") { fail(j.notice || D.trouble); return; }
       openSocket();
       return fetch("/api/calls/" + callId + "/live", { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw new Error(D.fail); return r.json(); }).then(function (info) {
         var L = window.LivekitClient;
-        room = new L.Room({ adaptiveStream: true, dynacast: true });
+        room = new L.Room({ adaptiveStream: true, dynacast: true, audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
         room.on(L.RoomEvent.TrackSubscribed, function (track) {
           if (track.kind === "video") { track.attach(video); video.muted = true; video.play().catch(function () {}); live(); }
-          else if (track.kind === "audio") { track.attach(audioEl); audioEl.muted = false; audioEl.play().catch(function () { room.startAudio(); }); }
+          else if (track.kind === "audio") { watchSanta(track); track.attach(audioEl); audioEl.muted = false; audioEl.play().catch(function () { room.startAudio(); }); }
         });
         // Russian (FULL) calls: LiveAvatar's own transcript events, sent on the agent-response topic.
         room.on(L.RoomEvent.DataReceived, function (payload, participant, kind, topic) {
@@ -277,10 +318,10 @@
         room.on(L.RoomEvent.Disconnected, function () { if (!over && callId) hangUp(); });
         return room.connect(info.livekit_url, info.token).then(function () {
           if (room.startAudio) room.startAudio();
-          if (info.mode === "full") { if (micStream) micStream.getTracks().forEach(function (t) { t.stop(); }); return room.localParticipant.setMicrophoneEnabled(true).catch(function () { say(D.micfail); }); }
-          if (micStream) pump(micStream); else say("🎤 " + D.micfail);
+          if (info.mode === "full") { if (micStream) micStream.getTracks().forEach(function (t) { t.stop(); }); return room.localParticipant.setMicrophoneEnabled(true).catch(function () { say(D.micfail); showTyping(); }); }
+          if (micStream) pump(micStream); else { say("🎤 " + (micDone ? D.micfail : D.micask)); if (micDone) showTyping(); }
         });
       });
-    }).catch(function (err) { console.error("call", err); fail(err && err.message ? err.message : D.fail); });
+    }).catch(function (err) { console.error("call", err); if (my !== attempt) return; fail(err && err.message && !/^(TypeError|Failed|NetworkError|Load failed)/.test(err.message) && err.message.length < 160 ? err.message : D.trouble); });
   });
 })();
