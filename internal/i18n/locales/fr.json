@@ -1,0 +1,388 @@
+{
+ "MetaDescription": "Un court appel en direct avec le Père Noël. Le parent gère le compte, et la liste de souhaits aussi.",
+ "Menu": "Menu",
+ "Skip": "Aller au contenu",
+ "NavHome": "Accueil",
+ "NavStory": "L'histoire du Père Noël",
+ "NavPlace": "Où il habite",
+ "NavHelpers": "Les lutins et les rennes",
+ "NavLetter": "Une lettre",
+ "NavTraditions": "Les traditions",
+ "NavFAQ": "Questions",
+ "NavPrivacy": "Confidentialité",
+ "NavAccount": "Compte parent",
+ "FooterPowered": "Propulsé par Mistral AI – au service du Père Noël souverain européen",
+ "FooterVoice": "Voix : Jutusta",
+ "HeroKicker": "Pour les parents",
+ "HeroTitle": "Parler au Père Noël",
+ "HeroLead": "Un court appel en direct pour un enfant. Un parent ouvre le compte, donne son accord, et lit les souhaits ensuite. L'enfant ne voit jamais de prix.",
+ "HeroPrimary": "Compte parent",
+ "HeroSecondary": "L'histoire",
+ "StepsTitle": "Comment ça marche",
+ "Steps": [
+  {
+   "Title": "Le parent",
+   "Text": "Ouvre un compte avec son propre e-mail. L'enfant ne s'inscrit pas."
+  },
+  {
+   "Title": "Un profil",
+   "Text": "Prénom, âge et langue. Le parent donne son accord avant l'appel."
+  },
+  {
+   "Title": "Un court appel",
+   "Text": "Quelques minutes avec le Père Noël. Le parent garde le texte. Le son n'est pas gardé."
+  }
+ ],
+ "Trust": [
+  {
+   "Title": "Pas de fichier audio",
+   "Text": "Le son brut n'est pas écrit sur le disque. Le parent garde la transcription."
+  },
+  {
+   "Title": "Durée limitée",
+   "Text": "L'appel se termine tout seul. Les minutes vidéo coûtent cher, donc il y a une limite."
+  },
+  {
+   "Title": "Les souhaits pour les adultes",
+   "Text": "Seul le parent voit la liste et les idées de cadeaux. L'enfant ne voit pas les liens."
+  }
+ ],
+ "Pages": {
+  "helpers": {
+   "Kicker": "Les lutins",
+   "Title": "Les lutins et les rennes",
+   "Lead": "Les lutins dans l'atelier, neuf rennes devant le traîneau.",
+   "Sections": [
+    {
+     "Heading": "Les lutins",
+     "Paragraphs": [
+      "Ils lisent les lettres, réparent les jouets et font des biscuits. Ils ne sont pas là pour faire peur."
+     ],
+     "Bullets": [
+      "Lettres",
+      "Jouets",
+      "Biscuits"
+     ]
+    },
+    {
+     "Heading": "Les rennes",
+     "Paragraphs": [
+      "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen, et Rudolph au nez rouge."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "korvatunturi": {
+   "Kicker": "La maison",
+   "Title": "Où habite le Père Noël",
+   "Lead": "Il habite dans le Grand Nord, dans un atelier bien chaud.",
+   "Sections": [
+    {
+     "Heading": "Deux vieilles histoires",
+     "Paragraphs": [
+      "Une histoire appelle la maison le Pôle Nord. Une autre, du Nord, l'appelle Korvatunturi, la colline d'où l'on entend les souhaits. L'une ou l'autre suffit pour un enfant : de la neige, un atelier et des rennes. On ne demande pas de ville."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Les lettres",
+     "Paragraphs": [
+      "Votre propre bureau de poste sait où les lettres pour le Père Noël sont prises. Sur ce site, la lettre reste avec le parent, sans rue ni numéro de téléphone."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "privacy": {
+   "Kicker": "Données",
+   "Title": "Confidentialité",
+   "Lead": "Le compte appartient au parent. On ne demande pas dans quel pays vous vivez.",
+   "Sections": [
+    {
+     "Heading": "Qui est responsable",
+     "Paragraphs": [
+      "Le responsable est Predictive Labs OÜ, Estonie. Vous pouvez écrire à l'adresse en bas de cette page."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Ce que nous gardons",
+     "Paragraphs": [
+      "L'e-mail du parent, le prénom de l'enfant, l'âge, la langue, la transcription, les souhaits, les idées de cadeaux et les lettres. Le son brut n'est pas écrit sur le disque et n'est pas gardé pour nous dans le navigateur."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Pourquoi",
+     "Paragraphs": [
+      "Pour faire l'appel demandé par le parent, et lui montrer le texte et les souhaits. La base est le contrat et le consentement du parent. Un appel ne démarre pas sans ce consentement."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Qui d'autre",
+     "Paragraphs": [
+      "Mistral AI écrit les réponses et peut vérifier le texte pour la sécurité. Jutusta fait la voix estonienne et anglaise. LiveAvatar montre le visage. On ne leur envoie pas de nom de famille, d'adresse ou de numéro de téléphone : nous demandons que ceux-ci ne soient pas demandés, et nous coupons les numéros du texte."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Combien de temps, et vos droits",
+     "Paragraphs": [
+      "Les données restent jusqu'à ce que le parent les supprime. Le bureau a des boutons pour supprimer et pour télécharger. Vous pouvez demander l'accès, la correction et l'effacement. Une plainte peut aller à l'Inspection estonienne de la protection des données."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "story": {
+   "Kicker": "Histoire",
+   "Title": "Qui est le Père Noël",
+   "Lead": "Le Père Noël est le visiteur chaleureux que les enfants attendent à Noël, le soir de Noël ou le matin de Noël.",
+   "Sections": [
+    {
+     "Heading": "Le nom",
+     "Paragraphs": [
+      "C'est le Père Noël. Dans l'appel, c'est le Père Noël. Il ne demande pas dans quel pays vous vivez, et il ne fait pas de leçon sur les coutumes d'un seul endroit."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Ce qu'est l'appel",
+     "Paragraphs": [
+      "Un enfant parle avec lui quelques minutes. Le Père Noël demande comment ça va et ce qu'il souhaite. Il ne demande pas d'adresse, d'école ou de numéro de téléphone. Il ne promet pas un cadeau précis. Ce sont les adultes qui décident."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "traditions": {
+   "Kicker": "À la maison",
+   "Title": "Les traditions de Noël",
+   "Lead": "Les familles fêtent Noël de différentes façons. Toutes sont normales.",
+   "Sections": [
+    {
+     "Heading": "Quand",
+     "Paragraphs": [
+      "Certaines familles se réunissent le soir de Noël, et d'autres le matin de Noël. Pour beaucoup, l'Avent commence quatre dimanches avant, avec une bougie ou un calendrier."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "La pièce et la table",
+     "Paragraphs": [
+      "Un sapin ou une branche, des chansons, et la nourriture que votre famille cuisine déjà. On ne désigne pas un plat correct, et on ne donne pas de prix."
+     ],
+     "Bullets": [
+      "Un sapin et de la lumière",
+      "La nourriture que votre famille cuisine",
+      "Les cadeaux quand votre famille les fait d'habitude"
+     ]
+    }
+   ]
+  }
+ },
+ "FAQTitle": "Les questions des parents",
+ "FAQLead": "Courtes et claires.",
+ "FAQ": [
+  {
+   "Q": "Qui est le client ?",
+   "A": "Le parent. L'enfant n'a pas de compte."
+  },
+  {
+   "Q": "L'appel est-il enregistré ?",
+   "A": "Le son n'est pas stocké. Le parent peut lire la transcription et peut la supprimer."
+  },
+  {
+   "Q": "Combien de temps dure un appel ?",
+   "A": "Cinq minutes par défaut, et jamais au-delà de la limite quotidienne."
+  },
+  {
+   "Q": "Quelles langues parle-t-il ?",
+   "A": "Estonien, russe, anglais, finnois, français, suédois, danois, lituanien et letton ; Jutusta fait la voix en estonien et en anglais, les autres langues utilisent la propre voix de LiveAvatar."
+  },
+  {
+   "Q": "C'est le vrai Père Noël ?",
+   "A": "Pour l'enfant, c'est une visite. Pour le parent, on le dit franchement : le visage est un avatar, les répliques viennent de Mistral AI, la voix estonienne et anglaise est Jutusta, et l'image est LiveAvatar."
+  },
+  {
+   "Q": "Va-t-il demander notre adresse ?",
+   "A": "Non. On ne doit pas demander de nom de famille, d'adresse, de téléphone ou d'école. On coupe les numéros de téléphone du texte."
+  },
+  {
+   "Q": "Combien ça coûte ?",
+   "A": "Cette version est le bureau et un appel de démonstration. Plus tard, un parent pourra payer pour un appel ou une saison pour toute la famille. Il n'y a pas de prix dans la conversation, et on n'en fixe pas en livres ou en dollars."
+  },
+  {
+   "Q": "Comment supprimer les données ?",
+   "A": "Un bouton sur le bureau supprime les enfants, les textes, les souhaits et le compte."
+  }
+ ],
+ "LetterTitle": "Une lettre au Père Noël",
+ "LetterLead": "Écrivez-la sur papier, ou gardez-la ici. On ne demande pas d'adresse postale.",
+ "LetterBody": [
+  "Certaines familles fêtent Noël le soir de Noël, et d'autres le matin de Noël. La lettre peut reposer près de la cheminée, sur une fenêtre, ou avec un parent.",
+  "Dans beaucoup d'endroits, la poste prend les lettres pour le Père Noël et parfois répond. Votre propre bureau de poste sait où vont ces lettres. On ne collecte pas cette adresse.",
+  "Sur ce site, la lettre reste dans le compte parent. Il n'y a pas de champ pour une rue ou un numéro de téléphone."
+ ],
+ "LetterLabel": "La lettre",
+ "LetterSend": "Enregistrer la lettre pour le parent",
+ "LetterLogin": "Connectez-vous en tant que parent pour garder la lettre.",
+ "LetterSaved": "La lettre est enregistrée dans le compte parent.",
+ "LetterPick": "À qui est la lettre",
+ "LoginTitle": "Connexion parent",
+ "LoginLead": "Un enfant n'a pas de compte à lui.",
+ "RegisterTitle": "Compte parent",
+ "RegisterLead": "E-mail et mot de passe. Un lien à usage unique fonctionne une fois l'e-mail configuré.",
+ "Email": "E-mail",
+ "Password": "Mot de passe",
+ "Password2": "Confirmez le mot de passe",
+ "SubmitLogin": "Se connecter",
+ "SubmitRegister": "Créer un compte",
+ "HaveAccount": "J'ai déjà un compte",
+ "NeedAccount": "J'ai besoin d'un compte",
+ "MagicTitle": "Un lien pour se connecter",
+ "MagicLead": "Un lien, vingt minutes.",
+ "MagicSend": "Envoyez-moi un lien",
+ "MagicSent": "Si l'e-mail est configuré, le lien est en route.",
+ "NoSMTP": "L'e-mail n'est pas configuré. Utilisez un mot de passe.",
+ "Logout": "Se déconnecter",
+ "DashTitle": "Bureau parent",
+ "DashLead": "Profils, transcriptions et souhaits. On ne garde pas l'audio.",
+ "AddChild": "Ajouter un enfant",
+ "Name": "Prénom",
+ "Age": "Âge",
+ "LanguageWord": "Langue",
+ "ConsentText": "Je suis le parent et j'autorise cet appel. Le son n'est pas stocké. Le texte reste avec moi, et je peux le supprimer.",
+ "ConsentSave": "Je donne mon accord",
+ "Start": "Démarrer l'appel",
+ "NoConsent": "Il faut d'abord l'accord.",
+ "Wishes": "Souhaits",
+ "Gifts": "Idées de cadeaux",
+ "Calls": "Appels",
+ "Open": "Ouvrir",
+ "DeleteChild": "Supprimer l'enfant",
+ "DeleteAll": "Supprimer toutes mes données",
+ "DeleteConfirm": "Je comprends que c'est irréversible",
+ "Export": "Télécharger mes données",
+ "CallTitle": "Un appel avec le Père Noël",
+ "CallLead": "Chacun son tour. Il ne demande pas d'adresse, d'école ou de nom de famille.",
+ "Say": "Dire",
+ "Placeholder": "Écrivez ici si le micro est silencieux",
+ "End": "Terminer l'appel",
+ "You": "Enfant",
+ "SantaName": "Père Noël",
+ "ParentNote": "Un parent reste pendant l'appel. La conversation est pour l'enfant. La liste de souhaits est pour l'adulte.",
+ "TranscriptTitle": "Transcription",
+ "ContactLabel": "Contact",
+ "SandboxNote": "Sandbox LiveAvatar : le visage à l'écran est l'avatar de test. Désactivez le sandbox pour le Père Noël ordinaire.",
+ "LiveConnect": "Connecter la vidéo et le micro du Père Noël",
+ "LiveBusy": "Connexion au Père Noël…",
+ "LiveOn": "Le Père Noël est en ligne. Allez-y, parlez.",
+ "LiveFail": "La vidéo n'a pas pu se connecter. Vous pouvez écrire ci-dessous.",
+ "LiveMicFail": "Micro indisponible. Vous pouvez écrire ci-dessous.",
+ "HeroAlt": "Le Père Noël près de la cheminée",
+ "CallSanta": "Appeler le Père Noël !",
+ "Calling": "Appel en cours…",
+ "PickWho": "Qui appelle ?",
+ "Hangup": "Au revoir !",
+ "MuteLabel": "Muet",
+ "TalkLabel": "Parler",
+ "ParentArea": "Parents",
+ "TypeLabel": "Écrire",
+ "CCLabel": "Sous-titres",
+ "HoHoHo": "Ho ho ho !",
+ "Saved": "Enregistré",
+ "Deleted": "Supprimé",
+ "Notices": {
+  "full": "Le russe utilise le mode complet de LiveAvatar, car Jutusta ne parle pas russe.",
+  "full_en": "L'anglais utilise le mode complet de LiveAvatar car la clé Jutusta est manquante.",
+  "lite": "Avatar en direct. Les voix estonienne et anglaise viennent de Jutusta.",
+  "mock_et_needs_jutusta": "La vidéo en estonien a besoin de la voix Jutusta. Le Père Noël répond en texte pour l'instant.",
+  "mock_live_failed": "Le service vidéo n'a pas répondu. L'appel continue en texte, et la transcription est quand même gardée.",
+  "mock_needs_public": "La vidéo dans cette langue a besoin d'une adresse de site publique pour que LiveAvatar puisse demander la réponse à Mistral. Cet appel est en texte pour l'instant.",
+  "mock_no_avatar": "Démo : pas de clé LiveAvatar, donc le Père Noël répond en texte sur cette page.",
+  "full_lang": "Cette langue utilise la voix et la reconnaissance vocale de LiveAvatar. Les paroles du Père Noël viennent toujours de Mistral AI."
+ },
+ "P": {
+  "Area": "Parents et tuteurs",
+  "AreaShort": "Parents",
+  "GateLead": "C'est ici que les parents ajoutent des enfants, lisent les discussions avec le Père Noël, et voient les listes de souhaits avec des idées de cadeaux.",
+  "KidsNote": "Les enfants ne se connectent jamais. Ils appellent juste le Père Noël. Cette partie est réservée aux adultes.",
+  "GateSignIn": "Se connecter",
+  "GateCreate": "Créer un compte",
+  "GoogleBtn": "Continuer avec Google",
+  "Or": "ou",
+  "UnlockTitle": "Réservé aux adultes",
+  "UnlockLead": "Veuillez confirmer que c'est vous. Entrez votre mot de passe pour ouvrir la zone parents. Elle se ferme toute seule après 30 minutes de silence.",
+  "UnlockBtn": "Ouvrir",
+  "ErrUnlock": "Ce mot de passe ne correspondait pas.",
+  "BackToSanta": "Retour au Père Noël",
+  "TabKids": "Enfants",
+  "TabCalls": "Appels",
+  "TabGifts": "Souhaits et cadeaux",
+  "TabSettings": "Réglages",
+  "Hello": "Bonjour",
+  "StatKids": "Enfants",
+  "StatCalls": "Appels",
+  "StatWishes": "Souhaits",
+  "StatMinutes": "Minutes avec le Père Noël",
+  "ChildrenTitle": "Enfants",
+  "ConsentOK": "Accord donné",
+  "ConsentNo": "Accord nécessaire",
+  "LastCall": "Dernier appel",
+  "NeverCalled": "Pas encore d'appels",
+  "EditBtn": "Modifier",
+  "AddFirst": "Ajoutez votre premier enfant et le Père Noël attendra l'appel.",
+  "CallsTitle": "Historique des appels",
+  "CallsLead": "Chaque discussion avec le Père Noël peut être lue ici. Seul vous pouvez la voir.",
+  "NoCalls": "Pas encore d'appels. Quand un enfant appelle le Père Noël, la discussion apparaît ici.",
+  "ReadTranscript": "Lire la discussion",
+  "NoLines": "Aucune ligne n'a été enregistrée dans cet appel.",
+  "GiftsTitle": "Souhaits et idées de cadeaux",
+  "GiftsLead": "Ce que chaque enfant a dit au Père Noël, et ce que vous pourriez acheter. Les enfants ne voient jamais ça.",
+  "NoWishes": "Pas encore de souhaits. Ils apparaissent après une discussion avec le Père Noël.",
+  "BuyBtn": "Acheter",
+  "LettersTitle": "Lettres au Père Noël",
+  "GiftNote": "Les liens ouvrent une recherche dans une boutique. C'est vous qui choisissez quoi acheter.",
+  "NoLetters": "Pas encore de lettres.",
+  "NoGifts": "Pas encore d'idées.",
+  "SettingsTitle": "Réglages",
+  "SignInMethods": "Façons de se connecter",
+  "PasswordSet": "Le mot de passe est défini",
+  "PasswordNone": "Pas de mot de passe, vous vous connectez avec Google",
+  "Connected": "Google est connecté",
+  "ConnectGoogle": "Connecter Google",
+  "NotConnected": "Google n'est pas connecté",
+  "DataTitle": "Vos données",
+  "LockBtn": "Verrouiller la zone parents",
+  "LockNote": "Elle se verrouille aussi toute seule après 30 minutes, et à chaque fois qu'un enfant ouvre le Père Noël.",
+  "EditChild": "Profil de l'enfant",
+  "SaveBtn": "Enregistrer",
+  "Back": "← Enfants",
+  "BackCalls": "← Appels",
+  "GoogleFail": "La connexion Google n'a pas fonctionné. Veuillez réessayer.",
+  "GoogleExists": "Il existe déjà un compte avec mot de passe pour cet e-mail. Connectez-vous avec le mot de passe, puis connectez Google dans les Réglages.",
+  "GoogleTaken": "Ce compte Google est déjà lié à un autre profil.",
+  "GoogleSoon": "La connexion Google arrive bientôt.",
+  "ChildCalls": "Les appels de cet enfant",
+  "SignedInAs": "Connecté en tant que",
+  "DangerTitle": "Suppression",
+  "Sister": "Chaîne sœur : Tehisaru.tv – TV d'actualités IA estonienne (bêta)"
+ },
+ "ErrEmail": "Entrez une vraie adresse e-mail.",
+ "ErrPassword": "Utilisez au moins 8 caractères.",
+ "ErrMatch": "Les mots de passe ne correspondent pas.",
+ "ErrLogin": "Cet e-mail ou ce mot de passe ne correspond pas.",
+ "ErrName": "Un prénom seulement, sans chiffres.",
+ "ErrAge": "L'âge doit être entre 1 et 120.",
+ "ErrLimitChild": "Le Père Noël a déjà beaucoup discuté aujourd'hui 🎅 Revenez demain !",
+ "ErrLimitDay": "Le Père Noël se repose aujourd'hui 😴 Revenez demain !",
+ "ErrLimitNow": "La ligne du Père Noël est occupée en ce moment 📞 Réessayez dans quelques minutes !",
+ "ErrConsent": "Un parent doit d'abord donner son accord.",
+ "ErrGeneric": "Ça n'a pas fonctionné. Veuillez réessayer.",
+ "CallTrouble": "Le Père Noël n'a pas pu décrocher pour l'instant 😴 Réessayez dans une minute.",
+ "CallOK": "OK",
+ "MicAsk": "Appuyez sur « Autoriser » dans votre navigateur pour que le Père Noël vous entende 🎤"
+}

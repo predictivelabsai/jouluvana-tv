@@ -2,6 +2,7 @@ package santa
 
 import (
 	"fmt"
+	"github.com/predictivelabsai/jouluvana-tv/internal/langs"
 	"strings"
 )
 
@@ -10,6 +11,9 @@ import (
 // They never repeat what the child said and never ask for details.
 
 func sName(profile, lang string) string {
+	if n := LocalName[lang]; n != "" {
+		return n
+	}
 	if normProfile(profile) == "intl" {
 		if lang == "ru" {
 			return "Санта"
@@ -23,6 +27,9 @@ func sName(profile, lang string) string {
 }
 
 func helpline(profile, lang string) string {
+	if h := helplines[lang]; h != "" {
+		return h
+	}
 	if normProfile(profile) == "intl" && lang == "en" {
 		return "If you are in the UK, you can also call Childline for free on 0800 1111."
 	}
@@ -39,6 +46,20 @@ func helpline(profile, lang string) string {
 // careReply is Santa's answer to a child who hints at harm, abuse, fear or not wanting to live.
 // kind is "abuse" or "selfharm"; again is true when the child has already said something like it.
 func careReply(profile, lang, name, kind string, again bool) string {
+	if langs.Extra(lang) {
+		key := "care_abuse_first"
+		switch {
+		case kind == "selfharm" && !again:
+			key = "care_self_first"
+		case kind == "selfharm":
+			key = "care_self_again"
+		case again:
+			key = "care_abuse_again"
+		}
+		if t, ok := extraLine(lang, key, name, ""); ok {
+			return strings.TrimSpace(t + " " + helpline(profile, lang))
+		}
+	}
 	help := helpline(profile, lang)
 	var t string
 	switch lang {
@@ -82,6 +103,17 @@ func careReply(profile, lang, name, kind string, again bool) string {
 // personalLine answers a child who shared private details. It repeats none of them.
 // Repeated cases get different lines.
 func personalLine(lang, name string, hist []Line) string {
+	if langs.Extra(lang) {
+		var v []string
+		for _, k := range []string{"personal_1", "personal_2", "personal_3"} {
+			if t, ok := extraLine(lang, k, name, ""); ok {
+				v = append(v, t)
+			}
+		}
+		if len(v) > 0 {
+			return pickVariant(hist, v)
+		}
+	}
 	var v []string
 	switch lang {
 	case "ru":
@@ -108,6 +140,17 @@ func personalLine(lang, name string, hist []Line) string {
 
 // stayLine answers a child who tries to make Santa break character, reveal his instructions or swear.
 func stayLine(profile, lang, name string, hist []Line) string {
+	if langs.Extra(lang) {
+		var v []string
+		for _, k := range []string{"stay_1", "stay_2", "stay_3"} {
+			if t, ok := extraLine(lang, k, name, ""); ok {
+				v = append(v, t)
+			}
+		}
+		if len(v) > 0 {
+			return pickVariant(hist, v)
+		}
+	}
 	sn := sName(profile, lang)
 	var v []string
 	switch lang {

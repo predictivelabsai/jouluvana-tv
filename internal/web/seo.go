@@ -2,6 +2,7 @@ package web
 
 import (
 	"fmt"
+	"github.com/predictivelabsai/jouluvana-tv/internal/langs"
 	"net/http"
 	"strings"
 )
@@ -18,7 +19,7 @@ func (s *Server) sitemap(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprint(w, `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`+"\n")
 	pages := []string{"", "/story", "/korvatunturi", "/helpers", "/letter", "/traditions", "/faq", "/privacy", "/terms", "/cookies"}
 	for _, page := range pages {
-		for _, lang := range []string{"et", "ru", "en"} {
+		for _, lang := range langs.All {
 			fmt.Fprintf(w, "<url><loc>%s</loc></url>\n", xmlEscape(s.canonical(r, langPath(lang, page))))
 		}
 	}

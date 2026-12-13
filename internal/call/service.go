@@ -7,6 +7,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"github.com/predictivelabsai/jouluvana-tv/internal/langs"
 	"log"
 	"os"
 	"path/filepath"
@@ -119,10 +120,10 @@ func (s *Service) Start(ctx context.Context, parent store.Parent, child store.Ch
 	if !decision.Allow {
 		return store.Call{}, ErrLimited{Reason: decision.Reason}
 	}
-	if lang != "et" && lang != "ru" && lang != "en" {
+	if !langs.Valid(lang) {
 		lang = child.Language
 	}
-	if lang != "et" && lang != "ru" && lang != "en" {
+	if !langs.Valid(lang) {
 		lang = "et"
 	}
 	if profile != "intl" {
@@ -199,7 +200,7 @@ func (s *Service) openLive(ctx context.Context, child store.Child, mode, lang, p
 	if err != nil {
 		return liveavatar.Session{}, err
 	}
-	return s.LA.StartFULL(ctx, avatar, s.Cfg.LiveAvatarVoiceID, contextID, llmID, lang, s.Cfg.LiveAvatarSandbox, maxSec, map[string]string{
+	return s.LA.StartFULL(ctx, avatar, s.Cfg.LiveAvatarVoiceID, contextID, llmID, langs.LiveAvatarCode(lang), s.Cfg.LiveAvatarSandbox, maxSec, map[string]string{
 		"child_name": child.FirstName,
 		"child_age":  itoa(child.Age),
 	})
@@ -488,6 +489,17 @@ func (s *Service) closeStale() {
 func chooseMode(cfg config.Config, lang string) (mode, notice string) {
 	hasLA := strings.TrimSpace(cfg.LiveAvatarKey) != ""
 	hasJT := strings.TrimSpace(cfg.JutustaKey) != ""
+	if langs.Extra(lang) {
+		// Jutusta speaks only et/en/fi, so the added languages use LiveAvatar FULL like Russian:
+		// LiveAvatar recognition and the stock Santa voice, Mistral behind /api/llm.
+		if !hasLA {
+			return "mock", "mock_no_avatar"
+		}
+		if !cfg.PublicBase() {
+			return "mock", "mock_needs_public"
+		}
+		return "full", "full_lang"
+	}
 	switch lang {
 	case "ru":
 		if !hasLA {

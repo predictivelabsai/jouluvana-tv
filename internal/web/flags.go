@@ -1,6 +1,9 @@
 package web
 
-import "github.com/predictivelabsai/jouluvana-tv/internal/store"
+import (
+	"github.com/predictivelabsai/jouluvana-tv/internal/santa"
+	"github.com/predictivelabsai/jouluvana-tv/internal/store"
+)
 
 type pFlag struct{ Kind, Label string }
 
@@ -27,6 +30,12 @@ func (s *Server) callFlags(callID, lang string) []pFlag {
 	var out []pFlag
 	for _, f := range fl {
 		lbl := flagLabels[f.Kind][lang]
+		if t, ok := santa.Text(lang, "flag_"+f.Kind, "", ""); ok {
+			lbl = t
+			if f.Kind == "distress" {
+				lbl += " " + santa.HelplineNumber[lang]
+			}
+		}
 		if lbl == "" {
 			lbl = flagLabels[f.Kind]["en"]
 		}
