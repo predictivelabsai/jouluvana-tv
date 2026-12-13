@@ -263,7 +263,9 @@ body.pa .top { background: rgba(255,255,255,.96); }
 .ptabs svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ptabs a[aria-current="page"] { color: var(--blue); background: #eceeff; }
 @media (min-width: 760px) {
-  body.pa main { padding-bottom: 3rem; }
+  /* the tab bar follows the content in the DOM; on wide screens lay main out as a column so order:-1 lifts it to the top */
+  body.pa main { display: flex; flex-direction: column; padding-bottom: 3rem; }
+  body.pa main > .pwrap { width: 100%; }
   .ptabs { position: sticky; top: 4.6rem; bottom: auto; width: min(980px, calc(100% - 2rem)); margin: 0 auto; order: -1; border: 1px solid var(--line); border-radius: 18px; grid-template-columns: repeat(4, max-content); gap: .3rem; padding: .35rem; }
   .ptabs a { grid-auto-flow: column; align-items: center; font-size: .95rem; padding: .5rem 1rem; }
   .stats { grid-template-columns: repeat(4, 1fr); }

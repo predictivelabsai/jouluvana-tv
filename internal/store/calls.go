@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"net/url"
 	"strings"
 
 	"github.com/predictivelabsai/jouluvana-tv/internal/auth"
@@ -267,3 +268,108 @@ func (s *Store) DeleteParent(parentID string) error {
 
 // Ping checks the database.
 func (s *Store) Ping(ctx context.Context) error { return s.db.PingContext(ctx) }
+
+// HasSimilarWish reports whether the child already has a wish that matches body
+// after clean-up (case, spacing and a leading English article ignored).
+func (s *Store) HasSimilarWish(childID, body string) (bool, error) {
+	rows, err := s.db.Query(s.q("SELECT body FROM wishes WHERE child_id = ?"), childID)
+	if err != nil {
+		return false, err
+	}
+	defer rows.Close()
+	want := wishKey(body)
+	for rows.Next() {
+		var b string
+		if err := rows.Scan(&b); err != nil {
+			return false, err
+		}
+		if wishKey(b) == want {
+			return true, nil
+		}
+	}
+	return false, rows.Err()
+}
+
+func wishKey(s string) string {
+	s = strings.ToLower(strings.Join(strings.Fields(s), " "))
+	for _, a := range []string{"a ", "an ", "the "} {
+		if strings.HasPrefix(s, a) {
+			s = s[len(a):]
+		}
+	}
+	return strings.Trim(s, " .,!?")
+}
+
+// WishRow is a wish with the language of the call it came from.
+type WishRow struct {
+	ID, ChildID, Body, Lang string
+}
+
+// AllWishes lists every wish with its call language (for clean-up jobs).
+func (s *Store) AllWishes() ([]WishRow, error) {
+	rows, err := s.db.Query("SELECT w.id, w.child_id, w.body, COALESCE(c.language, '') FROM wishes w LEFT JOIN calls c ON c.id = w.call_id ORDER BY w.created_at")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []WishRow
+	for rows.Next() {
+		var w WishRow
+		if err := rows.Scan(&w.ID, &w.ChildID, &w.Body, &w.Lang); err != nil {
+			return nil, err
+		}
+		out = append(out, w)
+	}
+	return out, rows.Err()
+}
+
+// RewriteWish changes a wish body and updates gift ideas generated from the old text.
+func (s *Store) RewriteWish(id, oldBody, newBody string) error {
+	if _, err := s.db.Exec(s.q("UPDATE wishes SET body = ? WHERE id = ?"), newBody, id); err != nil {
+		return err
+	}
+	rows, err := s.db.Query(s.q("SELECT id, title, url FROM gifts WHERE wish_id = ?"), id)
+	if err != nil {
+		return err
+	}
+	type g struct{ id, title, url string }
+	var gs []g
+	for rows.Next() {
+		var x g
+		if err := rows.Scan(&x.id, &x.title, &x.url); err != nil {
+			rows.Close()
+			return err
+		}
+		gs = append(gs, x)
+	}
+	rows.Close()
+	oldQ, newQ := url.QueryEscape(oldBody), url.QueryEscape(newBody)
+	for _, x := range gs {
+		title := x.title
+		if strings.HasSuffix(title, oldBody) {
+			title = strings.TrimSuffix(title, oldBody) + newBody
+		}
+		u := x.url
+		if oldQ != "" {
+			u = strings.ReplaceAll(u, oldQ, newQ)
+			if oldPlus := strings.ReplaceAll(oldQ, "%20", "+"); oldPlus != oldQ {
+				u = strings.ReplaceAll(u, oldPlus, strings.ReplaceAll(newQ, "%20", "+"))
+			}
+		}
+		if title != x.title || u != x.url {
+			if _, err := s.db.Exec(s.q("UPDATE gifts SET title = ?, url = ? WHERE id = ?"), title, u, x.id); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// DeleteWish removes a wish and its gift ideas.
+func (s *Store) DeleteWish(id string) error {
+	if _, err := s.db.Exec(s.q("DELETE FROM gifts WHERE wish_id = ?"), id); err != nil {
+		return err
+	}
+	_, err := s.db.Exec(s.q("DELETE FROM wishes WHERE id = ?"), id)
+	return err
+}
