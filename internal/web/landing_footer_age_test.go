@@ -4,9 +4,12 @@ import (
 	"net/http"
 	"net/http/cookiejar"
 	"net/url"
+	"regexp"
 	"strings"
 	"testing"
 )
+
+var tagRe = regexp.MustCompile(`<[^>]*>`)
 
 func footerOf(page string) string {
 	i := strings.Index(page, "<footer")
@@ -32,8 +35,17 @@ func TestLoggedOutLandingHasFullFooter(t *testing.T) {
 			if f == "" {
 				t.Fatalf("%s /%s/: no footer", host, lang)
 			}
+			for _, a := range []string{
+				`<a href="https://mistral.ai" target="_blank" rel="noopener">Mistral AI</a>`,
+				`<a href="https://predictivelabs.ee" target="_blank" rel="noopener">Predictive Labs OÜ</a>`,
+			} {
+				if !strings.Contains(f, a) {
+					t.Errorf("%s /%s/: footer lacks link %s", host, lang, a)
+				}
+			}
+			text := tagRe.ReplaceAllString(f, "")
 			for _, w := range want[lang] {
-				if !strings.Contains(f, w) {
+				if !strings.Contains(text, w) {
 					t.Errorf("%s /%s/: footer lacks %q", host, lang, w)
 				}
 			}

@@ -106,9 +106,28 @@ type transcriptView struct {
 	Lines     []store.Line
 }
 
+// footerPowered turns the "Mistral AI" in the footer line into a link to mistral.ai (new tab, rel noopener).
+func footerPowered(s string) template.HTML {
+	const name = "Mistral AI"
+	i := strings.Index(s, name)
+	if i < 0 {
+		return template.HTML(template.HTMLEscapeString(s))
+	}
+	return template.HTML(template.HTMLEscapeString(s[:i]) +
+		`<a href="https://mistral.ai" target="_blank" rel="noopener">` + name + "</a>" +
+		template.HTMLEscapeString(s[i+len(name):]))
+}
+
+// companyLink is the footer company name, linked to predictivelabs.ee (new tab, rel noopener).
+func companyLink() template.HTML {
+	return template.HTML(`<a href="https://predictivelabs.ee" target="_blank" rel="noopener">Predictive Labs OÜ</a>`)
+}
+
 // New parses templates from the binary.
 func New(st *store.Store, cfg config.Config, calls *call.Service) (*Server, error) {
 	tmpl, err := template.New("site").Funcs(template.FuncMap{
+		"footerPowered": footerPowered,
+		"companyLink":   companyLink,
 		"gbtnArgs": func(lang, mode, label string) map[string]string {
 			return map[string]string{"Lang": lang, "Mode": mode, "Label": label}
 		},

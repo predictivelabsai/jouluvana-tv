@@ -49,9 +49,9 @@
 {{define "foot"}}
 </main>
 <footer class="colophon">
-  <p>{{.D.FooterPowered}}</p>
+  <p>{{footerPowered .D.FooterPowered}}</p>
   <p><a href="https://jutusta.ee">{{.D.FooterVoice}}</a></p>
-  <p class="legal-foot">{{range .Legal}}<a href="{{.Href}}">{{.Label}}</a> · {{end}}Predictive Labs OÜ · {{.Year}}</p>
+  <p class="legal-foot">{{range .Legal}}<a href="{{.Href}}">{{.Label}}</a> · {{end}}{{companyLink}} · {{.Year}}</p>
   {{if or (not .Kid) .LandingFooter}}<p class="sister"><a href="https://tehisaru.tv/uudised" target="_blank" rel="noopener">{{.D.P.Sister}}</a></p>{{end}}
   {{if .Kid}}<p class="plink"><a href="/{{.Lang}}/parents">👪 {{.D.P.Area}}</a></p>{{end}}
 </footer>
@@ -172,7 +172,7 @@
 {{template "foot" .}}{{end}}
 
 {{define "call"}}{{template "head" .}}
-<section class="phone" id="call-screen" data-start="/{{.Lang}}/call/{{.Call.Child.ID}}/start" data-home="/{{.Lang}}/" data-csrf="{{.CSRF}}" data-busy="{{.D.Calling}}" data-on="{{.D.LiveOn}}" data-fail="{{.D.LiveFail}}" data-micfail="{{.D.LiveMicFail}}" data-santa="{{.D.SantaName}}" data-you="{{.D.You}}" data-mute="{{.D.MuteLabel}}" data-talk="{{.D.TalkLabel}}" data-cc="{{.D.CCLabel}}" data-trouble="{{.D.CallTrouble}}" data-micask="{{.D.MicAsk}}">
+<section class="phone" id="call-screen" data-start="/{{.Lang}}/call/{{.Call.Child.ID}}/start" data-home="/{{.Lang}}/" data-csrf="{{.CSRF}}" data-busy="{{.D.Calling}}" data-on="{{.D.LiveOn}}" data-fail="{{.D.LiveFail}}" data-micfail="{{.D.LiveMicFail}}" data-santa="{{.D.SantaName}}" data-you="{{.D.You}}" data-cc="{{.D.CCLabel}}" data-trouble="{{.D.CallTrouble}}" data-micask="{{.D.MicAsk}}">
   <div class="screen">
     <div class="santa-frame" id="santa-stage">
       <img class="santa-poster santa-img" id="santa-poster" src="/static/santa.webp" alt="{{.D.HeroAlt}}">
@@ -195,9 +195,8 @@
     <div class="controls">
       <button class="callbtn" type="button" id="call-btn"><span class="ph" aria-hidden="true">📞</span><span>{{.D.CallSanta}}</span></button>
       <div class="incall" id="incall" hidden>
-        <button class="rb" type="button" id="mute-btn" aria-pressed="false"><span class="ic" id="mute-ic">🎤</span><span id="mute-tx">{{.D.MuteLabel}}</span></button>
         <button class="hang" type="button" id="hang-btn"><span class="ph" aria-hidden="true">📞</span><span>{{.D.Hangup}}</span></button>
-        <button class="rb" type="button" id="type-btn"><span class="ic">⌨️</span><span>{{.D.TypeLabel}}</span></button>
+        <button class="rb" type="button" id="type-btn" hidden><span class="ic">⌨️</span><span>{{.D.TypeLabel}}</span></button>
       </div>
     </div>
     {{end}}
