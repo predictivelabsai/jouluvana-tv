@@ -276,14 +276,20 @@
     var micP = (navigator.mediaDevices && navigator.mediaDevices.getUserMedia)
       ? navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } }).catch(function () { return null; })
       : Promise.resolve(null);
-    micP.then(function (s) {
-      micDone = true;
-      if (!s) { if (callId && !over && !micStream) { say("🎤 " + D.micfail); showTyping(); } return; }
-      if (s === micStream) return;
-      if (over || my !== attempt || !callId || mode === "full" || micStream) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
-      micStream = s; say(""); if (ws && ws.readyState <= 1) pump(s);
+    // The microphone is handed to the call when the call is ready; if the prompt takes longer than 3.5 s the call goes on
+    // without it and the stream is attached as soon as it arrives. A stream is never stopped while the call is still starting.
+    var micGate = new Promise(function (ok) {
+      var gateOpen = true;
+      micP.then(function (s) {
+        micDone = true;
+        if (gateOpen) { gateOpen = false; ok(s); return; }
+        // late arrival, after the call went on without the microphone
+        if (!s) { if (callId && !over && !micStream) { say("🎤 " + D.micfail); showTyping(); } return; }
+        if (over || my !== attempt || !callId || mode === "full" || micStream) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+        micStream = s; say(""); if (ws && ws.readyState <= 1) pump(s);
+      });
+      setTimeout(function () { if (gateOpen) { gateOpen = false; ok(null); } }, 3500);
     });
-    var micGate = Promise.race([micP, new Promise(function (ok) { setTimeout(function () { ok(null); }, 3500); })]);
     setTimeout(function () { if (my === attempt && !micDone && !stage.classList.contains("live")) say("🎤 " + D.micask); }, 1200);
     // Never leave the child waiting for ever.
     setTimeout(function () { if (my === attempt && !over && !stage.classList.contains("live")) fail(D.trouble); }, 30000);
