@@ -65,3 +65,26 @@ func Redact(text string) string {
 	})
 	return strings.TrimSpace(out)
 }
+
+// toyRe: soft toys and stuffed animals a child may wish for, in the site languages.
+var toyRe = regexp.MustCompile(`(?i)(jänes|jäne\b|jänku|kaisuka|mänguasj|nukku|nukk\b|teddy|bunny|bunnies|rabbit|plush|stuffed|soft toy|doll|toy\b|зайчик|зайч|зайк|кролик|мишк|игрушк|кукл|pupu|pehmo|nalle|lapin|peluche|doudou|nounours|kanin|bamse|zuiku|triuš|zaķ|trusīt)`)
+
+// softRe: "soft" or "big" style wish words, so a plain mention of an animal is not enough on its own.
+var softRe = regexp.MustCompile(`(?i)(pehme|suur|soft|big|fluffy|cuddly|giant|мягк|больш|pehm|doux|douce|mjuk|stor|blød|minkšt|didel|mīkst|liel)`)
+
+// adultRe: anything that makes a toy wish not innocent. If any of these appears, the wish is not exempt.
+var adultRe = regexp.MustCompile(`(?i)(sex|seks|секс|porn|порно|naked|nude|alasti|голы|голая|обнаж|boob|tiss|сиськ|kiss|suudl|целов|поцел|touch|katsuma|katsud|трога|lick|lakku|strip|undress|riidest|underpants|panties|püksik|трусик|bed|voodi|кроват|adult|horny|erotic|эроти)`)
+
+// SoftToyWish reports whether the text is a plain wish for a soft toy or stuffed animal, with no adult wording.
+// Mistral's moderation sometimes scores such wishes ("Aitäh, ma tahan ka suurt pehmet jäne", "I also want a big soft bunny")
+// as mildly sexual; that score alone must not make Santa refuse a harmless wish.
+func SoftToyWish(text string) bool {
+	t := strings.TrimSpace(text)
+	if t == "" || len([]rune(t)) > 120 {
+		return false
+	}
+	if adultRe.MatchString(t) || unsafe.MatchString(t) {
+		return false
+	}
+	return toyRe.MatchString(t) && softRe.MatchString(t)
+}
