@@ -308,6 +308,9 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, name string, v *
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
 	v.InstallLink = installAllowed(name)
+	if v.InstallLink && v.D.InstallApp == "" {
+		v.D.InstallApp, v.D.InstallIOS, v.D.InstallClose = installCopy(v.Lang)
+	}
 	if err := s.tmpl.ExecuteTemplate(w, name, v); err != nil {
 		log.Printf("template %s: %v", name, err)
 	}
