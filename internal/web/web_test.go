@@ -125,6 +125,12 @@ func TestRootIgnoresCookieAndAcceptLanguage(t *testing.T) {
 				if res.StatusCode != http.StatusFound || res.Header.Get("Location") != want {
 					t.Fatalf("%s cookie=%q al=%q → %d %s", host, cookie, al, res.StatusCode, res.Header.Get("Location"))
 				}
+				if res.Header.Get("Cache-Control") != "no-store" {
+					t.Fatalf("%s root redirect Cache-Control=%q", host, res.Header.Get("Cache-Control"))
+				}
+				if cookie != "" && !strings.Contains(res.Header.Get("Set-Cookie"), "jv_lang=; ") {
+					t.Fatalf("%s root did not clear jv_lang: %q", host, res.Header.Get("Set-Cookie"))
+				}
 			}
 		}
 	}
