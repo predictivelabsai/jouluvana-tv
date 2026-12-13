@@ -1,6 +1,10 @@
 package config
 
-import "strings"
+import (
+	"strings"
+
+	"github.com/predictivelabsai/jouluvana-tv/internal/langs"
+)
 
 // Brand is how one host presents itself. Profile is "ee" or "intl".
 type Brand struct {
@@ -15,11 +19,14 @@ type Sites struct {
 	Lang     map[string]string
 	Brands   map[string]Brand
 	Public   map[string]bool
+	// Home is each language's own domain (LANG_HOME, e.g. fi:joulupukki.app). The language menu sends a
+	// visitor on a public host to that domain. No entry means: switch by path on the same host.
+	Home map[string]string
 }
 
 func loadSites() Sites {
 	fallback := env("LANG_FALLBACK", "en")
-	if fallback != "et" && fallback != "ru" && fallback != "en" {
+	if !langs.Valid(fallback) {
 		fallback = "en"
 	}
 	lang := parseLangSpec(osGetenv("DOMAIN_DEFAULT_LANG"))
@@ -49,7 +56,7 @@ func loadSites() Sites {
 			public[normalizeHost(host)] = true
 		}
 	}
-	return Sites{Fallback: fallback, Lang: lang, Brands: brands, Public: public}
+	return Sites{Fallback: fallback, Lang: lang, Brands: brands, Public: public, Home: parseHomeSpec(osGetenv("LANG_HOME"))}
 }
 
 func osGetenv(k string) string { return env(k, "") }
@@ -63,7 +70,7 @@ func parseLangSpec(spec string) map[string]string {
 		}
 		host = normalizeHost(host)
 		lang = strings.TrimSpace(lang)
-		if host == "" || (lang != "et" && lang != "ru" && lang != "en") {
+		if host == "" || !langs.Valid(lang) {
 			continue
 		}
 		out[host] = lang
@@ -177,7 +184,7 @@ func (s Sites) Language(host string) string {
 	if host == "localhost" || host == "127.0.0.1" || host == "::1" {
 		return "et"
 	}
-	if s.Fallback == "et" || s.Fallback == "ru" || s.Fallback == "en" {
+	if langs.Valid(s.Fallback) {
 		return s.Fallback
 	}
 	return "en"
@@ -231,3 +238,24 @@ func (s Sites) CanonicalHost(host string) string {
 	}
 	return host
 }
+
+// parseHomeSpec reads LANG_HOME: "lang:host,lang:host". Unknown languages are skipped.
+func parseHomeSpec(spec string) map[string]string {
+	out := map[string]string{}
+	for _, item := range splitList(spec) {
+		lang, host, ok := strings.Cut(item, ":")
+		if !ok {
+			continue
+		}
+		lang = strings.TrimSpace(lang)
+		host = normalizeHost(host)
+		if host == "" || !langs.Valid(lang) {
+			continue
+		}
+		out[lang] = host
+	}
+	return out
+}
+
+// HomeHost is the language's own domain, or "" when it has none (ru, or not configured yet).
+func (s Sites) HomeHost(lang string) string { return s.Home[lang] }

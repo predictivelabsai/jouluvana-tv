@@ -14,6 +14,7 @@ import (
 	"github.com/predictivelabsai/jouluvana-tv/internal/config"
 	"github.com/predictivelabsai/jouluvana-tv/internal/i18n"
 	"github.com/predictivelabsai/jouluvana-tv/internal/insights"
+	"github.com/predictivelabsai/jouluvana-tv/internal/langs"
 	"github.com/predictivelabsai/jouluvana-tv/internal/mistral"
 	"github.com/predictivelabsai/jouluvana-tv/internal/store"
 )
@@ -32,6 +33,12 @@ type Server struct {
 	classifier insights.Classifier
 }
 
+// langLink is one language in the menu. Href is absolute when the language has its own domain.
+type langLink struct {
+	Code, Label, Href string
+	Current, Away     bool
+}
+
 type navLink struct {
 	Href    string
 	Label   string
@@ -45,6 +52,7 @@ type view struct {
 	D                             i18n.Dict
 	Nav                           []navLink
 	HrefET, HrefRU, HrefEN        string
+	LangLinks                     []langLink
 	Alts                          []navLink
 	CSRF, Email, Flash            string
 	FormError, DevLink, Contact   string
@@ -128,6 +136,7 @@ func New(st *store.Store, cfg config.Config, calls *call.Service) (*Server, erro
 	tmpl, err := template.New("site").Funcs(template.FuncMap{
 		"footerPowered": footerPowered,
 		"companyLink":   companyLink,
+		"langs":         langs.Links,
 		"gbtnArgs": func(lang, mode, label string) map[string]string {
 			return map[string]string{"Lang": lang, "Mode": mode, "Label": label}
 		},
@@ -259,10 +268,14 @@ func (s *Server) prepare(w http.ResponseWriter, r *http.Request, lang, rest stri
 	v.HrefET = langPath("et", rest)
 	v.HrefRU = langPath("ru", rest)
 	v.HrefEN = langPath("en", rest)
-	v.Canonical = s.canonical(r, langPath(lang, rest))
+	v.Canonical = s.langURL(r, lang, rest)
 	v.XDefault = s.canonical(r, langPath(s.Cfg.Sites.Language(host), rest))
-	for _, code := range []string{"et", "ru", "en"} {
-		v.Alts = append(v.Alts, navLink{Href: s.canonical(r, langPath(code, rest)), Label: code})
+	for _, code := range langs.All {
+		v.Alts = append(v.Alts, navLink{Href: s.langURL(r, code, rest), Label: code})
+	}
+	for _, l := range langs.Links() {
+		href, away := s.switchHref(r, l.Code, rest)
+		v.LangLinks = append(v.LangLinks, langLink{Code: l.Code, Label: l.Label, Href: href, Current: l.Code == lang, Away: away})
 	}
 	v.OGTitle = brand.Wordmark
 	v.OGLocale = ogLocale(brand.Profile, lang)
@@ -424,6 +437,9 @@ func (s *Server) requireParent(w http.ResponseWriter, r *http.Request, v *view) 
 }
 
 func ogLocale(profile, lang string) string {
+	if l := langs.OGLocale(lang); l != "" {
+		return l
+	}
 	switch lang {
 	case "ru":
 		return "ru_RU"
@@ -437,10 +453,36 @@ func ogLocale(profile, lang string) string {
 	}
 }
 
-func validLang(lang string) bool { return lang == "et" || lang == "ru" || lang == "en" }
+func validLang(lang string) bool { return langs.Valid(lang) }
+
+// switchHref is where the language menu sends a visitor. On a public host, a language with its
+// own domain (LANG_HOME) goes to that domain: et -> jouluvana.tv, en -> talktosanta.tv,
+// fi -> joulupukki.app and so on, keeping the /xx/ path. ru has no domain and stays a path.
+// Staging, previews and localhost always switch by path on the same host. away is true when
+// the link leaves the current domain (a parent's sign-in is per domain).
+func (s *Server) switchHref(r *http.Request, lang, rest string) (string, bool) {
+	path := langPath(lang, rest)
+	host := hostOf(r)
+	home := s.Cfg.Sites.HomeHost(lang)
+	if home == "" || !s.Cfg.Sites.IsPublic(host) {
+		return path, false
+	}
+	if s.Cfg.Sites.CanonicalHost(host) == s.Cfg.Sites.CanonicalHost(home) {
+		return path, false
+	}
+	return s.scheme(r, home) + "://" + home + path, true
+}
+
+// langURL is the canonical address of a page in a language: its own domain when it has one.
+func (s *Server) langURL(r *http.Request, lang, rest string) string {
+	if home := s.Cfg.Sites.HomeHost(lang); home != "" && s.Cfg.Sites.IsPublic(hostOf(r)) {
+		return s.scheme(r, home) + "://" + home + langPath(lang, rest)
+	}
+	return s.canonical(r, langPath(lang, rest))
+}
 
 func cutLang(path string) (string, string, bool) {
-	for _, lang := range []string{"et", "ru", "en"} {
+	for _, lang := range langs.All {
 		if path == "/"+lang || path == "/"+lang+"/" {
 			return lang, "", true
 		}

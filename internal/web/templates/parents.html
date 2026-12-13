@@ -92,9 +92,7 @@
   </div>
   <label>{{.D.LanguageWord}}
     <select name="language">
-      <option value="et"{{if eq .Lang "et"}} selected{{end}}>Eesti</option>
-      <option value="ru"{{if eq .Lang "ru"}} selected{{end}}>Русский</option>
-      <option value="en"{{if eq .Lang "en"}} selected{{end}}>English</option>
+      {{$cur := .Lang}}{{range langs}}<option value="{{.Code}}"{{if eq $cur .Code}} selected{{end}}>{{.Label}}</option>{{end}}
     </select>
   </label>
   <label class="check"><input type="checkbox" name="consent" value="yes" required> {{.D.ConsentText}}</label>
@@ -206,9 +204,7 @@
     </div>
     <label>{{$.D.LanguageWord}}
       <select name="language">
-        <option value="et"{{if eq .Child.Language "et"}} selected{{end}}>Eesti</option>
-        <option value="ru"{{if eq .Child.Language "ru"}} selected{{end}}>Русский</option>
-        <option value="en"{{if eq .Child.Language "en"}} selected{{end}}>English</option>
+        {{$cur := .Child.Language}}{{range langs}}<option value="{{.Code}}"{{if eq $cur .Code}} selected{{end}}>{{.Label}}</option>{{end}}
       </select>
     </label>
     <button class="seal" type="submit">{{$.D.P.SaveBtn}}</button>

@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/predictivelabsai/jouluvana-tv/internal/santa"
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/renderer/html"
@@ -39,6 +40,9 @@ var legalDocs = []legalDoc{
 var legalKicker = map[string]string{"et": "Õigusinfo", "en": "Legal", "ru": "Правовая информация"}
 
 func legalTitle(d legalDoc, lang string) string {
+	if t, ok := santa.Text(lang, "legal_"+d.Slug, "", ""); ok {
+		return t
+	}
 	if t, ok := d.Title[lang]; ok {
 		return t
 	}
@@ -90,6 +94,9 @@ func (s *Server) legal(w http.ResponseWriter, r *http.Request, v *view, slug str
 	title := legalTitle(doc, v.Lang)
 	v.LegalTitle = title
 	v.LegalKicker = legalKicker[v.Lang]
+	if t, ok := santa.Text(v.Lang, "legal_kicker", "", ""); ok {
+		v.LegalKicker = t
+	}
 	v.LegalHTML = body
 	v.OGTitle = v.Wordmark + " — " + title
 	s.render(w, r, "legal", v)

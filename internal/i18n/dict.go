@@ -149,6 +149,9 @@ type QA struct {
 
 // Get returns copy for profile "ee" or "intl" and language et, ru or en.
 func Get(profile, lang string) Dict {
+	if d, ok := localeDict(lang); ok {
+		return d
+	}
 	if lang != "ru" && lang != "en" {
 		lang = "et"
 	}
@@ -162,6 +165,7 @@ func Get(profile, lang string) Dict {
 		applyEE(&d, lang)
 	}
 	d.Notices = notices(lang)
+	d.Notices["full_lang"] = extraLangNotice[lang]
 	d.P = parentCopy(lang)
 	return d
 }

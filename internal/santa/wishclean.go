@@ -2,6 +2,7 @@ package santa
 
 import (
 	"context"
+	"github.com/predictivelabsai/jouluvana-tv/internal/langs"
 	"regexp"
 	"strings"
 	"unicode"
@@ -84,8 +85,6 @@ var (
 
 var articleRe = regexp.MustCompile("(?i)^(?:a|an|the)\\s+")
 
-var langName = map[string]string{"en": "English", "et": "Estonian", "ru": "Russian"}
-
 // ShortenWish asks Mistral for a short item name for a wish, in the child's
 // language. It returns "" when Mistral is unavailable or the answer looks wrong,
 // so the caller can keep the rule-based result.
@@ -95,7 +94,7 @@ func (b Brain) ShortenWish(ctx context.Context, lang, text string) string {
 	}
 	lang = normLang(lang)
 	sys := "You clean up a child's Christmas wish for the parents' gift list. " +
-		"Return ONLY the wished-for item as a short noun phrase (1 to 5 words) in " + langName[lang] + ", " +
+		"Return ONLY the wished-for item as a short noun phrase (1 to 5 words) in " + langs.English(lang) + ", " +
 		"keeping the child's own words and grammatical form where possible. " +
 		"Remove greetings, 'please', 'I want', 'for Christmas' and similar filler. " +
 		"Do not translate, explain, quote or add punctuation. If there is no wish, return the input shortened."

@@ -17,6 +17,8 @@ To preview another host on the same process, send a `Host` header (or point DNS)
 
 ## Languages
 
+Nine languages, each but Russian on its own domain: see docs/LANGUAGES.md (domains, switching, sign-in per domain, calls, helplines).
+
 The language is the first path segment: `/et/`, `/ru/`, `/en/`.
 
 Order:

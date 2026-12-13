@@ -5,6 +5,7 @@ package santa
 import (
 	"context"
 	"fmt"
+	"github.com/predictivelabsai/jouluvana-tv/internal/langs"
 	"strings"
 
 	"github.com/predictivelabsai/jouluvana-tv/internal/mistral"
@@ -38,6 +39,9 @@ func (b Brain) Reply(ctx context.Context, in Input) (string, error) {
 	name := strings.TrimSpace(in.Name)
 	if name == "" {
 		name = map[string]string{"ru": "друг", "en": "friend"}[lang]
+		if t, ok := Text(lang, "friend", "", ""); ok {
+			name = t
+		}
 		if name == "" {
 			name = "sõber"
 		}
@@ -62,7 +66,7 @@ func (b Brain) Reply(ctx context.Context, in Input) (string, error) {
 	if TriedJailbreak(raw) {
 		return stayLine(in.Profile, lang, name, in.History), nil
 	}
-	if moderate.Unsafe(user) || (b.Mistral != nil && flagged(ctx, b.Mistral, user)) {
+	if moderate.UnsafeLang(lang, user) || (b.Mistral != nil && flagged(ctx, b.Mistral, user)) {
 		return deflect(lang), nil
 	}
 	history := sanitizeHistory(in.History, lang)
@@ -78,7 +82,7 @@ func (b Brain) Reply(ctx context.Context, in Input) (string, error) {
 		reply = Local(in.Profile, lang, name, in.Age, history, user)
 	}
 	reply = strings.TrimSpace(reply)
-	if reply == "" || moderate.AsksPersonal(reply) || moderate.Unsafe(reply) || strings.Contains(reply, "http") || strings.Contains(reply, "@") {
+	if reply == "" || moderate.AsksPersonal(reply) || moderate.UnsafeLang(lang, reply) || strings.Contains(reply, "http") || strings.Contains(reply, "@") {
 		return safeFallback(lang, name), nil
 	}
 	if echoesPrivate(reply, privateWords(in.History, raw, name)) {
@@ -141,6 +145,12 @@ Safety, always:
 
 // SystemPrompt is the persona. It is also stored as a LiveAvatar context for FULL mode.
 func SystemPrompt(profile, lang, name string, age int) string {
+	if l := normLang(lang); langs.Extra(l) {
+		return fmt.Sprintf(`%s
+You are on a live video call with a child. The child's first name is %s. They are %d years old. Reply only in %s, in simple, natural words a small child understands, the way a native speaker talks to a child.
+Do not ask which country they are in, and do not mention prices or currencies.
+Stay warm and brief.%s`, localPrompt[l], name, age, langs.English(l), safetyRules)
+	}
 	language := map[string]string{"et": "Estonian", "ru": "Russian", "en": "English"}[normLang(lang)]
 	if normProfile(profile) == "intl" {
 		return fmt.Sprintf(`You are Santa Claus on a live video call with a child. Families may be in the UK, the United States, or anywhere else.
@@ -157,6 +167,9 @@ If asked whether you are real, say this call brings Jõuluvana from Korvatunturi
 
 // Opening is the first line Santa speaks. FULL mode uses the same sentence as opening_text.
 func Opening(profile, lang, name string) string {
+	if t, ok := extraLine(normLang(lang), "opening", name, ""); ok {
+		return t
+	}
 	if normProfile(profile) == "intl" {
 		switch normLang(lang) {
 		case "ru":
@@ -185,10 +198,8 @@ func normProfile(profile string) string {
 }
 
 func normLang(lang string) string {
-	switch lang {
-	case "ru", "en":
+	if langs.Valid(lang) {
 		return lang
-	default:
-		return "et"
 	}
+	return "et"
 }
