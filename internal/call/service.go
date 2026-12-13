@@ -384,9 +384,20 @@ func (s *Service) Interrupt(callID string) {
 
 func (s *Service) captureWishes(ctx context.Context, child store.Child, call store.Call, hist []santa.Line, text string) {
 	found := santa.Collect(call.Language, hist, text)
-	for _, w := range found {
+	for _, raw := range found {
+		// Store a short item name ("red bike"), not the child's whole sentence.
+		w := santa.CleanWish(call.Language, raw)
+		if short := s.Brain.ShortenWish(ctx, call.Language, raw); short != "" {
+			w = santa.CleanWish(call.Language, short)
+		}
+		if w == "" {
+			continue
+		}
 		has, err := s.Store.HasWish(child.ID, w)
 		if err != nil || has {
+			continue
+		}
+		if has, err = s.Store.HasSimilarWish(child.ID, w); err != nil || has {
 			continue
 		}
 		saved, err := s.Store.AddWish(child.ID, call.ID, w)
