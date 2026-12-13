@@ -226,8 +226,16 @@ body.pa .top { background: rgba(255,255,255,.96); }
 .kidsnote { background: #fff6dc; border-radius: 14px; padding: .6rem .9rem; font-weight: 700; color: #6b4a00; }
 .gateactions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: .8rem; }
 .ghost { display: inline-block; text-decoration: none; font: 700 1.05rem/1 var(--kid); padding: .85rem 1.3rem; border-radius: 999px; border: 2px solid var(--line); color: var(--ink); background: #fff; }
-.gbtn { display: flex; align-items: center; justify-content: center; gap: .7rem; text-decoration: none; background: #fff; color: #1f1f1f !important; border: 2px solid #dadce0; border-radius: 999px; padding: .8rem 1.2rem; font: 600 1.02rem/1 Roboto, var(--body); }
-.gbtn:hover { background: #f8f9fa; border-color: #c6c9cd; }
+@font-face { font-family: Roboto; src: url(/static/fonts/roboto-500-latin.woff2) format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: Roboto; src: url(/static/fonts/roboto-500-latin-ext.woff2) format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF; }
+@font-face { font-family: Roboto; src: url(/static/fonts/roboto-500-cyrillic.woff2) format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* "Continue with Google": Google's light button (white fill, 1px #747775 stroke, #1F1F1F Roboto Medium 14/20 text,
+   20px multicolour G, 10px gap, 12px side padding), 44px tall for thumbs. The G is never recoloured. */
+.gbtn { display: flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; min-height: 44px; width: 100%; max-width: 22rem; margin: 0 auto; text-decoration: none; background: #fff; color: #1f1f1f !important; border: 1px solid #747775; border-radius: 999px; padding: 0 12px; font: 500 14px/20px Roboto, Arial, sans-serif; letter-spacing: .25px; white-space: nowrap; transition: background-color .15s, box-shadow .15s; }
+.gbtn svg { flex: none; width: 20px; height: 20px; }
+.gbtn:hover { background: #f3f3f3; box-shadow: 0 1px 2px rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15); }
+.gbtn:focus-visible { outline: 3px solid #4285f4; outline-offset: 2px; }
+.gbtn:active { background: #e8e8e8; }
 .or { display: flex; align-items: center; gap: .8rem; color: #7a809f; margin: 1rem 0; font-weight: 700; }
 .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .or span { font-size: .9rem; }

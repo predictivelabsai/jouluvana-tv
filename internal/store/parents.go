@@ -74,6 +74,42 @@ func (s *Store) ParentBySession(raw string) (Parent, error) {
 	return s.ParentByID(id)
 }
 
+// RenewSession pushes a live session's expiry out to now+ttl, but only when
+// the stored expiry has slipped more than slack behind that, so a busy device
+// costs one write per slack period. It reports whether it renewed.
+func (s *Store) RenewSession(raw string, ttl, slack time.Duration) (bool, error) {
+	if raw == "" {
+		return false, nil
+	}
+	now := time.Now().UTC()
+	res, err := s.db.Exec(s.q(`UPDATE sessions SET expires_at = ? WHERE token_hash = ? AND expires_at > ? AND expires_at < ?`),
+		now.Add(ttl).Format(time.RFC3339), auth.HashToken(raw), now.Format(time.RFC3339), now.Add(ttl-slack).Format(time.RFC3339))
+	if err != nil {
+		return false, err
+	}
+	n, _ := res.RowsAffected()
+	return n > 0, nil
+}
+
+// SessionExpiry returns a session's stored expiry (used by tests and checks).
+func (s *Store) SessionExpiry(raw string) (time.Time, error) {
+	var exp string
+	if err := s.db.QueryRow(s.q(`SELECT expires_at FROM sessions WHERE token_hash = ?`), auth.HashToken(raw)).Scan(&exp); err != nil {
+		return time.Time{}, err
+	}
+	return time.Parse(time.RFC3339, exp)
+}
+
+// AgeForTest moves every session expiry to sessionExp and every parent-mode
+// unlock into the past, as if the device had sat idle. Tests only.
+func (s *Store) AgeForTest(sessionExp time.Time) error {
+	if _, err := s.db.Exec(s.q(`UPDATE sessions SET expires_at = ?`), sessionExp.UTC().Format(time.RFC3339)); err != nil {
+		return err
+	}
+	_, err := s.db.Exec(s.q(`UPDATE unlocks SET expires_at = ?`), time.Now().UTC().Add(-time.Hour).Format(time.RFC3339))
+	return err
+}
+
 // DeleteSession removes a cookie token.
 func (s *Store) DeleteSession(raw string) error {
 	_, err := s.db.Exec(s.q(`DELETE FROM sessions WHERE token_hash = ?`), auth.HashToken(raw))
