@@ -110,6 +110,54 @@
   }
   var partial = document.createElement("p"); partial.id = "partial"; lines.parentNode.insertBefore(partial, lines.nextSibling);
 
+  // ---- subtitles: off unless the child (or parent) switched them on; remembered on this device
+  var capsEl = document.getElementById("caps"), capYou = document.getElementById("cap-you"), capSanta = document.getElementById("cap-santa"), ccBtn = document.getElementById("cc-btn");
+  var ccOn = false, santaTimer = null, hideTimer = null, youText = "", santaText = "";
+  try { ccOn = localStorage.getItem("jv_cc") === "1"; } catch (e) {}
+  function ccRender() {
+    stage.classList.toggle("cc-on", ccOn);
+    ccBtn.setAttribute("aria-pressed", ccOn ? "true" : "false");
+    ccBtn.setAttribute("aria-label", D.cc);
+    capYou.textContent = youText; capYou.hidden = !youText;
+    capSanta.textContent = santaText; capSanta.hidden = !santaText;
+    capsEl.hidden = !ccOn || (!youText && !santaText);
+  }
+  ccBtn.addEventListener("click", function () {
+    ccOn = !ccOn;
+    try { localStorage.setItem("jv_cc", ccOn ? "1" : "0"); } catch (e) {}
+    ccRender();
+  });
+  function ccClear() { clearTimeout(santaTimer); clearTimeout(hideTimer); youText = ""; santaText = ""; ccRender(); }
+  function ccYou(text, interim) {
+    clearTimeout(santaTimer); clearTimeout(hideTimer);
+    santaText = ""; youText = text || "";
+    capYou.classList.toggle("interim", !!interim);
+    ccRender();
+  }
+  // Santa's reply shows in short pieces, paced like speech, so it never grows over his face.
+  function ccPieces(text) {
+    var out = [], parts = text.replace(/\s+/g, " ").trim().match(/[^.!?…]+[.!?…]*\s*/g) || [text], cur = "";
+    parts.forEach(function (s) {
+      s = s.trim(); if (!s) return;
+      if (cur && (cur + " " + s).length > 70) { out.push(cur); cur = ""; }
+      cur = cur ? cur + " " + s : s;
+      while (cur.length > 90) { var cut = cur.lastIndexOf(" ", 80); if (cut < 20) cut = 80; out.push(cur.slice(0, cut).trim()); cur = cur.slice(cut).trim(); }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function ccSanta(text) {
+    clearTimeout(santaTimer); clearTimeout(hideTimer);
+    var pieces = ccPieces(text || ""), i = 0;
+    capYou.classList.remove("interim");
+    (function next() {
+      if (i >= pieces.length) { hideTimer = setTimeout(ccClear, 5000); return; }
+      santaText = pieces[i++]; ccRender();
+      santaTimer = setTimeout(next, Math.max(1800, santaText.length * 72));
+    })();
+  }
+  ccRender();
+
   document.getElementById("type-btn").addEventListener("click", function () { panel.hidden = !panel.hidden; });
   document.getElementById("panel-close").addEventListener("click", function () { panel.hidden = true; });
   document.getElementById("text-form").addEventListener("submit", function (e) {
@@ -162,8 +210,10 @@
     ws.onopen = function () { ws.send(JSON.stringify({ type: "ready" })); };
     ws.onmessage = function (m) {
       var ev; try { ev = JSON.parse(m.data); } catch (e) { return; }
-      if (ev.type === "line") { partial.textContent = ""; addLine(ev.role, ev.text); }
-      else if (ev.type === "partial") partial.textContent = ev.text;
+      if (ev.type === "line") { partial.textContent = ""; addLine(ev.role, ev.text); if (ev.role === "santa") ccSanta(ev.text); else ccYou(ev.text); }
+      else if (ev.type === "heard") ccYou(ev.text);
+      else if (ev.type === "partial") { partial.textContent = ev.text; ccYou(ev.text, true); }
+      else if (ev.type === "interrupted") { clearTimeout(santaTimer); santaText = ""; ccRender(); }
     };
   }
   function pump(stream) {
@@ -214,6 +264,15 @@
         room.on(L.RoomEvent.TrackSubscribed, function (track) {
           if (track.kind === "video") { track.attach(video); video.muted = true; video.play().catch(function () {}); live(); }
           else if (track.kind === "audio") { track.attach(audioEl); audioEl.muted = false; audioEl.play().catch(function () { room.startAudio(); }); }
+        });
+        // Russian (FULL) calls: LiveAvatar's own transcript events, sent on the agent-response topic.
+        room.on(L.RoomEvent.DataReceived, function (payload, participant, kind, topic) {
+          if (topic && topic !== "agent-response") return;
+          var ev; try { ev = JSON.parse(new TextDecoder().decode(payload)); } catch (e) { return; }
+          var type = ev.event_type || ev.type, text = ev.text || (ev.data && ev.data.text) || "";
+          if (type === "user.transcription" && text) { ccYou(text); addLine("child", text); }
+          else if (type === "avatar.transcription" && text) { ccSanta(text); addLine("santa", text); }
+          else if (type === "user.speak_started") { clearTimeout(santaTimer); santaText = ""; ccRender(); }
         });
         room.on(L.RoomEvent.Disconnected, function () { if (!over && callId) hangUp(); });
         return room.connect(info.livekit_url, info.token).then(function () {
