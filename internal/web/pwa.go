@@ -32,16 +32,31 @@ type manifest struct {
 	Icons           []manifestIcon `json:"icons"`
 }
 
+// nativeApps names the native-language domains (see docs/LANGUAGES.md on the
+// languages branch). Used only when the host has no configured brand wordmark,
+// so a configured DOMAIN_BRANDS entry always wins.
+var nativeApps = map[string]string{
+	"jouluvana.tv": "Jõuluvana.tv", "jouluvana.app": "Jõuluvana.tv",
+	"talktosanta.tv": "Talk to Santa",
+	"joulupukki.app": "Joulupukki.app", "perenoel.app": "Père Noël.app",
+	"jultomten.app": "Jultomten.app", "julemanden.app": "Julemanden.app",
+	"kaledusenelis.app": "Kalėdų Senelis.app", "salavecis.app": "Salavecis.app",
+}
+
 func (s *Server) webManifest(w http.ResponseWriter, r *http.Request) {
 	host := hostOf(r)
 	brand := s.Cfg.Sites.BrandFor(host)
 	lang := s.Cfg.Sites.Language(host)
 	name := brand.Wordmark
+	h := strings.TrimPrefix(host, "www.")
+	if n, ok := nativeApps[h]; ok && (name == host || name == h || name == "") {
+		name = n // host known, but no brand configured for it
+	}
 	short := name
-	switch {
-	case brand.Profile == "ee" && strings.HasPrefix(name, "Jõuluvana"):
-		short = "Jõuluvana"
-	case brand.Profile == "intl" && strings.HasPrefix(name, "Talk to Santa"):
+	if i := strings.Index(short, "."); i > 0 && !strings.Contains(short, " ") {
+		short = short[:i] // "Jõuluvana.tv" -> "Jõuluvana", "Jultomten.app" -> "Jultomten"
+	}
+	if strings.HasPrefix(name, "Talk to Santa") {
 		short = "Talk to Santa"
 	}
 	m := manifest{
@@ -113,4 +128,29 @@ func installAllowed(name string) bool {
 		return true
 	}
 	return false
+}
+
+// installCopy is the install-link text for languages whose copy does not define
+// it (the added native languages load their copy from locale files). et/en/ru
+// come from the dictionary.
+func installCopy(lang string) (app, ios, close string) {
+	switch lang {
+	case "fi":
+		return "Asenna sovellus", "Napauta Jaa ja sitten ”Lisää Koti-valikkoon”", "Sulje"
+	case "fr":
+		return "Installer l’appli", "Touche Partager, puis « Sur l’écran d’accueil »", "Fermer"
+	case "sv":
+		return "Installera appen", "Tryck på Dela, sedan ”Lägg till på hemskärmen”", "Stäng"
+	case "da":
+		return "Installer appen", "Tryk på Del, og derefter ”Føj til hjemmeskærm”", "Luk"
+	case "lt":
+		return "Įdiegti programėlę", "Paliesk Bendrinti, tada „Į pradžios ekraną“", "Uždaryti"
+	case "lv":
+		return "Instalēt lietotni", "Pieskaries Kopīgot, tad „Pievienot sākuma ekrānam“", "Aizvērt"
+	case "ru":
+		return "Установить приложение", "Нажми «Поделиться», затем «На экран „Домой“»", "Закрыть"
+	case "en":
+		return "Install the app", "Tap Share, then “Add to Home Screen”", "Close"
+	}
+	return "Paigalda äpp", "Puuduta Jaga, siis „Lisa avakuvale“", "Sulge"
 }
