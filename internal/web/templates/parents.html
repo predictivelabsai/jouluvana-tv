@@ -118,6 +118,7 @@
       <p class="who"><b>{{.ChildName}}</b> <span class="sub">{{.When}}</span></p>
       {{if .Preview}}<p class="quote">“{{.Preview}}”</p>{{end}}
       <p class="chips"><span class="chip">⏱ {{.Duration}}</span><span class="chip">{{.Lang}}</span><span class="chip">💬 {{.Lines}}</span></p>
+      {{range .Flags}}<p class="flagnote {{.Kind}}" data-flag="{{.Kind}}">{{.Label}}</p>{{end}}
     </div>
     <a class="btn" href="/{{$.Lang}}/parents/call/{{.ID}}">{{$.D.P.ReadTranscript}}</a>
   </li>
@@ -246,6 +247,7 @@
 <p><a class="backlink" href="/{{.Lang}}/parents/calls">{{.D.P.BackCalls}}</a></p>
 <section class="card">
   <div class="khead">{{template "avatar" .Par.Kid}}<div><h2>{{.D.TranscriptTitle}}</h2><p class="sub">{{.Transcript.ChildName}} · {{.Transcript.When}}{{with index .Par.Calls 0}} · ⏱ {{.Duration}}{{end}}</p></div></div>
+  {{with index .Par.Calls 0}}{{range .Flags}}<p class="flagnote {{.Kind}}" data-flag="{{.Kind}}">{{.Label}}</p>{{end}}{{end}}
   {{if not .Transcript.Lines}}<p class="empty">{{.D.P.NoLines}}</p>{{end}}
   <ol class="chat">
     {{range .Transcript.Lines}}<li class="{{.Role}}"><span>{{if eq .Role "santa"}}{{$.D.SantaName}}{{else}}{{$.Transcript.ChildName}}{{end}}</span>{{.Body}}</li>{{end}}
