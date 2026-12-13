@@ -1,5 +1,16 @@
 Viimati uuendatud: 13.12.2026.
 
+### 🎅 Jõuluvana lubadus (lastele)
+
+- Jõuluvana on **arvutitegelane**. Ta ei ole päris inimene.
+- Jõuluvana saab avada ainult sinu **ema, isa või muu täiskasvanu**.
+- Sinu täiskasvanu saab **lugeda**, mida sa jõuluvanale ütlesid.
+- Sinu täiskasvanu saab selle igal ajal **kustutada**.
+- Jõuluvana **ei küsi** kunagi, kus sa elad, ega sinu telefoninumbrit.
+- Me ei näita **reklaami**. Me **ei müü** sinu sõnu.
+- Me **ei tea**, kus sa oled.
+
+
 **Lühidalt:** Jõuluvana.tv ja Talk to Santa lasevad lapsel pidada lühikese videokõne **tehisaru-jõuluvanaga**. Konto loob, last lisab ja nõusoleku annab ainult **lapsevanem või eestkostja**. Lapsed ise sisse ei logi. Kõnede teksti hoiame vanema jaoks, et ta saaks seda lugeda, ja kustutame selle, kui vanem seda palub. Me ei müü andmeid, ei näita reklaami ega kasuta jälgimisküpsiseid.
 
 ## 1. Vastutav töötleja
@@ -105,7 +116,46 @@ Predictive Labs OÜ-l on **ainult administraatoritele mõeldud ala**, mida lapse
 
 **Vanem saab ärakirjad kustutada.** Kui vanem kustutab lapse või konto (jaotis 8), kustutatakse nende kõnede ärakirjad ja analüüsitulemused meie andmebaasist ja need kaovad administraatori alalt. Kui peame ohutuse või õiguslikel põhjustel kirje alles hoidma, näiteks väärkasutusteate lahendamiseks, hoiame ainult vajaliku ja ainult nii kaua, kui vaja.
 
-## 11. Muudatused
+## 11. Lapsevanemad Ameerika Ühendriikides (COPPA)
+
+See jaotis on mõeldud Ameerika Ühendriikide lapsevanematele ja eestkostjatele. See võtab ülaltoodu kokku laste veebipõhise privaatsuse kaitse seaduse (COPPA) jaoks, mis kehtib alla 13-aastaste laste kohta. Kõik muu selles poliitikas kehtib ka seal.
+
+**Otsene teade vanematele.** See poliitika on meie teade sulle. Lühidalt: kogume sinu e-posti aadressi ja iga lisatud lapse kohta lapse eesnime (või hüüdnime), vanuse ja keele; kõne ajal muudame lapse kõne tekstiks, hoiame kõne **ärakirja** ja leiame soovid, et näidata sulle kingiideid. Laps peab jõuluvanaga rääkima, nii et lapse häält töötlevad otse meie kõne- ja avatariteenuse pakkujad, kuid **heli me ei salvesta**. Teksti hoiame, et sina saaksid seda lugeda. Jagame seda ainult jaotises 6 nimetatud teenusepakkujatega, kes aitavad kõnet läbi viia. Me ei müü seda.
+
+**Vanema nõusolek ja kuidas seda praegu antakse.** Kogume lapse andmeid alles siis, kui sina, lapsevanem või eestkostja, oled:
+1. loonud **vanema konto** (e-posti ja parooliga või Google'iga) ja sisse loginud; ning
+2. märkinud **nõusoleku lahtri** („Olen vanem ja luban selle kõne…“), kui lisad lapse. Kui lapse kohta pole nõusolekut salvestatud, küsib rakendus seda lahtrit enne kõnet uuesti ega alusta kõnet ilma selleta.
+
+Salvestame nõusoleku aja. **Ausalt öeldes:** see tugineb sellele, et oled oma kontosse sisse loginud ja märgistanud lahtri. See **ei** sisalda eraldi sammu, mis kontrolliks, et nõusoleku andja on tõesti lapsevanem, näiteks kaardikontrolli, allkirjastatud vormi, isikut tõendava dokumendi kontrolli või vestlust töötajaga. COPPA eeldab *kontrollitavat* vanema nõusolekut ja me ei ole järeldanud, et praegune meetod sellele standardile vastab. Vaatame selle üle ja seni võivad USA lapsevanemad meiega küsimuste korral ühendust võtta.
+
+**Sinu õigused vanemana ja kuidas neid rakenduses kasutada:**
+- **Vaadata** lapse andmeid: ava vanemate alas lapse leht, et lugeda ärakirju, soove ja kirju, või vajuta **„Laadi minu andmed alla“**, et saada need failina.
+- **Kustutada** lapse andmed: ava lapse leht ja vajuta **„Kustuta laps“**. See kustutab lapse profiili ja kõik tema kõned, ärakirjad, soovid, kingiideed ja kirjad.
+- **Võtta nõusolek tagasi ja lõpetada edasine kogumine**: võid kustutada lapse (ülal) või kogu konto, vajutades vanemate alas **„Kustuta kõik minu andmed“**. Pärast seda lapse kohta enam andmeid ei koguta.
+- Võid ka kirjutada aadressil [info@predictivelabs.tech](mailto:info@predictivelabs.tech) ja aitame.
+
+**Ei käitumispõhist reklaami, ei müüki ega jagamist teiste eesmärkidel.** Me ei näita reklaami ega kasuta reklaami- või jälgimisküpsiseid. Me ei müü laste andmeid ega jaga neid kolmandate osapooltega nende enda eesmärkidel. Meie teenusepakkujad (jaotis 6) tohivad neid töödelda ainult oma osa teenusest osutamiseks.
+
+**Andmete minimeerimine.** Küsime lapse kohta ainult eesnime või hüüdnime, vanust ja keelt. Jõuluvanale on öeldud, et ta ei küsiks kunagi perekonnanime, aadressi, telefoni, kooli ega e-posti, ning telefoninumbrid, e-posti aadressid ja isikukoodid lõigatakse tekstist välja, kui need tuvastatakse. Asukohaandmeid me ei kogu.
+
+**Säilitamispiirangud.** Praegu **ei kustuta teenus andmeid automaatselt**. Ärakirju, soove ja kirju hoitakse, kuni vanem lapse või konto kustutab, mida vanemad saavad teha igal ajal (ülal). Hoiame neid ainult seni, kuni neid on vaja selle poliitika eesmärkideks. Kui lisame automaatse säilitamispiirangu, uuendame seda jaotist.
+
+**Kontakt vanematele.** Küsimused, taotlused lapse andmete vaatamiseks või kustutamiseks või nõusoleku tagasivõtmiseks: [info@predictivelabs.tech](mailto:info@predictivelabs.tech), Predictive Labs OÜ, Rävala pst 6, 10143 Tallinn, Eesti.
+
+## 12. Lapsed Ühendkuningriigis (UK GDPR ja lastele sobiva kujunduse koodeks)
+
+See jaotis selgitab, kuidas rakendame Ühendkuningriigi laste puhul UK GDPR-i ja ICO lastele sobiva kujunduse koodeksit (Age Appropriate Design Code). Ülejäänud poliitika kehtib ka seal.
+
+- **Lapse parimad huvid.** Teenus on kujundatud lapse ohutuse järgi: ainult vanem seab selle üles ja annab nõusoleku, laps ei logi kunagi sisse, kõned on lühikesed ja piiratud, jõuluvana väldib sobimatuid teemasid ega küsi isikuandmeid ning vanem saab kõike lugeda ja kustutada.
+- **Kõrge privaatsuse vaikeseaded.** Vaikeseaded on kõige privaatsemad: ei reklaami, ei analüütika- ega jälgimisküpsiseid, ei asukohta, ei avalikke profiile ega jagamist. Lapse andmeid näeb ainult tema enda vanem ja jaotises 10 kirjeldatud piiratud töötajate ligipääs. Lastel ei ole seadeid, mida muuta.
+- **Ei suunavaid võtteid.** Me ei kasuta kujundust, mis suunaks lapsi jagama rohkem andmeid, rääkima kauem või vähendama oma privaatsust. Kõned lõpevad mõne minuti pärast automaatselt.
+- **Läbipaistvus lastele arusaadavas keeles.** Selle lehe ülaosas olev kast „Jõuluvana lubadus“ selgitab põhilist lühikeste ja lihtsate sõnadega, mida väikesed lapsed oskavad lugeda. Vanemad võivad seda koos lapsega lugeda.
+- **Andmekaitsealane mõjuhinnang (DPIA).** Viime selle teenuse kohta läbi andmekaitsealase mõjuhinnangu, mis hõlmab laste andmeid, tehisaru töötlemist ja lastele tekkivaid riske. Kui soovid teada selle seisu, kirjuta meile.
+- **Asukoht väljas.** Teenus ei küsi ega kogu lapse ega vanema asukohta. (Nagu iga veebileht, näeb server tehnilistes logides külastaja IP-aadressi.)
+- **Profileerimine vaikimisi väljas.** Me ei profileeri lapsi turunduse ega reklaami jaoks ega tee lapse kohta automaatseid otsuseid. Kavandatud administraatori teemaanalüüs (jaotis 10) kasutab Mistral AI-d, et vaadata kõnesid **ohutuse ja kvaliteedi** seisukohalt: millest lapsed räägivad, soovide kategooriad ja ohtliku sisu märkimine. Seda ei kasutata turunduseks, see ei loo reklaamiprofiile ja selle tulemusi ei näidata lastele. Kui see analüüs sisse lülitatakse, näevad seda ainult nimeliselt määratud töötajad.
+- **Vanema kontroll ja õigused.** Vanemad vaatavad, kustutavad ja võtavad nõusoleku tagasi vanemate alas, nagu kirjeldatud jaotises 8. Ühendkuningriigi vanemad võivad esitada kaebuse **Information Commissioner's Office'ile** ([ico.org.uk](https://ico.org.uk)).
+
+## 13. Muudatused
 
 Võime seda poliitikat uuendada, nt kui teenus või seadus muutub. Kehtiv versioon ja selle kuupäev on alati sellel lehel. Olulistest muudatustest teatame vanemate alas.
 

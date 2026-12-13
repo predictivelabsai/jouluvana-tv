@@ -1,5 +1,16 @@
 Last updated: 13.12.2026.
 
+### 🎅 Santa's promise (for children)
+
+- Santa is a **computer character**. He is not a real person.
+- Only your **mum, dad or grown-up** can open Santa.
+- Your grown-up can **read** what you said to Santa.
+- Your grown-up can **delete** it at any time.
+- Santa **never asks** where you live or your phone number.
+- We show **no ads**. We **never sell** your words.
+- We do **not** know where you are.
+
+
 **In short:** Jõuluvana.tv and Talk to Santa let a child have a short video call with an **AI Santa**. Only a **parent or guardian** creates an account, adds the child and gives consent. Children never sign in. We keep the text of the calls so the parent can read it, and we delete it when the parent asks. We do not sell data, show ads or use tracking cookies.
 
 ## 1. Controller
@@ -105,7 +116,46 @@ Predictive Labs OÜ runs an **admin-only area** that is not visible to parents o
 
 **Parents can delete transcripts.** When a parent deletes a child or the account (section 8), the transcripts and the analysis results of those calls are deleted from our database and disappear from the admin area. If we have to keep a record for safety or legal reasons, for example to deal with a report of abuse, we will keep only what is necessary and only for as long as needed.
 
-## 11. Changes
+## 11. Parents in the United States (COPPA)
+
+This section is for parents and guardians in the United States. It summarises the points above for the Children's Online Privacy Protection Act (COPPA), which applies to children under 13. Everything else in this policy applies there too.
+
+**Direct notice to parents.** This policy is our notice to you. In short: we collect your e-mail address and, for each child you add, the child's first name (or nickname), age and language; during a call we turn the child's speech into text, keep the **transcript** of the call, and pick out wishes so you can see gift ideas. The child has to speak to Santa, so the child's voice is processed live by our speech and avatar providers, but **we do not store audio**. The text is kept so that you can read it. We share it only with the service providers in section 6, who help us run the call. We do not sell it.
+
+**Parental consent, and how it is given today.** We collect a child's data only after you, the parent or guardian, have:
+1. created a **parent account** (with e-mail and password, or with Google sign-in) and signed in; and
+2. ticked the **consent box** ("I am the parent and I allow this call…"), when you add the child. If a child has no consent recorded, the app asks for this box again before the call and does not start the call without it.
+
+We store the time of the consent. **Honest statement:** this relies on you being signed in to your account and ticking a box. It does **not** include a separate step that checks that the person consenting is really the parent, such as a card check, signed form, ID check or a call with staff. COPPA expects *verifiable* parental consent, and we have not concluded that today's method meets that standard. We are reviewing it, and until then parents in the US should contact us with any questions.
+
+**Your rights as a parent, and how to use them in the app:**
+- **Review** your child's data: open the child's page in the parents' area to read the transcripts, wishes and letters, or press **"Download my data"** to get them as a file.
+- **Delete** your child's data: open the child's page and press **"Remove child"**. This deletes the child's profile and all their calls, transcripts, wishes, gift ideas and letters.
+- **Withdraw consent and stop further collection**: you can delete the child (above), or delete your whole account with **"Delete all my data"** in the parents' area. After that, no more data about the child is collected.
+- You can also write to us at [info@predictivelabs.tech](mailto:info@predictivelabs.tech) and we will help.
+
+**No behavioural advertising, no selling, no sharing for others' purposes.** We show no ads and use no advertising or tracking cookies. We do not sell children's data, and we do not share it with third parties for their own purposes. Our service providers (section 6) may process it only to provide their part of the Service.
+
+**Data minimisation.** We ask only for the child's first name or nickname, age and language. Santa is told never to ask for a surname, address, phone number, school or e-mail, and phone numbers, e-mail addresses and personal ID codes are cut out of the text where detected. We do not collect location data.
+
+**Retention limits.** Today the Service **does not delete data automatically**. Transcripts, wishes and letters are kept until the parent deletes the child or the account, which parents can do at any time (above). We keep them only while they are needed for the purposes in this policy. If we add an automatic retention limit, we will update this section.
+
+**Contact for parents.** Questions, requests to review or delete a child's data, or to withdraw consent: [info@predictivelabs.tech](mailto:info@predictivelabs.tech), Predictive Labs OÜ, Rävala pst 6, 10143 Tallinn, Estonia.
+
+## 12. Children in the United Kingdom (UK GDPR and the Age Appropriate Design Code)
+
+This section explains how we apply the UK GDPR and the ICO's Age Appropriate Design Code (the Children's Code) to children in the UK. The rest of this policy applies there too.
+
+- **Best interests of the child.** The Service is designed around the child's safety: only a parent sets it up and gives consent, the child never signs in, calls are short and limited, Santa avoids unsuitable topics and does not ask for personal details, and the parent can read and delete everything.
+- **High-privacy defaults.** The default settings are the most private ones: no advertising, no analytics or tracking cookies, no location, no public profiles, and no sharing. Children's data is visible only to their own parent and to the limited staff access in section 10. Children have no settings to change.
+- **No nudge techniques.** We do not use designs that push children to share more data, to keep talking longer, or to weaken their privacy. Calls end automatically after a few minutes.
+- **Transparency in child-friendly language.** The "Santa's promise" box at the top of this page explains the essentials in short, simple words that young children can read. Parents can read it with their child.
+- **Data protection impact assessment (DPIA).** We are carrying out a DPIA for this Service, covering children's data, the AI processing and the risks to children. If you would like to know its status, write to us.
+- **Geolocation off.** The Service does not ask for or collect the child's or the parent's location. (Like any website, the server sees the visitor's IP address in its technical logs.)
+- **Profiling off by default.** We do not profile children for marketing or advertising, and we make no automated decisions about a child. The planned admin topic analysis (section 10) uses Mistral AI to look across calls for **safety and quality**: what children talk about, categories of wishes, and flagging unsafe content. It is not used for marketing, it does not build advertising profiles, and its results are not shown to children. If this analysis is switched on, only named staff can see it.
+- **Parental controls and rights.** Parents review, delete and withdraw consent in the parents' area, as described in section 8. UK parents can complain to the **Information Commissioner's Office** ([ico.org.uk](https://ico.org.uk)).
+
+## 13. Changes
 
 We may update this policy, for example when the Service or the law changes. The current version and its date are always on this page. We will announce material changes in the parents' area.
 
