@@ -1,0 +1,388 @@
+{
+ "MetaDescription": "Trumpas gyvas skambutis su Kalėdų Seneliu. Paskyrą valdo tėvai, o ir norų sąrašą – jie.",
+ "Menu": "Meniu",
+ "Skip": "Pereiti prie turinio",
+ "NavHome": "Pradžia",
+ "NavStory": "Kalėdų Senelio istorija",
+ "NavPlace": "Kur jis gyvena",
+ "NavHelpers": "Elfai ir elniai",
+ "NavLetter": "Laiškas",
+ "NavTraditions": "Tradicijos",
+ "NavFAQ": "DUK",
+ "NavPrivacy": "Privatumas",
+ "NavAccount": "Tėvų paskyra",
+ "FooterPowered": "Maitinama Mistral AI – Europos suverenios Kalėdų Senelio galia",
+ "FooterVoice": "Balsas: Jutusta",
+ "HeroKicker": "Tėvams",
+ "HeroTitle": "Pokalbis su Kalėdų Seneliu",
+ "HeroLead": "Trumpas gyvas skambutis vaikui. Tėvai atidaro paskyrą, duoda sutikimą ir vėliau perskaito norus. Vaikas niekada nemato kainos.",
+ "HeroPrimary": "Tėvų paskyra",
+ "HeroSecondary": "Istorija",
+ "StepsTitle": "Kaip tai veikia",
+ "Steps": [
+  {
+   "Title": "Tėvai",
+   "Text": "Atidaro paskyrą savo el. paštu. Vaikas neregistruojamas."
+  },
+  {
+   "Title": "Profilis",
+   "Text": "Vardas, amžius ir kalba. Tėvai sutinka prieš skambutį."
+  },
+  {
+   "Title": "Trumpas skambutis",
+   "Text": "Kelios minutės su Kalėdų Seneliu. Tėvai išsaugo tekstą. Garsas nesaugomas."
+  }
+ ],
+ "Trust": [
+  {
+   "Title": "Nėra garso įrašo",
+   "Text": "Žalias garsas nesaugomas diske. Tėvai išsaugo tekstą."
+  },
+  {
+   "Title": "Trumpai",
+   "Text": "Skambutis pats užsibaigia. Vaizdo minutės kainuoja, todėl yra riba."
+  },
+  {
+   "Title": "Norai suaugusiems",
+   "Text": "Tik tėvai mato sąrašą ir dovanų idėjas. Vaikas nuorodų nemato."
+  }
+ ],
+ "Pages": {
+  "helpers": {
+   "Kicker": "Padėjėjai",
+   "Title": "Elfai ir elniai",
+   "Lead": "Elfai dirbtuvėse, devyni elniai priešais rogutes.",
+   "Sections": [
+    {
+     "Heading": "Elfai",
+     "Paragraphs": [
+      "Jie skaito laiškus, taiso žaislus ir kepa sausainius. Jie nėra tam, kad kas nors bijotų."
+     ],
+     "Bullets": [
+      "Laiškai",
+      "Žaislai",
+      "Sausainiai"
+     ]
+    },
+    {
+     "Heading": "Elniai",
+     "Paragraphs": [
+      "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen ir Rudolph raudona nosimi."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "korvatunturi": {
+   "Kicker": "Namai",
+   "Title": "Kur gyvena Kalėdų Senelis",
+   "Lead": "Jis gyvena toli šiaurėje, šiltose dirbtuvėse.",
+   "Sections": [
+    {
+     "Heading": "Dvi senos istorijos",
+     "Paragraphs": [
+      "Viena istorija namus vadina Šiaurės ašigaliu. Kita, šiaurietiška, vadina Korvatunturi – kalnu, iš kurio girdisi norai. Vaikui užtenka bet kurios: sniego, dirbtuvės ir elnių. Mes neklausiame miesto."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Laiškai",
+     "Paragraphs": [
+      "Jūsų paštas žino, kur nešami laiškai Kalėdų Seneliui. Šioje svetainėje laiškas lieka pas tėvus, be gatvės ir be telefono numerio."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "privacy": {
+   "Kicker": "Duomenys",
+   "Title": "Privatumas",
+   "Lead": "Paskyra priklauso tėvams. Mes neklausiame, kurioje šalyje gyvenate.",
+   "Sections": [
+    {
+     "Heading": "Kas atsakingas",
+     "Paragraphs": [
+      "Valdytojas yra Predictive Labs OÜ, Estija. Galite rašyti adresu, nurodytu šio puslapio apačioje."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Ką saugome",
+     "Paragraphs": [
+      "Tėvų el. paštas, vaiko vardas, amžius, kalba, tekstas, norai, dovanų idėjos ir laiškai. Žalias garsas nesaugomas diske ir nesilaiko pas mus naršyklėje."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Kodėl",
+     "Paragraphs": [
+      "Kad įvykdytume tėvų užsakytą skambutį ir parodytume jiems tekstą bei norus. Pagrindas yra sutartis ir tėvų sutikimas. Skambutis neprasideda be to sutikimo."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Kas dar",
+     "Paragraphs": [
+      "Mistral AI rašo atsakymus ir gali patikrinti tekstą saugumui. Jutusta įgarsina estų ir anglų balsą. LiveAvatar rodo veidą. Jiems nesiunčiame pavardės, adreso ar telefono numerio: prašome to neklausti, o numerius iš teksto iškerpame."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Kiek laiko ir jūsų teisės",
+     "Paragraphs": [
+      "Duomenys lieka, kol tėvai juos ištrina. Skydelyje yra mygtukai ištrinti ir atsisiųsti. Galite prašyti prieigos, pataisyti ir ištrinti. Skundas galima teikti Estijos duomenų apsaugos inspekcijai."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "story": {
+   "Kicker": "Istorija",
+   "Title": "Kas yra Kalėdų Senelis",
+   "Lead": "Kalėdų Senelis yra šiltas svečias, kurio vaikai laukia per Kalėdas, Kūčių vakarą arba Kalėdų rytą.",
+   "Sections": [
+    {
+     "Heading": "Vardas",
+     "Paragraphs": [
+      "Jis yra Kalėdų Senelis ir Kalėdų tėvelis. Skambutyje jis yra Kalėdų Senelis. Jis neklausia, kurioje šalyje gyvenate, ir nesako paskaitų apie vienos vietos papročius."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Kas yra skambutis",
+     "Paragraphs": [
+      "Vaikas su juo pasikalba kelias minutes. Kalėdų Senelis klausia, kaip sekasi ir ko nori. Jis neklausia adreso, mokyklos ar telefono numerio. Jis nežada konkrečios dovanos. Suaugusieji sprendžia dėl dovanų."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "traditions": {
+   "Kicker": "Namie",
+   "Title": "Kalėdų tradicijos",
+   "Lead": "Šeimos švenčia Kalėdas skirtingai. Abi yra įprastos.",
+   "Sections": [
+    {
+     "Heading": "Kada",
+     "Paragraphs": [
+      "Kai kurios šeimos susirenka Kūčių vakarą, kai kurios – Kalėdų rytą. Daugeliui Adventas prasideda keturiomis savaitėmis anksčiau, su žvake ar kalendoriumi."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Kambarys ir stalas",
+     "Paragraphs": [
+      "Eglutė ar šaka, dainos ir maistas, kurį jūsų šeima jau gamina. Mes nenustatome vieno teisingo patiekalo ir nenurodome kainų."
+     ],
+     "Bullets": [
+      "Eglutė ir šviesa",
+      "Maistas, kurį gamina jūsų šeima",
+      "Dovanos, kai jūsų šeima jas teikia įprastai"
+     ]
+    }
+   ]
+  }
+ },
+ "FAQTitle": "Klausimai, kuriuos užduoda tėvai",
+ "FAQLead": "Trumpai ir aiškiai.",
+ "FAQ": [
+  {
+   "Q": "Kas yra klientas?",
+   "A": "Tėvai. Vaikas neturi paskyros."
+  },
+  {
+   "Q": "Ar skambutis įrašomas?",
+   "A": "Garsas nesaugomas. Tėvai gali perskaityti tekstą ir gali jį ištrinti."
+  },
+  {
+   "Q": "Kiek trunka skambutis?",
+   "A": "Penkių minučių pagal nutylėjimą ir niekada ilgiau nei dienos riba."
+  },
+  {
+   "Q": "Kokiomis kalbomis jis kalba?",
+   "A": "Estų, rusų, anglų, suomių, prancūzų, švedų, danų, lietuvių ir latvių kalbomis. Jutusta įgarsina estų ir anglų kalbas, kitos kalbos naudoja LiveAvatar balsą."
+  },
+  {
+   "Q": "Ar tai tikras Kalėdų Senelis?",
+   "A": "Vaikui tai apsilankymas. Tėvams sakome tiesiai: veidas yra avataras, frazės iš Mistral AI, estų ir anglų balsas yra Jutusta, o paveikslėlis yra LiveAvatar."
+  },
+  {
+   "Q": "Ar jis klaus mūsų adreso?",
+   "A": "Ne. Pavardės, adreso, telefono ar mokyklos neklausti. Telefono numerius iš teksto iškerpame."
+  },
+  {
+   "Q": "Kiek tai kainuoja?",
+   "A": "Ši versija yra skydelis ir demonstracinis skambutis. Vėliau tėvai gali mokėti už vieną skambutį arba sezoną visai šeimai. Pokalbyje kainos nėra, ir mes jos nenurodome svarais ar doleriais."
+  },
+  {
+   "Q": "Kaip ištrinti duomenis?",
+   "A": "Mygtukas skydelyje ištrina vaikus, tekstus, norus ir paskyrą."
+  }
+ ],
+ "LetterTitle": "Laiškas Kalėdų Seneliui",
+ "LetterLead": "Rašykite ant popieriaus arba palikite čia. Neklausiame namų adreso.",
+ "LetterBody": [
+  "Kai kurios šeimos švenčia Kalėdas Kūčių vakarą, kai kurios – Kalėdų rytą. Laiškas gali gulėti prie židinio, ant palangės arba pas tėvus.",
+  "Daugelyje vietų paštas neša laiškus Kalėdų Seneliui ir kartais atrašo. Jūsų paštas žino, kur tie laiškai keliauja. Mes to adreso nerenkame.",
+  "Šioje svetainėje laiškas lieka tėvų paskyroje. Nėra laukelio gatvei ar telefono numeriui."
+ ],
+ "LetterLabel": "Laiškas",
+ "LetterSend": "Išsaugoti laišką tėvams",
+ "LetterLogin": "Prisijunkite kaip tėvai, kad išsaugotumėte laišką.",
+ "LetterSaved": "Laiškas išsaugotas tėvų paskyroje.",
+ "LetterPick": "Kam skirtas laiškas",
+ "LoginTitle": "Tėvų prisijungimas",
+ "LoginLead": "Vaikas neturi savo paskyros.",
+ "RegisterTitle": "Tėvų paskyra",
+ "RegisterLead": "El. paštas ir slaptažodis. Vienkartinė nuoroda veikia vieną kartą, kai el. paštas sukonfigūruotas.",
+ "Email": "El. paštas",
+ "Password": "Slaptažodis",
+ "Password2": "Slaptažodis dar kartą",
+ "SubmitLogin": "Prisijungti",
+ "SubmitRegister": "Sukurti paskyrą",
+ "HaveAccount": "Jau turiu paskyrą",
+ "NeedAccount": "Man reikia paskyros",
+ "MagicTitle": "Nuoroda prisijungimui",
+ "MagicLead": "Viena nuoroda, dvidešimt minučių.",
+ "MagicSend": "Siųsti man nuorodą el. paštu",
+ "MagicSent": "Jei el. paštas sukonfigūruotas, nuoroda jau keliauja.",
+ "NoSMTP": "El. paštas nesukonfigūruotas. Naudokite slaptažodį.",
+ "Logout": "Atsijungti",
+ "DashTitle": "Tėvų skydelis",
+ "DashLead": "Profiliai, tekstai ir norai. Garso nesaugome.",
+ "AddChild": "Pridėti vaiką",
+ "Name": "Vardas",
+ "Age": "Amžius",
+ "LanguageWord": "Kalba",
+ "ConsentText": "Aš esu tėvai ir leidžiu šį skambutį. Garsas nesaugomas. Tekstas lieka pas mane, ir aš galiu jį ištrinti.",
+ "ConsentSave": "Duodu sutikimą",
+ "Start": "Pradėti skambutį",
+ "NoConsent": "Pirmiausia reikia sutikimo.",
+ "Wishes": "Norai",
+ "Gifts": "Dovanų idėjos",
+ "Calls": "Skambučiai",
+ "Open": "Atidaryti",
+ "DeleteChild": "Pašalinti vaiką",
+ "DeleteAll": "Ištrinti visus mano duomenis",
+ "DeleteConfirm": "Suprantu, kad to atšaukti negalima",
+ "Export": "Atsisiųsti savo duomenis",
+ "CallTitle": "Skambutis su Kalėdų Seneliu",
+ "CallLead": "Kalbėkitės paeiliui. Jis neklausia adreso, mokyklos ar pavardės.",
+ "Say": "Sakyti",
+ "Placeholder": "Rašyk čia, jei tylu",
+ "End": "Baigti skambutį",
+ "You": "Vaikas",
+ "SantaName": "Kalėdų Senelis",
+ "ParentNote": "Tėvai lieka prie skambučio. Pokalbis skirtas vaikui. Norų sąrašas – suaugusiajam.",
+ "TranscriptTitle": "Tekstas",
+ "ContactLabel": "Kontaktai",
+ "SandboxNote": "LiveAvatar smėlio dėžė: ekrane esantis veidas yra testinis avataras. Išjunkite smėlio dėžę įprastam Kalėdų Seneliui.",
+ "LiveConnect": "Prijungti Kalėdų Senelio vaizdą ir mikrofoną",
+ "LiveBusy": "Jungiamasi prie Kalėdų Senelio…",
+ "LiveOn": "Kalėdų Senelis jau linijoje. Kalbėkite.",
+ "LiveFail": "Vaizdo nepavyko prijungti. Galite rašyti apačioje.",
+ "LiveMicFail": "Mikrofonas nepasiekiamas. Galite rašyti apačioje.",
+ "HeroAlt": "Kalėdų Senelis prie židinio",
+ "CallSanta": "Skambinti Kalėdų Seneliui!",
+ "Calling": "Skambiname…",
+ "PickWho": "Kas skambina?",
+ "Hangup": "Viso gero!",
+ "MuteLabel": "Tyliai",
+ "TalkLabel": "Kalbėti",
+ "ParentArea": "Tėvai",
+ "TypeLabel": "Rašyti",
+ "CCLabel": "Subtitrai",
+ "HoHoHo": "Ho ho ho!",
+ "Saved": "Išsaugota",
+ "Deleted": "Ištrinta",
+ "Notices": {
+  "full": "Rusų kalba naudoja LiveAvatar pilną režimą, nes Jutusta nekalba rusiškai.",
+  "full_en": "Anglų kalba naudoja LiveAvatar pilną režimą, nes trūksta Jutusta rakto.",
+  "lite": "Gyvas avataras. Estų ir anglų balsai iš Jutusta.",
+  "mock_et_needs_jutusta": "Estų vaizdui reikia Jutusta balso. Kalėdų Senelis kol kas atsako tekstu.",
+  "mock_live_failed": "Vaizdo paslauga neatsakė. Skambutis tęsiasi tekstu, o tekstas vis tiek išsaugomas.",
+  "mock_needs_public": "Vaizdui šia kalba reikia viešo svetainės adreso, kad LiveAvatar galėtų paklausti Mistral atsakymo. Šis skambutis kol kas tekstinis.",
+  "mock_no_avatar": "Demonstracija: nėra LiveAvatar rakto, todėl Kalėdų Senelis atsako tekstu šiame puslapyje.",
+  "full_lang": "Ši kalba naudoja LiveAvatar balsą ir kalbos atpažinimą. Kalėdų Senelio žodžiai vis tiek ateina iš Mistral AI."
+ },
+ "P": {
+  "Area": "Tėvai ir globėjai",
+  "AreaShort": "Tėvai",
+  "GateLead": "Čia tėvai prideda vaikus, skaito pokalbius su Kalėdų Seneliu ir mato norų sąrašus su dovanų idėjomis.",
+  "KidsNote": "Vaikai niekada neprisijungia. Jie tiesiog skambina Kalėdų Seneliui. Ši dalis skirta tik suaugusiems.",
+  "GateSignIn": "Prisijungti",
+  "GateCreate": "Sukurti paskyrą",
+  "GoogleBtn": "Tęsti su Google",
+  "Or": "arba",
+  "UnlockTitle": "Tik suaugusiems",
+  "UnlockLead": "Prašome patvirtinti, kad tai jūs. Įveskite slaptažodį, kad atidarytumėte tėvų zoną. Ji pati užsidaro po 30 tylių minučių.",
+  "UnlockBtn": "Atidaryti",
+  "ErrUnlock": "Šis slaptažodis neatitiko.",
+  "BackToSanta": "Atgal pas Kalėdų Senelį",
+  "TabKids": "Vaikai",
+  "TabCalls": "Skambučiai",
+  "TabGifts": "Norai ir dovanos",
+  "TabSettings": "Nustatymai",
+  "Hello": "Sveiki",
+  "StatKids": "Vaikai",
+  "StatCalls": "Skambučiai",
+  "StatWishes": "Norai",
+  "StatMinutes": "Minutės su Kalėdų Seneliu",
+  "ChildrenTitle": "Vaikai",
+  "ConsentOK": "Sutikimas duotas",
+  "ConsentNo": "Reikia sutikimo",
+  "LastCall": "Paskutinis skambutis",
+  "NeverCalled": "Skambučių dar nebuvo",
+  "EditBtn": "Redaguoti",
+  "AddFirst": "Pridėkite pirmą vaiką ir Kalėdų Senelis lauks skambučio.",
+  "CallsTitle": "Skambučių istorija",
+  "CallsLead": "Kiekvieną pokalbį su Kalėdų Seneliu galite perskaityti čia. Mato tik jūs.",
+  "NoCalls": "Skambučių dar nėra. Kai vaikas paskambins Kalėdų Seneliui, pokalbis atsiras čia.",
+  "ReadTranscript": "Skaityti pokalbį",
+  "NoLines": "Šiame skambutyje eilučių neįrašyta.",
+  "GiftsTitle": "Norai ir dovanų idėjos",
+  "GiftsLead": "Ką kiekvienas vaikas pasakė Kalėdų Seneliui ir ką galėtumėte nupirkti. Vaikai to nemato.",
+  "NoWishes": "Norų dar nėra. Jie atsiranda po pokalbio su Kalėdų Seneliu.",
+  "BuyBtn": "Pirkti",
+  "LettersTitle": "Laiškai Kalėdų Seneliui",
+  "GiftNote": "Nuorodos atidaro parduotuvės paiešką. Jūs renkatės, ką pirkti.",
+  "NoLetters": "Laiškų dar nėra.",
+  "NoGifts": "Idėjų dar nėra.",
+  "SettingsTitle": "Nustatymai",
+  "SignInMethods": "Prisijungimo būdai",
+  "PasswordSet": "Slaptažodis nustatytas",
+  "PasswordNone": "Nėra slaptažodžio, prisijungiate su Google",
+  "Connected": "Google prijungtas",
+  "ConnectGoogle": "Prijungti Google",
+  "NotConnected": "Google neprijungtas",
+  "DataTitle": "Jūsų duomenys",
+  "LockBtn": "Užrakinti tėvų zoną",
+  "LockNote": "Ji taip pat pati užsirakina po 30 minučių ir kai vaikas atidaro Kalėdų Senelį.",
+  "EditChild": "Vaiko profilis",
+  "SaveBtn": "Išsaugoti",
+  "Back": "← Vaikai",
+  "BackCalls": "← Skambučiai",
+  "GoogleFail": "Google prisijungimas nepavyko. Bandykite dar kartą.",
+  "GoogleExists": "Su šiuo el. paštu jau yra slaptažodžio paskyra. Prisijunkite slaptažodžiu, tada prijunkite Google nustatymuose.",
+  "GoogleTaken": "Ta Google paskyra jau prijungta prie kito profilio.",
+  "GoogleSoon": "Google prisijungimas netrukus.",
+  "ChildCalls": "Šio vaiko skambučiai",
+  "SignedInAs": "Prisijungta kaip",
+  "DangerTitle": "Ištrynimas",
+  "Sister": "Seserinis kanalas: Tehisaru.tv – estų dirbtinio intelekto naujienų TV (beta)"
+ },
+ "ErrEmail": "Įveskite tikrą el. pašto adresą.",
+ "ErrPassword": "Naudokite bent 8 simbolius.",
+ "ErrMatch": "Slaptažodžiai nesutampa.",
+ "ErrLogin": "Šis el. paštas ar slaptažodis neatitinka.",
+ "ErrName": "Tik vardas, be skaitmenų.",
+ "ErrAge": "Amžius turėtų būti nuo 1 iki 120.",
+ "ErrLimitChild": "Kalėdų Senelis jau daug šnekėjo šiandien 🎅 Skambinkite rytoj!",
+ "ErrLimitDay": "Kalėdų Senelis ilsisi šiandien 😴 Skambinkite rytoj!",
+ "ErrLimitNow": "Kalėdų Senelio linija užimta 📞 Pabandykite po kelių minučių!",
+ "ErrConsent": "Pirmiausia reikia tėvų sutikimo.",
+ "ErrGeneric": "Nepavyko. Bandykite dar kartą.",
+ "CallTrouble": "Kalėdų Senelis negalėjo atsiliepti 😴 Pabandykite po minutės.",
+ "CallOK": "Gerai",
+ "MicAsk": "Paspauskite „Leisti“ naršyklėje, kad Kalėdų Senelis jus girdėtų 🎤"
+}

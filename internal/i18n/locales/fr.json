@@ -378,7 +378,7 @@
  "ErrName": "Un prénom seulement, sans chiffres.",
  "ErrAge": "L'âge doit être entre 1 et 120.",
  "ErrLimitChild": "Le Père Noël a déjà beaucoup discuté aujourd'hui 🎅 Revenez demain !",
- "ErrLimitDay": "Le Père Noël se repose aujourd'hui 😴 Revenez demain !",
+ "ErrLimitDay": "Le Père Noël se repose aujourd'hui 😴 Rappelle demain !",
  "ErrLimitNow": "La ligne du Père Noël est occupée en ce moment 📞 Réessayez dans quelques minutes !",
  "ErrConsent": "Un parent doit d'abord donner son accord.",
  "ErrGeneric": "Ça n'a pas fonctionné. Veuillez réessayer.",
