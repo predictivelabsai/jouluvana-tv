@@ -10,6 +10,7 @@ import (
 
 	"github.com/predictivelabsai/jouluvana-tv/internal/auth"
 	"github.com/predictivelabsai/jouluvana-tv/internal/call"
+	"github.com/predictivelabsai/jouluvana-tv/internal/moderate"
 	"github.com/predictivelabsai/jouluvana-tv/internal/santa"
 	"github.com/predictivelabsai/jouluvana-tv/internal/store"
 )
@@ -180,7 +181,8 @@ func (s *Server) llm(w http.ResponseWriter, r *http.Request) {
 		reply = santa.Opening(in.Profile, in.Lang, in.Name)
 	}
 	if matched.ID != "" && child.ID != "" && strings.TrimSpace(user) != "" {
-		_ = s.Store.AddLine(matched.ID, "child", user)
+		s.Calls.Observe(matched.ID, hist, user)
+		_ = s.Store.AddLine(matched.ID, "child", moderate.Redact(strings.TrimSpace(user)))
 		_ = s.Store.AddLine(matched.ID, "santa", reply)
 	}
 	if req.Stream {

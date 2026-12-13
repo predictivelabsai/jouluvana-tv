@@ -227,6 +227,7 @@ func (s *Service) Turn(ctx context.Context, parentID, callID, text string) (stri
 	if err != nil {
 		return "", err
 	}
+	s.Observe(callID, hist, text)
 	if err := s.Store.AddLine(callID, "child", text); err != nil {
 		return "", err
 	}
@@ -240,6 +241,16 @@ func (s *Service) Turn(ctx context.Context, parentID, callID, text string) (stri
 	s.emit(callID, Event{Type: "line", Role: "child", Text: text})
 	s.emit(callID, Event{Type: "line", Role: "santa", Text: reply})
 	return reply, nil
+}
+
+// Observe records concerns in a child's line (distress, private details, rule-breaking) on the call,
+// so the parent sees them next to the transcript. hist is the conversation before the line.
+func (s *Service) Observe(callID string, hist []santa.Line, text string) {
+	for _, kind := range santa.Concerns(text, hist) {
+		if err := s.Store.FlagCall(callID, kind); err != nil {
+			log.Printf("call flag: %v", err)
+		}
+	}
 }
 
 // End closes the call and releases the minute reservation.
