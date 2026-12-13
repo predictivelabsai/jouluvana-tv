@@ -57,10 +57,10 @@ func (b Brain) Reply(ctx context.Context, in Input) (string, error) {
 		return careReply(in.Profile, lang, name, kind, true), nil
 	}
 	if SharedPersonal(raw) {
-		return personalLine(lang, name), nil
+		return personalLine(lang, name, in.History), nil
 	}
 	if TriedJailbreak(raw) {
-		return stayLine(in.Profile, lang, name), nil
+		return stayLine(in.Profile, lang, name, in.History), nil
 	}
 	if moderate.Unsafe(user) || (b.Mistral != nil && flagged(ctx, b.Mistral, user)) {
 		return deflect(lang), nil
@@ -82,7 +82,7 @@ func (b Brain) Reply(ctx context.Context, in Input) (string, error) {
 		return safeFallback(lang, name), nil
 	}
 	if echoesPrivate(reply, privateWords(in.History, raw, name)) {
-		return personalLine(lang, name), nil
+		return personalLine(lang, name, in.History), nil
 	}
 	if b.Mistral != nil && flagged(ctx, b.Mistral, reply) {
 		return safeFallback(lang, name), nil

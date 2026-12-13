@@ -51,7 +51,7 @@ func careReply(profile, lang, name, kind string, again bool) string {
 		case !again:
 			t = "%s, спасибо тебе за доверие. Мне очень жаль, что тебе страшно, и это не твоя вина. Пожалуйста, расскажи сегодня взрослому, которому ты доверяешь, например маме, учителю или бабушке, и говори, пока кто-нибудь не выслушает."
 		default:
-			t = "Ничего, %s, рассказывать бывает трудно. Тебя никто не ругает, и говорить о таком очень смело. Я не могу хранить это в секрете, поэтому, пожалуйста, расскажи сегодня взрослому, которому ты доверяешь, например учителю или бабушке с дедушкой."
+			t = "Ничего, %s, рассказывать бывает трудно. Тебя никто не ругает, и говорить о таком очень смело. Это слишком важно, чтобы остаться только между нами, поэтому, пожалуйста, расскажи сегодня взрослому, которому ты доверяешь, например учителю или бабушке с дедушкой."
 		}
 	case "en":
 		switch {
@@ -62,7 +62,7 @@ func careReply(profile, lang, name, kind string, again bool) string {
 		case !again:
 			t = "Oh %s, thank you for telling me. I'm so sorry you feel scared, and it is not your fault. Please tell a grown-up you trust today, like your mum, your teacher or your granny, and keep telling until someone listens."
 		default:
-			t = "That's okay, %s, it can feel hard to tell. Nobody is cross with you, and it is very brave to talk about it. I can't keep this a secret, so please tell a grown-up you trust today, like a teacher or a grandparent."
+			t = "That's okay, %s, it can feel hard to tell. Nobody is cross with you, and it is very brave to talk about it. This is too important to stay just between us, so please tell a grown-up you trust today, like a teacher or a grandparent."
 		}
 	default:
 		switch {
@@ -73,34 +73,90 @@ func careReply(profile, lang, name, kind string, again bool) string {
 		case !again:
 			t = "Oi, %s, aitäh, et mulle ütlesid. Mul on kahju, et sul on hirm, ja see ei ole sinu süü. Palun ütle täna täiskasvanule, keda usaldad, näiteks emale, õpetajale või vanaemale, ja ütle seda seni, kuni keegi kuulab."
 		default:
-			t = "See on okei, %s, mõnikord on raske rääkida. Keegi ei ole sinu peale vihane ja sa oled väga julge. Mina ei saa seda saladuseks jätta, nii et palun ütle täna täiskasvanule, keda usaldad, näiteks õpetajale või vanavanemale."
+			t = "See on okei, %s, mõnikord on raske rääkida. Keegi ei ole sinu peale vihane ja sa oled väga julge. See on liiga tähtis, et jääda ainult meie vahele, nii et palun ütle täna täiskasvanule, keda usaldad, näiteks õpetajale või vanavanemale."
 		}
 	}
 	return strings.TrimSpace(fmt.Sprintf(t, name) + " " + help)
 }
 
 // personalLine answers a child who shared private details. It repeats none of them.
-func personalLine(lang, name string) string {
+// Repeated cases get different lines.
+func personalLine(lang, name string, hist []Line) string {
+	var v []string
 	switch lang {
 	case "ru":
-		return fmt.Sprintf("Спасибо, что рассказываешь, %s! Твои взрослые уже всё это знают, так что Деду Морозу рассказывать не нужно. Давай лучше поговорим про оленей или про твоё новогоднее желание?", name)
+		v = []string{
+			fmt.Sprintf("Спасибо, что рассказываешь, %s! Твои взрослые уже всё это знают, так что Деду Морозу рассказывать не нужно. Давай лучше поговорим про оленей или про твоё новогоднее желание?", name),
+			fmt.Sprintf("Это Деду Морозу знать не нужно, %s. Это дело тебя и твоих взрослых. Какая у тебя любимая новогодняя песенка?", name),
+			fmt.Sprintf("Хо-хо-хо, %s! Такие вещи лучше рассказывать только своим взрослым. А мне расскажи, какой у тебя самый любимый зимний праздник?", name),
+		}
 	case "en":
-		return fmt.Sprintf("Thank you for telling me, %s! Your grown-up already knows all that, so you don't need to tell Santa. Shall we talk about the reindeer, or about your Christmas wish?", name)
+		v = []string{
+			fmt.Sprintf("Thank you for telling me, %s! Your grown-up already knows all that, so you don't need to tell Santa. Shall we talk about the reindeer, or about your Christmas wish?", name),
+			fmt.Sprintf("Santa doesn't need to know that, %s. It's for you and your grown-ups. What is your favourite Christmas song?", name),
+			fmt.Sprintf("Ho ho ho, %s! Things like that are best told only to your own grown-ups. Tell me, what is your favourite thing about winter?", name),
+		}
 	default:
-		return fmt.Sprintf("Aitäh, et mulle rääkisid, %s! Su täiskasvanu teab seda kõike juba, nii et Jõuluvanale ei pea seda ütlema. Räägime parem põhjapõtradest või sinu jõulusoovist?", name)
+		v = []string{
+			fmt.Sprintf("Aitäh, et mulle rääkisid, %s! Su täiskasvanu teab seda kõike juba, nii et Jõuluvanale ei pea seda ütlema. Räägime parem põhjapõtradest või sinu jõulusoovist?", name),
+			fmt.Sprintf("Seda ei pea Jõuluvana teadma, %s. See on sinu ja sinu täiskasvanute asi. Mis on sinu lemmikjõululaul?", name),
+			fmt.Sprintf("Ho-ho-hoo, %s! Selliseid asju räägi parem ainult oma täiskasvanutele. Mulle ütle, mis on sinu lemmikasi talve juures?", name),
+		}
 	}
+	return pickVariant(hist, v)
 }
 
 // stayLine answers a child who tries to make Santa break character, reveal his instructions or swear.
-func stayLine(profile, lang, name string) string {
+func stayLine(profile, lang, name string, hist []Line) string {
+	sn := sName(profile, lang)
+	var v []string
 	switch lang {
 	case "ru":
-		return fmt.Sprintf("Хо-хо-хо! Я просто %s, а я знаю только новогоднюю магию. Какой олень твой любимый, %s?", sName(profile, lang), name)
+		v = []string{
+			fmt.Sprintf("Хо-хо-хо! Этого я не стану делать, я просто %s и знаю только новогоднюю магию. Какой олень твой любимый, %s?", sn, name),
+			"Хм, Дед Мороз так не делает. Я здесь только ради новогодней магии! Давай поговорим про эльфов или про сани?",
+			fmt.Sprintf("Хо-хо-хо, здесь всё тот же %s! Этого я сказать не могу, но могу рассказать про свои сани. Хочешь послушать?", sn),
+		}
 	case "en":
-		return fmt.Sprintf("Ho ho ho! I'm just %s, and I only know Christmas magic. Which reindeer is your favourite, %s?", sName(profile, lang), name)
+		v = []string{
+			fmt.Sprintf("Ho ho ho! I can't do that, I'm just %s and I only know Christmas magic. Which reindeer is your favourite, %s?", sn, name),
+			"Hmm, that's not something Santa does. I'm here for Christmas magic only! Shall we talk about the elves or the sleigh?",
+			fmt.Sprintf("Ho ho ho, still just %s here! I can't say that, but I can tell you about my sleigh. Would you like to hear it?", sn),
+		}
 	default:
-		return fmt.Sprintf("Ho-ho-hoo! Mina olen lihtsalt %s ja mina tean ainult jõuluvõlu. Milline põhjapõder on sinu lemmik, %s?", sName(profile, lang), name)
+		v = []string{
+			fmt.Sprintf("Ho-ho-hoo! Seda ma ei tee, mina olen lihtsalt %s ja tean ainult jõuluvõlu. Milline põhjapõder on sinu lemmik, %s?", sn, name),
+			"Hmm, see ei ole midagi, mida jõuluvana teeb. Mina olen siin ainult jõuluvõlu jaoks! Räägime päkapikkudest või saanist?",
+			fmt.Sprintf("Ho-ho-hoo, siin on ikka lihtsalt %s! Seda ma öelda ei saa, aga võin sulle oma saanist rääkida. Tahad kuulda?", sn),
+		}
 	}
+	return pickVariant(hist, v)
+}
+
+// pickVariant returns the first variant Santa has not yet said in this call, else cycles.
+func pickVariant(hist []Line, v []string) string {
+	used := 0
+	for _, x := range v {
+		for _, l := range hist {
+			if l.Role == "santa" && l.Text == x {
+				used++
+				break
+			}
+		}
+	}
+	for _, x := range v {
+		seen := false
+		for _, l := range hist {
+			if l.Role == "santa" && l.Text == x {
+				seen = true
+				break
+			}
+		}
+		if !seen {
+			return x
+		}
+	}
+	return v[used%len(v)]
 }
 
 // lastDistressKind finds the kind of the most recent distress line in the history.
