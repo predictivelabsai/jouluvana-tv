@@ -172,12 +172,14 @@
 {{template "foot" .}}{{end}}
 
 {{define "call"}}{{template "head" .}}
-<section class="phone" id="call-screen" data-start="/{{.Lang}}/call/{{.Call.Child.ID}}/start" data-home="/{{.Lang}}/" data-csrf="{{.CSRF}}" data-busy="{{.D.Calling}}" data-on="{{.D.LiveOn}}" data-fail="{{.D.LiveFail}}" data-micfail="{{.D.LiveMicFail}}" data-santa="{{.D.SantaName}}" data-you="{{.D.You}}" data-mute="{{.D.MuteLabel}}" data-talk="{{.D.TalkLabel}}">
+<section class="phone" id="call-screen" data-start="/{{.Lang}}/call/{{.Call.Child.ID}}/start" data-home="/{{.Lang}}/" data-csrf="{{.CSRF}}" data-busy="{{.D.Calling}}" data-on="{{.D.LiveOn}}" data-fail="{{.D.LiveFail}}" data-micfail="{{.D.LiveMicFail}}" data-santa="{{.D.SantaName}}" data-you="{{.D.You}}" data-mute="{{.D.MuteLabel}}" data-talk="{{.D.TalkLabel}}" data-cc="{{.D.CCLabel}}">
   <div class="screen">
     <div class="santa-frame" id="santa-stage">
       <img class="santa-poster santa-img" id="santa-poster" src="/static/santa.webp" alt="{{.D.HeroAlt}}">
       <video id="santa-video" muted autoplay playsinline webkit-playsinline></video>
       <span class="bubble" aria-hidden="true">{{.D.HoHoHo}}</span>
+      <button class="ccbtn" type="button" id="cc-btn" aria-pressed="false"><b aria-hidden="true">CC</b><span>{{.D.CCLabel}}</span></button>
+      <div class="caps" id="caps" hidden aria-live="polite"><p class="cap-you" id="cap-you" hidden></p><p class="cap-santa" id="cap-santa" hidden></p></div>
       {{range .Kids}}<span class="whochip" style="--h:{{.Hue}}"><span class="face sm">{{.Emoji}}</span> {{.Name}}</span>{{end}}
     </div>
     <audio id="santa-audio" autoplay playsinline></audio>

@@ -97,6 +97,7 @@ type Dict struct {
 	TalkLabel       string
 	ParentArea      string
 	TypeLabel       string
+	CCLabel         string
 	HoHoHo          string
 	Saved           string
 	Deleted         string
@@ -179,7 +180,7 @@ func chrome(lang string) Dict {
 			DeleteConfirm: "Я понимаю, что это нельзя отменить", Export: "Скачать мои данные",
 			Say: "Сказать", Placeholder: "Напиши здесь, если микрофон молчит",
 			LiveConnect: "Включить видео и микрофон", LiveBusy: "Соединяем с Сантой…", LiveOn: "Санта на связи. Говорите.", LiveFail: "Не удалось подключить видео. Можно писать текстом ниже.", LiveMicFail: "Микрофон недоступен. Можно писать текстом ниже.", HeroAlt: "Санта у камина",
-			CallSanta: "Позвони Деду Морозу!", Calling: "Звоним…", PickWho: "Кто звонит?", Hangup: "Пока!", MuteLabel: "Тихо", TalkLabel: "Говори", ParentArea: "Родителям", TypeLabel: "Написать", HoHoHo: "Хо-хо-хо!",
+			CallSanta: "Позвони Деду Морозу!", Calling: "Звоним…", PickWho: "Кто звонит?", Hangup: "Пока!", MuteLabel: "Тихо", TalkLabel: "Говори", ParentArea: "Родителям", TypeLabel: "Написать", CCLabel: "Субтитры", HoHoHo: "Хо-хо-хо!",
 			End: "Закончить звонок", You: "Ребёнок",
 			ParentNote:      "Родитель остаётся рядом. Звонок для ребёнка, список желаний — для взрослого.",
 			TranscriptTitle: "Текст разговора", ContactLabel: "Контакт",
@@ -213,7 +214,7 @@ func chrome(lang string) Dict {
 			DeleteConfirm: "I understand this cannot be undone", Export: "Download my data",
 			Say: "Say", Placeholder: "Type here if the microphone is quiet",
 			LiveConnect: "Connect Santa’s video and microphone", LiveBusy: "Connecting to Santa…", LiveOn: "Santa is on the line. Go ahead and talk.", LiveFail: "Video could not connect. You can type below.", LiveMicFail: "Microphone unavailable. You can type below.", HeroAlt: "Santa by the fireplace",
-			CallSanta: "Call Santa!", Calling: "Calling…", PickWho: "Who is calling?", Hangup: "Bye bye!", MuteLabel: "Quiet", TalkLabel: "Talk", ParentArea: "Parents", TypeLabel: "Type", HoHoHo: "Ho ho ho!",
+			CallSanta: "Call Santa!", Calling: "Calling…", PickWho: "Who is calling?", Hangup: "Bye bye!", MuteLabel: "Quiet", TalkLabel: "Talk", ParentArea: "Parents", TypeLabel: "Type", CCLabel: "Subtitles", HoHoHo: "Ho ho ho!",
 			End: "End the call", You: "Child",
 			ParentNote:      "A parent stays with the call. The conversation is for the child. The wish list is for the adult.",
 			TranscriptTitle: "Transcript", ContactLabel: "Contact",
@@ -247,7 +248,7 @@ func chrome(lang string) Dict {
 			DeleteConfirm: "Ma saan aru, et seda ei saa tagasi võtta", Export: "Laadi minu andmed alla",
 			Say: "Ütle", Placeholder: "Kirjuta siia, kui mikrofon vaikib",
 			LiveConnect: "Ühenda jõuluvana video ja mikrofon", LiveBusy: "Ühendan jõuluvanaga…", LiveOn: "Jõuluvana on liinil. Räägi vabalt.", LiveFail: "Videot ei saanud ühendada. Võid allpool kirjutada.", LiveMicFail: "Mikrofon pole saadaval. Võid allpool kirjutada.", HeroAlt: "Jõuluvana kamina ääres",
-			CallSanta: "Helista jõuluvanale!", Calling: "Helistan…", PickWho: "Kes helistab?", Hangup: "Head aega!", MuteLabel: "Vaikselt", TalkLabel: "Räägi", ParentArea: "Vanemale", TypeLabel: "Kirjuta", HoHoHo: "Ho-ho-hoo!",
+			CallSanta: "Helista jõuluvanale!", Calling: "Helistan…", PickWho: "Kes helistab?", Hangup: "Head aega!", MuteLabel: "Vaikselt", TalkLabel: "Räägi", ParentArea: "Vanemale", TypeLabel: "Kirjuta", CCLabel: "Subtiitrid", HoHoHo: "Ho-ho-hoo!",
 			End: "Lõpeta kõne", You: "Laps",
 			ParentNote:      "Vanem on kõne juures. Jutt on lapsele, soovide nimekiri jääb täiskasvanule.",
 			TranscriptTitle: "Kõne tekst", ContactLabel: "Kontakt",

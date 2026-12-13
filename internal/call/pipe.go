@@ -76,6 +76,7 @@ func (p *pipe) sayHello() {
 			return
 		}
 		if a != nil && g != "" {
+			p.client.emit(p.call.ID, Event{Type: "line", Role: "santa", Text: g})
 			p.speak(g)
 			return
 		}
@@ -183,6 +184,7 @@ func (p *pipe) readSTT(ctx context.Context) {
 			if text == "" {
 				continue
 			}
+			p.client.emit(p.call.ID, Event{Type: "heard", Text: text})
 			p.interrupt()
 			if _, err := p.client.Turn(ctx, p.call.ParentID, p.call.ID, text); err != nil {
 				log.Printf("stt turn: %v", err)
