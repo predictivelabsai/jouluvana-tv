@@ -60,6 +60,8 @@ func (s *Server) googleStart(w http.ResponseWriter, r *http.Request) {
 	}
 	mode := r.URL.Query().Get("mode")
 	switch mode {
+	case "admin":
+		// admin sign-in never needs or touches a parent session
 	case "unlock", "link":
 		if s.parent(r) == nil {
 			http.Redirect(w, r, langPath(lang, "/parents"), http.StatusFound)
@@ -77,7 +79,7 @@ func (s *Server) googleStart(w http.ResponseWriter, r *http.Request) {
 	}
 	sum := sha256.Sum256([]byte(verifier))
 	prompt := "select_account"
-	if mode == "unlock" {
+	if mode == "unlock" || mode == "admin" {
 		prompt = "login"
 	}
 	http.SetCookie(w, &http.Cookie{
@@ -213,6 +215,15 @@ func (s *Server) googleCallback(w http.ResponseWriter, r *http.Request) {
 	}
 	if q.Get("error") != "" || q.Get("code") == "" {
 		fail("gfail", "/parents")
+		return
+	}
+	if mode == "admin" {
+		if q.Get("error") != "" || q.Get("code") == "" {
+			s.adminRefuse(w, r, "Google sign-in was cancelled.")
+			return
+		}
+		claims, err := s.googleExchange(r, q.Get("code"), verifier, nonce)
+		s.adminGoogleDone(w, r, claims, err)
 		return
 	}
 	claims, err := s.googleExchange(r, q.Get("code"), verifier, nonce)

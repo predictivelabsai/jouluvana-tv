@@ -162,3 +162,57 @@ func (c Client) Flagged(ctx context.Context, text string) (bool, error) {
 	}
 	return false, nil
 }
+
+// Usage is the token count Mistral reports for one request.
+type Usage struct {
+	PromptTokens     int `json:"prompt_tokens"`
+	CompletionTokens int `json:"completion_tokens"`
+}
+
+// ChatJSON asks for a JSON object at temperature 0 and returns the raw text and token usage.
+func (c Client) ChatJSON(ctx context.Context, messages []Message, maxTokens int) (string, Usage, error) {
+	if !c.enabled() {
+		return "", Usage{}, ErrNoKey
+	}
+	model := c.Model
+	if model == "" {
+		model = "mistral-small-latest"
+	}
+	body, _ := json.Marshal(map[string]any{
+		"model":           model,
+		"temperature":     0,
+		"max_tokens":      maxTokens,
+		"messages":        messages,
+		"response_format": map[string]string{"type": "json_object"},
+	})
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.base()+"/chat/completions", bytes.NewReader(body))
+	if err != nil {
+		return "", Usage{}, err
+	}
+	req.Header.Set("Authorization", "Bearer "+c.Key)
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := c.http().Do(req)
+	if err != nil {
+		return "", Usage{}, err
+	}
+	defer resp.Body.Close()
+	raw, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
+	if resp.StatusCode != http.StatusOK {
+		return "", Usage{}, fmt.Errorf("mistral: status %d", resp.StatusCode)
+	}
+	var parsed struct {
+		Choices []struct {
+			Message struct {
+				Content string `json:"content"`
+			} `json:"message"`
+		} `json:"choices"`
+		Usage Usage `json:"usage"`
+	}
+	if err := json.Unmarshal(raw, &parsed); err != nil {
+		return "", Usage{}, err
+	}
+	if len(parsed.Choices) == 0 {
+		return "", parsed.Usage, errors.New("mistral: empty choices")
+	}
+	return strings.TrimSpace(parsed.Choices[0].Message.Content), parsed.Usage, nil
+}
