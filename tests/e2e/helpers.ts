@@ -3,7 +3,14 @@ import * as fs from 'fs';
 
 export const CYRILLIC = /[\u0400-\u04FF]/g;
 export const ANON = { cookies: [], origins: [] };
-export const DEMO_PASSWORD = 'Demo-Pass-12345!';
+// Password for the throwaway e2e parents. Never hardcode it: set DEMO_PASSWORD in the environment
+// (the staging runners read it from the demo creds file).
+function demoPassword(): string {
+  const pw = process.env.DEMO_PASSWORD;
+  if (!pw) throw new Error('DEMO_PASSWORD is not set: export it before running the e2e tests (see tests/README.md).');
+  return pw;
+}
+export const DEMO_PASSWORD = demoPassword();
 
 export type Demo = { email: string; password: string; host: string; kids: { id: string; name: string }[] };
 export type Meta = { host: string; hostname: string; lang: string; target: 'prod' | 'staging' };
