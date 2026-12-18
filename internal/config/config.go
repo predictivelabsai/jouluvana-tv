@@ -8,10 +8,10 @@ import (
 )
 
 const (
-	DefaultPort            = "5032"
-	DefaultAvatarID        = "1c690fe7-23e0-49f9-bfba-14344450285b" // Santa Fireplace Front
-	SandboxAvatarID        = "dd73ea75-1218-4ef3-92ce-606d5f7fbc0a" // LiveAvatar sandbox (Wayne)
-	DefaultJutustaVoice    = "tanel"
+	DefaultPort         = "5032"
+	DefaultAvatarID     = "1c690fe7-23e0-49f9-bfba-14344450285b" // Santa Fireplace Front
+	SandboxAvatarID     = "dd73ea75-1218-4ef3-92ce-606d5f7fbc0a" // LiveAvatar sandbox (Wayne)
+	DefaultJutustaVoice = "tanel"
 	// LiveAvatar preset "Daniel" (British English male voice, verified via GET /v1/voices).
 	DefaultEnglishVoiceID  = "4033082c-4549-459b-bde4-df8caceadbd6"
 	DefaultMistralModel    = "mistral-small-latest"
