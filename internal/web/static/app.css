@@ -318,3 +318,29 @@ article.legal h3 + ul li { margin: .45rem 0; }
 body.kids .install { background: var(--night); }
 body.pa .install { padding-bottom: .2rem; }
 @media (min-width: 900px) { .install { display: none !important; } }
+
+/* About, Evals & Methodology pages */
+.wide-sheet { max-width: 980px; }
+.info-sheet code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: rgba(27,42,138,.07); padding: .1rem .35rem; border-radius: 5px; }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.info-card { background: #fffaf0; border: 1px solid #e6dcc8; border-radius: 14px; padding: 1rem 1.1rem; }
+.info-card h2 { margin-top: 0; font-size: 1.05rem; }
+.info-cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.seal.ghost { background: transparent; color: #1b2a8a; border: 1.5px solid #1b2a8a; }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .8rem; margin: 1.25rem 0 1.5rem; }
+.kpi { background: #fffaf0; border: 1px solid #e6dcc8; border-radius: 12px; padding: .85rem 1rem; display: flex; flex-direction: column; gap: .2rem; }
+.kpi-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #5a6375; }
+.kpi strong { font-size: 1.1rem; color: #1c2230; }
+.kpi small { font-size: .8rem; color: #5a6375; }
+.chart-box { width: 100%; min-height: 360px; background: #fffdf8; border: 1px solid #e6dcc8; border-radius: 14px; padding: .5rem; margin: .8rem 0 1.2rem; overflow: hidden; }
+.table-wrap { width: 100%; overflow-x: auto; margin: .8rem 0 1.2rem; border: 1px solid #e6dcc8; border-radius: 12px; background: #fffdf8; }
+.eval-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.eval-table th, .eval-table td { padding: .6rem .75rem; text-align: left; border-bottom: 1px solid #eee5d5; }
+.eval-table thead th { background: #f6efe2; font-weight: 700; white-space: nowrap; }
+.eval-table tbody tr:last-child td { border-bottom: none; }
+.eval-table tr.hl-row { background: #fff1f0; }
+.callout { background: #f6efe2; border-left: 4px solid #1b2a8a; padding: .8rem 1rem; border-radius: 8px; font-size: .92rem; }
+.note-line { color: #46516b; font-size: .94rem; }
+.mermaid-wrap { background: #fffdf8; border: 1px solid #e6dcc8; border-radius: 14px; padding: 1rem; overflow-x: auto; margin: .8rem 0 1.2rem; }
+.mermaid-wrap pre.mermaid { margin: 0; background: transparent; text-align: center; }
+.prompt-box { background: #161b26; color: #eef2ff; padding: 1rem 1.15rem; border-radius: 12px; overflow-x: auto; white-space: pre-wrap; font-size: .86rem; line-height: 1.5; max-height: 460px; overflow-y: auto; }

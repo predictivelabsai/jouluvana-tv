@@ -17,7 +17,7 @@ func (s *Server) sitemap(w http.ResponseWriter, r *http.Request) {
 	host := hostOf(r)
 	fmt.Fprint(w, `<?xml version="1.0" encoding="UTF-8"?>`+"\n")
 	fmt.Fprint(w, `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`+"\n")
-	pages := []string{"", "/story", "/korvatunturi", "/helpers", "/letter", "/traditions", "/faq", "/privacy", "/terms", "/cookies"}
+	pages := []string{"", "/story", "/korvatunturi", "/helpers", "/letter", "/traditions", "/faq", "/about", "/evals", "/methodology", "/privacy", "/terms", "/cookies"}
 	for _, page := range pages {
 		for _, lang := range langs.All {
 			fmt.Fprintf(w, "<url><loc>%s</loc></url>\n", xmlEscape(s.canonical(r, langPath(lang, page))))

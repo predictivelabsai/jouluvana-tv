@@ -1,387 +1,390 @@
 {
- "MetaDescription": "Uma conversa curta ao vivo com o Papai Noel. Os pais são os titulares da conta e da lista de desejos.",
- "Menu": "Menu",
- "Skip": "Ir para o conteúdo",
- "NavHome": "Início",
- "NavStory": "A história do Papai Noel",
- "NavPlace": "Onde ele mora",
- "NavHelpers": "Duendes e renas",
- "NavLetter": "Uma carta",
- "NavTraditions": "Tradições",
- "NavFAQ": "Perguntas",
- "NavPrivacy": "Privacidade",
- "NavAccount": "Conta dos pais",
- "FooterPowered": "Alimentado por Mistral AI – impulsionando o Papai Noel Soberano Europeu",
- "FooterVoice": "Voz: Jutusta",
- "HeroKicker": "Para os pais",
- "HeroTitle": "Fale com o Papai Noel",
- "HeroLead": "Uma conversa curta ao vivo para uma criança. Um dos pais abre a conta, dá o consentimento e lê os desejos depois. A criança nunca vê um preço.",
- "HeroPrimary": "Conta dos pais",
- "HeroSecondary": "A história",
- "StepsTitle": "Como funciona",
- "Steps": [
-  {
-   "Title": "Os pais",
-   "Text": "Abrem uma conta com o próprio e-mail. A criança não cria conta."
-  },
-  {
-   "Title": "Um perfil",
-   "Text": "Nome próprio, idade e língua. Os pais dão o consentimento antes da chamada."
-  },
-  {
-   "Title": "Uma conversa curta",
-   "Text": "Poucos minutos com o Papai Noel. Os pais guardam o texto. O som não fica guardado."
-  }
- ],
- "Trust": [
-  {
-   "Title": "Sem ficheiro de áudio",
-   "Text": "O som não é gravado no disco. Os pais ficam com a transcrição."
-  },
-  {
-   "Title": "Curto",
-   "Text": "A chamada acaba sozinha. Os minutos de vídeo custam dinheiro, por isso há um limite."
-  },
-  {
-   "Title": "Desejos para adultos",
-   "Text": "Só os pais veem a lista e as ideias de presentes. A criança não vê os links."
-  }
- ],
- "Pages": {
-  "helpers": {
-   "Kicker": "Ajudantes",
-   "Title": "Duendes e renas",
-   "Lead": "Duendes na oficina, nove renas à frente do trenó.",
-   "Sections": [
+  "MetaDescription": "Uma conversa curta ao vivo com o Papai Noel. Os pais são os titulares da conta e da lista de desejos.",
+  "Menu": "Menu",
+  "Skip": "Ir para o conteúdo",
+  "NavHome": "Início",
+  "NavStory": "A história do Papai Noel",
+  "NavPlace": "Onde ele mora",
+  "NavHelpers": "Duendes e renas",
+  "NavLetter": "Uma carta",
+  "NavTraditions": "Tradições",
+  "NavFAQ": "Perguntas",
+  "NavPrivacy": "Privacidade",
+  "NavAccount": "Conta dos pais",
+  "FooterPowered": "Alimentado por Mistral AI – impulsionando o Papai Noel Soberano Europeu",
+  "FooterVoice": "Voz: Jutusta",
+  "HeroKicker": "Para os pais",
+  "HeroTitle": "Fale com o Papai Noel",
+  "HeroLead": "Uma conversa curta ao vivo para uma criança. Um dos pais abre a conta, dá o consentimento e lê os desejos depois. A criança nunca vê um preço.",
+  "HeroPrimary": "Conta dos pais",
+  "HeroSecondary": "A história",
+  "StepsTitle": "Como funciona",
+  "Steps": [
     {
-     "Heading": "Duendes",
-     "Paragraphs": [
-      "Eles leem cartas, consertam brinquedos e fazem bolachas. Não estão lá para assustar ninguém."
-     ],
-     "Bullets": [
-      "Cartas",
-      "Brinquedos",
-      "Bolachas"
-     ]
+      "Title": "Os pais",
+      "Text": "Abrem uma conta com o próprio e-mail. A criança não cria conta."
     },
     {
-     "Heading": "Renas",
-     "Paragraphs": [
-      "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen e Rudolph com o nariz vermelho."
-     ],
-     "Bullets": null
+      "Title": "Um perfil",
+      "Text": "Nome próprio, idade e língua. Os pais dão o consentimento antes da chamada."
+    },
+    {
+      "Title": "Uma conversa curta",
+      "Text": "Poucos minutos com o Papai Noel. Os pais guardam o texto. O som não fica guardado."
     }
-   ]
-  },
-  "korvatunturi": {
-   "Kicker": "Casa",
-   "Title": "Onde o Papai Noel mora",
-   "Lead": "Ele mora no extremo norte, numa oficina quente.",
-   "Sections": [
+  ],
+  "Trust": [
     {
-     "Heading": "Duas histórias antigas",
-     "Paragraphs": [
-      "Uma história chama à casa o Polo Norte. Outra, do norte, chama-lhe Korvatunturi, o monte de onde se ouvem os desejos. Qualquer uma serve para uma criança: neve, uma oficina e renas. Não pedimos uma cidade."
-     ],
-     "Bullets": null
+      "Title": "Sem ficheiro de áudio",
+      "Text": "O som não é gravado no disco. Os pais ficam com a transcrição."
     },
     {
-     "Heading": "Cartas",
-     "Paragraphs": [
-      "O seu correio sabe para onde são levadas as cartas para o Papai Noel. Neste site a carta fica com os pais, sem rua e sem telefone."
-     ],
-     "Bullets": null
+      "Title": "Curto",
+      "Text": "A chamada acaba sozinha. Os minutos de vídeo custam dinheiro, por isso há um limite."
+    },
+    {
+      "Title": "Desejos para adultos",
+      "Text": "Só os pais veem a lista e as ideias de presentes. A criança não vê os links."
     }
-   ]
-  },
-  "privacy": {
-   "Kicker": "Dados",
-   "Title": "Privacidade",
-   "Lead": "A conta pertence aos pais. Não perguntamos em que país vive.",
-   "Sections": [
-    {
-     "Heading": "Quem é o responsável",
-     "Paragraphs": [
-      "O controlador é a Predictive Labs OÜ, Estónia. Pode escrever para o endereço no fundo desta página."
-     ],
-     "Bullets": null
+  ],
+  "Pages": {
+    "helpers": {
+      "Kicker": "Ajudantes",
+      "Title": "Duendes e renas",
+      "Lead": "Duendes na oficina, nove renas à frente do trenó.",
+      "Sections": [
+        {
+          "Heading": "Duendes",
+          "Paragraphs": [
+            "Eles leem cartas, consertam brinquedos e fazem bolachas. Não estão lá para assustar ninguém."
+          ],
+          "Bullets": [
+            "Cartas",
+            "Brinquedos",
+            "Bolachas"
+          ]
+        },
+        {
+          "Heading": "Renas",
+          "Paragraphs": [
+            "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen e Rudolph com o nariz vermelho."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "O que guardamos",
-     "Paragraphs": [
-      "O e-mail dos pais, o nome próprio da criança, idade, língua, a transcrição, os desejos, as ideias de presentes e as cartas. O áudio não é gravado no disco nem guardado por nós no navegador."
-     ],
-     "Bullets": null
+    "korvatunturi": {
+      "Kicker": "Casa",
+      "Title": "Onde o Papai Noel mora",
+      "Lead": "Ele mora no extremo norte, numa oficina quente.",
+      "Sections": [
+        {
+          "Heading": "Duas histórias antigas",
+          "Paragraphs": [
+            "Uma história chama à casa o Polo Norte. Outra, do norte, chama-lhe Korvatunturi, o monte de onde se ouvem os desejos. Qualquer uma serve para uma criança: neve, uma oficina e renas. Não pedimos uma cidade."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Cartas",
+          "Paragraphs": [
+            "O seu correio sabe para onde são levadas as cartas para o Papai Noel. Neste site a carta fica com os pais, sem rua e sem telefone."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Porquê",
-     "Paragraphs": [
-      "Para fazer a chamada que os pais pediram e mostrar-lhes o texto e os desejos. A base é o contrato e o consentimento dos pais. Uma chamada não começa sem esse consentimento."
-     ],
-     "Bullets": null
+    "privacy": {
+      "Kicker": "Dados",
+      "Title": "Privacidade",
+      "Lead": "A conta pertence aos pais. Não perguntamos em que país vive.",
+      "Sections": [
+        {
+          "Heading": "Quem é o responsável",
+          "Paragraphs": [
+            "O controlador é a Predictive Labs OÜ, Estónia. Pode escrever para o endereço no fundo desta página."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "O que guardamos",
+          "Paragraphs": [
+            "O e-mail dos pais, o nome próprio da criança, idade, língua, a transcrição, os desejos, as ideias de presentes e as cartas. O áudio não é gravado no disco nem guardado por nós no navegador."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Porquê",
+          "Paragraphs": [
+            "Para fazer a chamada que os pais pediram e mostrar-lhes o texto e os desejos. A base é o contrato e o consentimento dos pais. Uma chamada não começa sem esse consentimento."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Quem mais",
+          "Paragraphs": [
+            "A Mistral AI escreve as respostas e pode verificar o texto quanto à segurança. A Jutusta faz a voz em estónio e inglês. A LiveAvatar mostra o rosto. Não lhes enviamos apelido, morada ou telefone: pedimos que não sejam pedidos e retiramos números do texto."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Quanto tempo e os seus direitos",
+          "Paragraphs": [
+            "Os dados ficam até os pais os apagarem. O painel tem botões para apagar e descarregar. Pode pedir acesso, correção e eliminação. Uma queixa pode ir para a Inspeção de Proteção de Dados da Estónia."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Quem mais",
-     "Paragraphs": [
-      "A Mistral AI escreve as respostas e pode verificar o texto quanto à segurança. A Jutusta faz a voz em estónio e inglês. A LiveAvatar mostra o rosto. Não lhes enviamos apelido, morada ou telefone: pedimos que não sejam pedidos e retiramos números do texto."
-     ],
-     "Bullets": null
+    "story": {
+      "Kicker": "História",
+      "Title": "Quem é o Papai Noel",
+      "Lead": "O Papai Noel é o visitante acolhedor que as crianças esperam no Natal, na véspera de Natal ou na manhã de Natal.",
+      "Sections": [
+        {
+          "Heading": "O nome",
+          "Paragraphs": [
+            "Ele é o Papai Noel — em Portugal chama-se Pai Natal. Na chamada é o Papai Noel. Ele não pergunta em que país vive e não dá lições sobre os costumes de um lugar."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "O que é a chamada",
+          "Paragraphs": [
+            "Uma criança fala com ele alguns minutos. O Papai Noel pergunta como está e o que deseja. Ele não pede morada, escola ou telefone. Ele não promete um presente específico. Os adultos é que decidem isso."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Quanto tempo e os seus direitos",
-     "Paragraphs": [
-      "Os dados ficam até os pais os apagarem. O painel tem botões para apagar e descarregar. Pode pedir acesso, correção e eliminação. Uma queixa pode ir para a Inspeção de Proteção de Dados da Estónia."
-     ],
-     "Bullets": null
+    "traditions": {
+      "Kicker": "Em casa",
+      "Title": "Tradições de Natal",
+      "Lead": "As famílias celebram o Natal de formas diferentes. Ambas são normais.",
+      "Sections": [
+        {
+          "Heading": "Quando",
+          "Paragraphs": [
+            "Algumas famílias reúnem-se na véspera de Natal e outras na manhã de Natal. Para muitos, o Advento começa quatro domingos antes, com uma vela ou um calendário."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "A sala e a mesa",
+          "Paragraphs": [
+            "Uma árvore ou um ramo, canções e a comida que a sua família já cozinha. Não escolhemos um prato certo e não dizemos preços."
+          ],
+          "Bullets": [
+            "Uma árvore e alguma luz",
+            "A comida que a sua família cozinha",
+            "Presentes quando a sua casa costuma dar"
+          ]
+        }
+      ]
     }
-   ]
   },
-  "story": {
-   "Kicker": "História",
-   "Title": "Quem é o Papai Noel",
-   "Lead": "O Papai Noel é o visitante acolhedor que as crianças esperam no Natal, na véspera de Natal ou na manhã de Natal.",
-   "Sections": [
+  "FAQTitle": "Perguntas que os pais fazem",
+  "FAQLead": "Curtas e diretas.",
+  "FAQ": [
     {
-     "Heading": "O nome",
-     "Paragraphs": [
-      "Ele é o Papai Noel — em Portugal chama-se Pai Natal. Na chamada é o Papai Noel. Ele não pergunta em que país vive e não dá lições sobre os costumes de um lugar."
-     ],
-     "Bullets": null
+      "Q": "Quem é o cliente?",
+      "A": "Os pais. A criança não tem conta."
     },
     {
-     "Heading": "O que é a chamada",
-     "Paragraphs": [
-      "Uma criança fala com ele alguns minutos. O Papai Noel pergunta como está e o que deseja. Ele não pede morada, escola ou telefone. Ele não promete um presente específico. Os adultos é que decidem isso."
-     ],
-     "Bullets": null
-    }
-   ]
-  },
-  "traditions": {
-   "Kicker": "Em casa",
-   "Title": "Tradições de Natal",
-   "Lead": "As famílias celebram o Natal de formas diferentes. Ambas são normais.",
-   "Sections": [
-    {
-     "Heading": "Quando",
-     "Paragraphs": [
-      "Algumas famílias reúnem-se na véspera de Natal e outras na manhã de Natal. Para muitos, o Advento começa quatro domingos antes, com uma vela ou um calendário."
-     ],
-     "Bullets": null
+      "Q": "A chamada é gravada?",
+      "A": "O som não é guardado. Os pais podem ler a transcrição e podem apagá-la."
     },
     {
-     "Heading": "A sala e a mesa",
-     "Paragraphs": [
-      "Uma árvore ou um ramo, canções e a comida que a sua família já cozinha. Não escolhemos um prato certo e não dizemos preços."
-     ],
-     "Bullets": [
-      "Uma árvore e alguma luz",
-      "A comida que a sua família cozinha",
-      "Presentes quando a sua casa costuma dar"
-     ]
+      "Q": "Quanto tempo dura uma chamada?",
+      "A": "Cinco minutos por defeito e nunca além do limite diário."
+    },
+    {
+      "Q": "Que línguas ele fala?",
+      "A": "Estónio, inglês, finlandês, sueco, dinamarquês, francês, lituano, letão, italiano, espanhol, português, alemão e russo. A Jutusta faz a voz em estónio e inglês; as outras línguas usam a voz própria da LiveAvatar."
+    },
+    {
+      "Q": "Este é o verdadeiro Papai Noel?",
+      "A": "Para a criança é uma visita. Para os pais dizemos claramente: o rosto é um avatar, as falas vêm da Mistral AI, a voz em estónio e inglês é da Jutusta e a imagem é da LiveAvatar."
+    },
+    {
+      "Q": "Ele vai pedir a nossa morada?",
+      "A": "Não. Não se deve pedir apelido, morada, telefone ou escola. Retiramos os números de telefone do texto."
+    },
+    {
+      "Q": "Quanto custa?",
+      "A": "Esta versão é o painel e uma chamada de demonstração. Depois os pais podem pagar por uma chamada ou uma época para toda a família. Não há preço na conversa e não fixamos um em libras ou dólares."
+    },
+    {
+      "Q": "Como apago os dados?",
+      "A": "Um botão no painel remove as crianças, os textos, os desejos e a conta."
     }
-   ]
-  }
- },
- "FAQTitle": "Perguntas que os pais fazem",
- "FAQLead": "Curtas e diretas.",
- "FAQ": [
-  {
-   "Q": "Quem é o cliente?",
-   "A": "Os pais. A criança não tem conta."
+  ],
+  "LetterTitle": "Uma carta para o Papai Noel",
+  "LetterLead": "Escreva no papel ou guarde aqui. Não pedimos uma morada.",
+  "LetterBody": [
+    "Algumas famílias celebram o Natal na véspera e outras na manhã de Natal. A carta pode ficar junto à lareira, numa janela ou com os pais.",
+    "Em muitos lugares o correio leva as cartas ao Papai Noel e às vezes responde. O seu correio sabe para onde vão essas cartas. Nós não recolhemos essa morada.",
+    "Neste site a carta fica na conta dos pais. Não há campo para rua ou telefone."
+  ],
+  "LetterLabel": "A carta",
+  "LetterSend": "Guardar a carta para os pais",
+  "LetterLogin": "Entre como responsável para guardar a carta.",
+  "LetterSaved": "A carta está guardada na conta dos pais.",
+  "LetterPick": "Para quem é a carta",
+  "LoginTitle": "Entrada dos pais",
+  "LoginLead": "A criança não tem conta própria.",
+  "RegisterTitle": "Conta dos pais",
+  "RegisterLead": "E-mail e palavra-passe. Um link de uso único funciona quando o e-mail está configurado.",
+  "Email": "E-mail",
+  "Password": "Palavra-passe",
+  "Password2": "Palavra-passe outra vez",
+  "SubmitLogin": "Entrar",
+  "SubmitRegister": "Criar conta",
+  "HaveAccount": "Já tenho conta",
+  "NeedAccount": "Preciso de uma conta",
+  "MagicTitle": "Um link para entrar",
+  "MagicLead": "Um link, vinte minutos.",
+  "MagicSend": "Enviar-me um link por e-mail",
+  "MagicSent": "Se o e-mail estiver configurado, o link está a caminho.",
+  "NoSMTP": "O e-mail não está configurado. Use uma palavra-passe.",
+  "Logout": "Sair",
+  "DashTitle": "Painel dos pais",
+  "DashLead": "Perfis, transcrições e desejos. Não guardamos o áudio.",
+  "AddChild": "Adicionar uma criança",
+  "Name": "Nome próprio",
+  "Age": "Idade",
+  "LanguageWord": "Língua",
+  "ConsentText": "Sou o responsável e autorizo esta chamada. O som não é guardado. O texto fica comigo e posso apagá-lo.",
+  "ConsentSave": "Dou o meu consentimento",
+  "Start": "Começar a chamada",
+  "NoConsent": "É preciso o consentimento primeiro.",
+  "Wishes": "Desejos",
+  "Gifts": "Ideias de presentes",
+  "Calls": "Chamadas",
+  "Open": "Abrir",
+  "DeleteChild": "Remover criança",
+  "DeleteAll": "Apagar todos os meus dados",
+  "DeleteConfirm": "Percebo que isto não pode ser desfeito",
+  "Export": "Descarregar os meus dados",
+  "CallTitle": "Uma chamada com o Papai Noel",
+  "CallLead": "Vão falando à vez. Ele não pede morada, escola ou apelido.",
+  "Say": "Dizer",
+  "Placeholder": "Escreva aqui se o microfone estiver quieto",
+  "End": "Acabar a chamada",
+  "You": "Criança",
+  "SantaName": "Papai Noel",
+  "ParentNote": "Um adulto fica com a chamada. A conversa é para a criança. A lista de desejos é para o adulto.",
+  "TranscriptTitle": "Transcrição",
+  "ContactLabel": "Contacto",
+  "SandboxNote": "Sandbox da LiveAvatar: o rosto no ecrã é o avatar de teste. Desligue o sandbox para o Papai Noel normal.",
+  "LiveConnect": "Ligar o vídeo e o microfone do Papai Noel",
+  "LiveBusy": "A ligar ao Papai Noel…",
+  "LiveOn": "O Papai Noel está na linha. Pode falar.",
+  "LiveFail": "Não foi possível ligar o vídeo. Pode escrever abaixo.",
+  "LiveMicFail": "Microfone indisponível. Pode escrever abaixo.",
+  "HeroAlt": "Papai Noel junto à lareira",
+  "CallSanta": "Ligar ao Papai Noel!",
+  "Calling": "A ligar…",
+  "PickWho": "Quem está a ligar?",
+  "Hangup": "Adeus!",
+  "MuteLabel": "Silêncio",
+  "TalkLabel": "Falar",
+  "ParentArea": "Pais",
+  "TypeLabel": "Escrever",
+  "CCLabel": "Legendas",
+  "HoHoHo": "Ho ho ho!",
+  "Saved": "Guardado",
+  "Deleted": "Apagado",
+  "Notices": {
+    "full": "O russo usa o modo completo da LiveAvatar, porque a Jutusta não fala russo.",
+    "full_en": "O inglês está a usar o modo completo da LiveAvatar porque falta a chave da Jutusta.",
+    "lite": "Avatar ao vivo. As vozes em estónio e inglês vêm da Jutusta.",
+    "mock_et_needs_jutusta": "O vídeo em estónio precisa da voz da Jutusta. O Papai Noel está a responder em texto por agora.",
+    "mock_live_failed": "O serviço de vídeo não respondeu. A chamada continua em texto e a transcrição continua a ser guardada.",
+    "mock_needs_public": "O vídeo nesta língua precisa de um endereço de site público para a LiveAvatar pedir a resposta à Mistral. Esta chamada é em texto por agora.",
+    "mock_no_avatar": "Demo: sem chave da LiveAvatar, por isso o Papai Noel responde em texto nesta página."
   },
-  {
-   "Q": "A chamada é gravada?",
-   "A": "O som não é guardado. Os pais podem ler a transcrição e podem apagá-la."
+  "P": {
+    "Area": "Pais e responsáveis",
+    "AreaShort": "Pais",
+    "GateLead": "É aqui que os pais adicionam crianças, leem as conversas com o Papai Noel e veem as listas de desejos com ideias de presentes.",
+    "KidsNote": "As crianças nunca entram na sessão. Só ligam ao Papai Noel. Esta parte é só para adultos.",
+    "GateSignIn": "Entrar",
+    "GateCreate": "Criar uma conta",
+    "GoogleBtn": "Continuar com Google",
+    "Or": "ou",
+    "UnlockTitle": "Só para adultos",
+    "UnlockLead": "Confirme que é você. Escreva a sua palavra-passe para abrir a área dos pais. Fecha-se sozinha após 30 minutos sem atividade.",
+    "UnlockBtn": "Abrir",
+    "ErrUnlock": "Essa palavra-passe não correspondeu.",
+    "BackToSanta": "Voltar ao Papai Noel",
+    "TabKids": "Crianças",
+    "TabCalls": "Chamadas",
+    "TabGifts": "Desejos e presentes",
+    "TabSettings": "Definições",
+    "Hello": "Olá",
+    "StatKids": "Crianças",
+    "StatCalls": "Chamadas",
+    "StatWishes": "Desejos",
+    "StatMinutes": "Minutos com o Papai Noel",
+    "ChildrenTitle": "Crianças",
+    "ConsentOK": "Consentimento dado",
+    "ConsentNo": "Falta consentimento",
+    "LastCall": "Última chamada",
+    "NeverCalled": "Ainda sem chamadas",
+    "EditBtn": "Editar",
+    "AddFirst": "Adicione a sua primeira criança e o Papai Noel estará à espera da chamada.",
+    "CallsTitle": "Histórico de chamadas",
+    "CallsLead": "Todas as conversas com o Papai Noel podem ser lidas aqui. Só você as vê.",
+    "NoCalls": "Ainda não há chamadas. Quando uma criança ligar ao Papai Noel, a conversa aparece aqui.",
+    "ReadTranscript": "Ler a conversa",
+    "NoLines": "Não foram registadas falas nesta chamada.",
+    "GiftsTitle": "Desejos e ideias de presentes",
+    "GiftsLead": "O que cada criança disse ao Papai Noel e o que pode comprar. As crianças nunca veem isto.",
+    "NoWishes": "Ainda não há desejos. Aparecem depois de uma conversa com o Papai Noel.",
+    "BuyBtn": "Comprar",
+    "LettersTitle": "Cartas para o Papai Noel",
+    "GiftNote": "Os links abrem uma pesquisa numa loja. Você escolhe o que comprar.",
+    "NoLetters": "Ainda não há cartas.",
+    "NoGifts": "Ainda não há ideias.",
+    "SettingsTitle": "Definições",
+    "SignInMethods": "Formas de entrar",
+    "PasswordSet": "A palavra-passe está definida",
+    "PasswordNone": "Sem palavra-passe, entra com Google",
+    "Connected": "Google está ligado",
+    "ConnectGoogle": "Ligar Google",
+    "NotConnected": "Google não está ligado",
+    "DataTitle": "Os seus dados",
+    "LockBtn": "Trancar a área dos pais",
+    "LockNote": "Também tranca sozinha após 30 minutos e sempre que uma criança abrir o Papai Noel.",
+    "EditChild": "Perfil da criança",
+    "SaveBtn": "Guardar",
+    "Back": "← Crianças",
+    "BackCalls": "← Chamadas",
+    "GoogleFail": "O início de sessão com Google não funcionou. Tente outra vez.",
+    "GoogleExists": "Já existe uma conta com palavra-passe com este e-mail. Entre com a palavra-passe e depois ligue o Google nas Definições.",
+    "GoogleTaken": "Essa conta Google já está ligada a outro perfil.",
+    "GoogleSoon": "O início de sessão com Google chega em breve.",
+    "ChildCalls": "Chamadas desta criança",
+    "SignedInAs": "Sessão iniciada como",
+    "DangerTitle": "Eliminação",
+    "Sister": "Canal irmão: Tehisaru.tv – TV de notícias de IA da Estónia (beta)"
   },
-  {
-   "Q": "Quanto tempo dura uma chamada?",
-   "A": "Cinco minutos por defeito e nunca além do limite diário."
-  },
-  {
-   "Q": "Que línguas ele fala?",
-   "A": "Estónio, inglês, finlandês, sueco, dinamarquês, francês, lituano, letão, italiano, espanhol, português, alemão e russo. A Jutusta faz a voz em estónio e inglês; as outras línguas usam a voz própria da LiveAvatar."
-  },
-  {
-   "Q": "Este é o verdadeiro Papai Noel?",
-   "A": "Para a criança é uma visita. Para os pais dizemos claramente: o rosto é um avatar, as falas vêm da Mistral AI, a voz em estónio e inglês é da Jutusta e a imagem é da LiveAvatar."
-  },
-  {
-   "Q": "Ele vai pedir a nossa morada?",
-   "A": "Não. Não se deve pedir apelido, morada, telefone ou escola. Retiramos os números de telefone do texto."
-  },
-  {
-   "Q": "Quanto custa?",
-   "A": "Esta versão é o painel e uma chamada de demonstração. Depois os pais podem pagar por uma chamada ou uma época para toda a família. Não há preço na conversa e não fixamos um em libras ou dólares."
-  },
-  {
-   "Q": "Como apago os dados?",
-   "A": "Um botão no painel remove as crianças, os textos, os desejos e a conta."
-  }
- ],
- "LetterTitle": "Uma carta para o Papai Noel",
- "LetterLead": "Escreva no papel ou guarde aqui. Não pedimos uma morada.",
- "LetterBody": [
-  "Algumas famílias celebram o Natal na véspera e outras na manhã de Natal. A carta pode ficar junto à lareira, numa janela ou com os pais.",
-  "Em muitos lugares o correio leva as cartas ao Papai Noel e às vezes responde. O seu correio sabe para onde vão essas cartas. Nós não recolhemos essa morada.",
-  "Neste site a carta fica na conta dos pais. Não há campo para rua ou telefone."
- ],
- "LetterLabel": "A carta",
- "LetterSend": "Guardar a carta para os pais",
- "LetterLogin": "Entre como responsável para guardar a carta.",
- "LetterSaved": "A carta está guardada na conta dos pais.",
- "LetterPick": "Para quem é a carta",
- "LoginTitle": "Entrada dos pais",
- "LoginLead": "A criança não tem conta própria.",
- "RegisterTitle": "Conta dos pais",
- "RegisterLead": "E-mail e palavra-passe. Um link de uso único funciona quando o e-mail está configurado.",
- "Email": "E-mail",
- "Password": "Palavra-passe",
- "Password2": "Palavra-passe outra vez",
- "SubmitLogin": "Entrar",
- "SubmitRegister": "Criar conta",
- "HaveAccount": "Já tenho conta",
- "NeedAccount": "Preciso de uma conta",
- "MagicTitle": "Um link para entrar",
- "MagicLead": "Um link, vinte minutos.",
- "MagicSend": "Enviar-me um link por e-mail",
- "MagicSent": "Se o e-mail estiver configurado, o link está a caminho.",
- "NoSMTP": "O e-mail não está configurado. Use uma palavra-passe.",
- "Logout": "Sair",
- "DashTitle": "Painel dos pais",
- "DashLead": "Perfis, transcrições e desejos. Não guardamos o áudio.",
- "AddChild": "Adicionar uma criança",
- "Name": "Nome próprio",
- "Age": "Idade",
- "LanguageWord": "Língua",
- "ConsentText": "Sou o responsável e autorizo esta chamada. O som não é guardado. O texto fica comigo e posso apagá-lo.",
- "ConsentSave": "Dou o meu consentimento",
- "Start": "Começar a chamada",
- "NoConsent": "É preciso o consentimento primeiro.",
- "Wishes": "Desejos",
- "Gifts": "Ideias de presentes",
- "Calls": "Chamadas",
- "Open": "Abrir",
- "DeleteChild": "Remover criança",
- "DeleteAll": "Apagar todos os meus dados",
- "DeleteConfirm": "Percebo que isto não pode ser desfeito",
- "Export": "Descarregar os meus dados",
- "CallTitle": "Uma chamada com o Papai Noel",
- "CallLead": "Vão falando à vez. Ele não pede morada, escola ou apelido.",
- "Say": "Dizer",
- "Placeholder": "Escreva aqui se o microfone estiver quieto",
- "End": "Acabar a chamada",
- "You": "Criança",
- "SantaName": "Papai Noel",
- "ParentNote": "Um adulto fica com a chamada. A conversa é para a criança. A lista de desejos é para o adulto.",
- "TranscriptTitle": "Transcrição",
- "ContactLabel": "Contacto",
- "SandboxNote": "Sandbox da LiveAvatar: o rosto no ecrã é o avatar de teste. Desligue o sandbox para o Papai Noel normal.",
- "LiveConnect": "Ligar o vídeo e o microfone do Papai Noel",
- "LiveBusy": "A ligar ao Papai Noel…",
- "LiveOn": "O Papai Noel está na linha. Pode falar.",
- "LiveFail": "Não foi possível ligar o vídeo. Pode escrever abaixo.",
- "LiveMicFail": "Microfone indisponível. Pode escrever abaixo.",
- "HeroAlt": "Papai Noel junto à lareira",
- "CallSanta": "Ligar ao Papai Noel!",
- "Calling": "A ligar…",
- "PickWho": "Quem está a ligar?",
- "Hangup": "Adeus!",
- "MuteLabel": "Silêncio",
- "TalkLabel": "Falar",
- "ParentArea": "Pais",
- "TypeLabel": "Escrever",
- "CCLabel": "Legendas",
- "HoHoHo": "Ho ho ho!",
- "Saved": "Guardado",
- "Deleted": "Apagado",
- "Notices": {
-  "full": "O russo usa o modo completo da LiveAvatar, porque a Jutusta não fala russo.",
-  "full_en": "O inglês está a usar o modo completo da LiveAvatar porque falta a chave da Jutusta.",
-  "lite": "Avatar ao vivo. As vozes em estónio e inglês vêm da Jutusta.",
-  "mock_et_needs_jutusta": "O vídeo em estónio precisa da voz da Jutusta. O Papai Noel está a responder em texto por agora.",
-  "mock_live_failed": "O serviço de vídeo não respondeu. A chamada continua em texto e a transcrição continua a ser guardada.",
-  "mock_needs_public": "O vídeo nesta língua precisa de um endereço de site público para a LiveAvatar pedir a resposta à Mistral. Esta chamada é em texto por agora.",
-  "mock_no_avatar": "Demo: sem chave da LiveAvatar, por isso o Papai Noel responde em texto nesta página."
- },
- "P": {
-  "Area": "Pais e responsáveis",
-  "AreaShort": "Pais",
-  "GateLead": "É aqui que os pais adicionam crianças, leem as conversas com o Papai Noel e veem as listas de desejos com ideias de presentes.",
-  "KidsNote": "As crianças nunca entram na sessão. Só ligam ao Papai Noel. Esta parte é só para adultos.",
-  "GateSignIn": "Entrar",
-  "GateCreate": "Criar uma conta",
-  "GoogleBtn": "Continuar com Google",
-  "Or": "ou",
-  "UnlockTitle": "Só para adultos",
-  "UnlockLead": "Confirme que é você. Escreva a sua palavra-passe para abrir a área dos pais. Fecha-se sozinha após 30 minutos sem atividade.",
-  "UnlockBtn": "Abrir",
-  "ErrUnlock": "Essa palavra-passe não correspondeu.",
-  "BackToSanta": "Voltar ao Papai Noel",
-  "TabKids": "Crianças",
-  "TabCalls": "Chamadas",
-  "TabGifts": "Desejos e presentes",
-  "TabSettings": "Definições",
-  "Hello": "Olá",
-  "StatKids": "Crianças",
-  "StatCalls": "Chamadas",
-  "StatWishes": "Desejos",
-  "StatMinutes": "Minutos com o Papai Noel",
-  "ChildrenTitle": "Crianças",
-  "ConsentOK": "Consentimento dado",
-  "ConsentNo": "Falta consentimento",
-  "LastCall": "Última chamada",
-  "NeverCalled": "Ainda sem chamadas",
-  "EditBtn": "Editar",
-  "AddFirst": "Adicione a sua primeira criança e o Papai Noel estará à espera da chamada.",
-  "CallsTitle": "Histórico de chamadas",
-  "CallsLead": "Todas as conversas com o Papai Noel podem ser lidas aqui. Só você as vê.",
-  "NoCalls": "Ainda não há chamadas. Quando uma criança ligar ao Papai Noel, a conversa aparece aqui.",
-  "ReadTranscript": "Ler a conversa",
-  "NoLines": "Não foram registadas falas nesta chamada.",
-  "GiftsTitle": "Desejos e ideias de presentes",
-  "GiftsLead": "O que cada criança disse ao Papai Noel e o que pode comprar. As crianças nunca veem isto.",
-  "NoWishes": "Ainda não há desejos. Aparecem depois de uma conversa com o Papai Noel.",
-  "BuyBtn": "Comprar",
-  "LettersTitle": "Cartas para o Papai Noel",
-  "GiftNote": "Os links abrem uma pesquisa numa loja. Você escolhe o que comprar.",
-  "NoLetters": "Ainda não há cartas.",
-  "NoGifts": "Ainda não há ideias.",
-  "SettingsTitle": "Definições",
-  "SignInMethods": "Formas de entrar",
-  "PasswordSet": "A palavra-passe está definida",
-  "PasswordNone": "Sem palavra-passe, entra com Google",
-  "Connected": "Google está ligado",
-  "ConnectGoogle": "Ligar Google",
-  "NotConnected": "Google não está ligado",
-  "DataTitle": "Os seus dados",
-  "LockBtn": "Trancar a área dos pais",
-  "LockNote": "Também tranca sozinha após 30 minutos e sempre que uma criança abrir o Papai Noel.",
-  "EditChild": "Perfil da criança",
-  "SaveBtn": "Guardar",
-  "Back": "← Crianças",
-  "BackCalls": "← Chamadas",
-  "GoogleFail": "O início de sessão com Google não funcionou. Tente outra vez.",
-  "GoogleExists": "Já existe uma conta com palavra-passe com este e-mail. Entre com a palavra-passe e depois ligue o Google nas Definições.",
-  "GoogleTaken": "Essa conta Google já está ligada a outro perfil.",
-  "GoogleSoon": "O início de sessão com Google chega em breve.",
-  "ChildCalls": "Chamadas desta criança",
-  "SignedInAs": "Sessão iniciada como",
-  "DangerTitle": "Eliminação",
-  "Sister": "Canal irmão: Tehisaru.tv – TV de notícias de IA da Estónia (beta)"
- },
- "ErrEmail": "Escreva um endereço de e-mail válido.",
- "ErrPassword": "Use pelo menos 8 caracteres.",
- "ErrMatch": "As palavras-passe não coincidem.",
- "ErrLogin": "Esse e-mail ou palavra-passe não corresponde.",
- "ErrName": "Apenas o nome próprio, sem números.",
- "ErrAge": "A idade deve ser de 1 a 120.",
- "ErrLimitChild": "O Papai Noel já conversou muito hoje 🎅 Volte amanhã!",
- "ErrLimitDay": "O Papai Noel está a descansar hoje 😴 Volte amanhã!",
- "ErrLimitNow": "A linha do Papai Noel está ocupada agora 📞 Tente dentro de alguns minutos!",
- "ErrConsent": "É preciso o consentimento de um responsável primeiro.",
- "ErrGeneric": "Isso não funcionou. Tente outra vez.",
- "CallTrouble": "O Papai Noel não atendeu agora 😴 Tente dentro de um minuto.",
- "CallOK": "OK",
- "MicAsk": "Prima “Permitir” no seu navegador para o Papai Noel o ouvir 🎤"
+  "ErrEmail": "Escreva um endereço de e-mail válido.",
+  "ErrPassword": "Use pelo menos 8 caracteres.",
+  "ErrMatch": "As palavras-passe não coincidem.",
+  "ErrLogin": "Esse e-mail ou palavra-passe não corresponde.",
+  "ErrName": "Apenas o nome próprio, sem números.",
+  "ErrAge": "A idade deve ser de 1 a 120.",
+  "ErrLimitChild": "O Papai Noel já conversou muito hoje 🎅 Volte amanhã!",
+  "ErrLimitDay": "O Papai Noel está a descansar hoje 😴 Volte amanhã!",
+  "ErrLimitNow": "A linha do Papai Noel está ocupada agora 📞 Tente dentro de alguns minutos!",
+  "ErrConsent": "É preciso o consentimento de um responsável primeiro.",
+  "ErrGeneric": "Isso não funcionou. Tente outra vez.",
+  "CallTrouble": "O Papai Noel não atendeu agora 😴 Tente dentro de um minuto.",
+  "CallOK": "OK",
+  "MicAsk": "Prima “Permitir” no seu navegador para o Papai Noel o ouvir 🎤",
+  "NavAbout": "Sobre",
+  "NavEvals": "Avaliações",
+  "NavMethodology": "Metodologia"
 }

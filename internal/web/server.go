@@ -74,6 +74,8 @@ type view struct {
 	Par                           parView
 	AuthMode                      string
 	BodyClass                     string
+	Info                          infoView
+	PageScripts                   []string
 	Kids                          []kidCard
 	SantaHref                     string
 }
@@ -232,6 +234,12 @@ func (s *Server) dispatch(w http.ResponseWriter, r *http.Request, lang, rest str
 		s.legal(w, r, v, strings.TrimPrefix(rest, "/"))
 	case rest == "/faq":
 		s.faq(w, r, v)
+	case rest == "/about":
+		s.about(w, r, v)
+	case rest == "/evals":
+		s.evals(w, r, v)
+	case rest == "/methodology":
+		s.methodology(w, r, v)
 	case rest == "/letter":
 		s.letter(w, r, v)
 	case rest == "/account" && r.Method == http.MethodGet:
@@ -293,6 +301,9 @@ func (s *Server) prepare(w http.ResponseWriter, r *http.Request, lang, rest stri
 		{"/letter", d.NavLetter},
 		{"/traditions", d.NavTraditions},
 		{"/faq", d.NavFAQ},
+		{"/about", d.NavAbout},
+		{"/evals", d.NavEvals},
+		{"/methodology", d.NavMethodology},
 		{"/parents", d.P.Area},
 	}
 	for _, it := range items {

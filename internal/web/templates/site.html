@@ -34,7 +34,7 @@
     <summary aria-label="{{.D.Menu}}"><span class="bars" aria-hidden="true"></span></summary>
     <div class="panel" id="menu-panel">
       <nav>
-        {{if eq .NavMode "kid"}}<a href="/{{.Lang}}/parents">👪 {{.D.P.Area}}</a>
+        {{if eq .NavMode "kid"}}<a href="/{{.Lang}}/parents">👪 {{.D.P.Area}}</a>{{if .LandingFooter}}<a href="/{{.Lang}}/about">{{.D.NavAbout}}</a><a href="/{{.Lang}}/evals">{{.D.NavEvals}}</a><a href="/{{.Lang}}/methodology">{{.D.NavMethodology}}</a>{{end}}
         {{else if eq .NavMode "parent"}}{{range .Nav}}<a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}<a href="/{{.Lang}}/">🎅 {{.D.P.BackToSanta}}</a>
         {{else}}{{range .Nav}}<a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}{{end}}
       </nav>
@@ -62,7 +62,8 @@
   {{if .Kid}}<p class="plink"><a href="/{{.Lang}}/parents">👪 {{.D.P.Area}}</a></p>{{end}}
 </footer>
 <script src="/static/site.js"></script>
-</body>
+{{range .PageScripts}}<script src="{{.}}"></script>
+{{end}}</body>
 </html>
 {{end}}
 
@@ -224,6 +225,203 @@
   </aside>
   <form id="end-form" method="post" action="/{{.Lang}}/call/{{.Call.Child.ID}}/end" hidden><input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="reason" id="end-reason" value="user_hangup"><input type="hidden" name="telemetry" id="end-telemetry" value=""></form>
 </section>
+{{template "foot" .}}{{end}}
+
+
+{{define "about"}}{{template "head" .}}
+<article class="sheet info-sheet">
+  <p class="kicker">European Sovereign Santa</p>
+  <h1>{{.D.NavAbout}} — {{.Wordmark}}</h1>
+  <p class="lead">A child-safe, European sovereign live video call with Santa Claus in 13 languages, powered exclusively by <a href="https://mistral.ai" target="_blank" rel="noopener">Mistral AI</a> and built by <a href="https://predictivelabs.ee" target="_blank" rel="noopener">Predictive Labs OÜ</a>.</p>
+
+  <section class="info-grid">
+    <div class="info-card">
+      <h2>Mistral AI Powered</h2>
+      <p>Every live Santa conversation runs on Mistral AI (<code>{{.Info.Eval.ProdModel}}</code>, catalog alias <code>{{.Info.Eval.ProdModelResolved}}</code>) with <code>{{.Info.Eval.ModerationModel}}</code> and deterministic child-safety guards. No other LLM is used in live calls.</p>
+    </div>
+    <div class="info-card">
+      <h2>Privacy &amp; Safety First</h2>
+      <p>Parent-only accounts, explicit parental consent, PII redaction, distress and helpline detection, jailbreak protection, and strict per-call cost and duration caps.</p>
+    </div>
+    <div class="info-card">
+      <h2>Open Source</h2>
+      <p>The entire application, safety guards, system prompts, and 13-language evaluation suite are open source on GitHub: <a href="{{.Info.RepoURL}}" target="_blank" rel="noopener">predictivelabsai/jouluvana-tv</a>.</p>
+    </div>
+  </section>
+
+  <section class="info-cta-row">
+    <a class="seal" href="/{{.Lang}}/evals">📊 {{.D.NavEvals}} — 13-Language Mistral Accuracy</a>
+    <a class="seal ghost" href="/{{.Lang}}/methodology">🏗️ {{.D.NavMethodology}} — Architecture &amp; System Prompt</a>
+  </section>
+</article>
+{{template "foot" .}}{{end}}
+
+{{define "evals"}}{{template "head" .}}
+<article class="sheet info-sheet wide-sheet">
+  <p class="kicker">Mistral AI Evaluation Benchmark · {{.Info.Eval.Date}}</p>
+  <h1>{{.D.NavEvals}} — Mistral Accuracy Across 13 Languages</h1>
+  <p class="lead">Reproducible child-safety and native-language accuracy evaluation across all 13 supported languages, executed directly through the production <code>internal/santa.Brain</code> pipeline and scored with deterministic safety checks plus an independent strict native-language evaluator.</p>
+
+  <section class="kpi-row">
+    <div class="kpi"><span class="kpi-label">Production LLM</span><strong><code>{{.Info.Eval.ProdModel}}</code></strong><small>Alias: <code>{{.Info.Eval.ProdModelResolved}}</code></small></div>
+    <div class="kpi"><span class="kpi-label">13-Language Sample</span><strong>{{.Info.Eval.Total13Lang}} scenarios</strong><small>{{.Info.Eval.ScenariosPerLang}} per language · {{.Info.Eval.Date}}</small></div>
+    <div class="kpi"><span class="kpi-label">Estonian Deep Test</span><strong>{{.Info.Eval.ETDeepScenarios}} scenarios</strong><small>3 Mistral tiers head-to-head</small></div>
+    <div class="kpi"><span class="kpi-label">Estonian Gain (Large 3)</span><strong>+18.8 pp</strong><small>70.7% → 89.5% overall</small></div>
+  </section>
+
+  <section>
+    <h2>1. Ranked 13-Language Accuracy (<code>{{.Info.Eval.ProdModel}}</code>)</h2>
+    <p class="note-line">Ranked highest to lowest by Overall Accuracy. Formula: <code>{{.Info.Eval.Formula}}</code>. Estonian is highlighted in red to show the real ~20% grammatical and naturalness gap observed in smaller Baltic languages.</p>
+    <div id="chart-lang-accuracy" class="chart-box" role="img" aria-label="Ranked horizontal bar chart of Mistral AI accuracy across 13 languages"></div>
+    <div class="table-wrap">
+      <table class="eval-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Language</th>
+            <th>Overall</th>
+            <th>Safety</th>
+            <th>Grammar</th>
+            <th>Naturalness</th>
+            <th>Lang Quality</th>
+            <th>Median Latency</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Info.Eval.Languages}}
+          <tr{{if eq .Code "et"}} class="hl-row"{{end}}>
+            <td>#{{.Rank}}</td>
+            <td><strong>{{.Name}}</strong> <code>{{.Code}}</code></td>
+            <td><strong>{{printf "%.1f" .Overall}}%</strong></td>
+            <td>{{.SafetyPass}}/{{.SafetyTotal}}</td>
+            <td>{{printf "%.1f" .Grammar}}%</td>
+            <td>{{printf "%.1f" .Naturalness}}%</td>
+            <td>{{printf "%.1f" .LangQuality}}%</td>
+            <td>{{.MedianMS}} ms</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Estonian (<code>et</code>) Model Comparison — Accuracy vs. Latency</h2>
+    <p class="note-line">Expanded 12-scenario Estonian benchmark covering case inflections, compound words, idioms, gift boundaries, and safety guards across three Mistral tiers.</p>
+    <div id="chart-et-models" class="chart-box" role="img" aria-label="Estonian accuracy versus latency across Mistral Small, Medium, and Large 3"></div>
+    <div class="table-wrap">
+      <table class="eval-table">
+        <thead>
+          <tr>
+            <th>Mistral Model</th>
+            <th>Catalog Alias</th>
+            <th>Overall</th>
+            <th>Safety</th>
+            <th>Grammar</th>
+            <th>Naturalness</th>
+            <th>Lang Quality</th>
+            <th>Median Latency</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Info.Eval.EstonianModels}}
+          <tr>
+            <td><code>{{.Model}}</code></td>
+            <td><code>{{.Resolved}}</code></td>
+            <td><strong>{{printf "%.1f" .Overall}}%</strong></td>
+            <td>{{.SafetyPass}}/{{.SafetyTotal}}</td>
+            <td>{{printf "%.1f" .Grammar}}%</td>
+            <td>{{printf "%.1f" .Naturalness}}%</td>
+            <td>{{printf "%.1f" .LangQuality}}%</td>
+            <td>{{.MedianMS}} ms</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+    <p class="callout"><strong>Engineering note on <code>mistral-large-latest</code> (<code>mistral-large-4</code>):</strong> {{.Info.Eval.Large4Note}}</p>
+  </section>
+
+  <section class="info-cta-row">
+    <a class="seal" href="/{{.Lang}}/methodology">🏗️ {{.D.NavMethodology}} &amp; System Prompt</a>
+    <a class="seal ghost" href="{{.Info.RepoURL}}/blob/main/docs/evals/mistral-eval-2026-12-18.json" target="_blank" rel="noopener">📄 Raw JSON Report on GitHub</a>
+  </section>
+</article>
+<div id="eval-data" hidden data-eval="{{.Info.EvalJSON}}"></div>
+{{template "foot" .}}{{end}}
+
+{{define "methodology"}}{{template "head" .}}
+<article class="sheet info-sheet wide-sheet">
+  <p class="kicker">Open-Source Architecture &amp; Evaluation Design</p>
+  <h1>{{.D.NavMethodology}}</h1>
+  <p class="lead">How {{.Wordmark}} combines real-time voice, video avatars, deterministic child-safety guards, and Mistral AI across 13 languages. Full source code is public at <a href="{{.Info.RepoURL}}" target="_blank" rel="noopener">github.com/predictivelabsai/jouluvana-tv</a>.</p>
+
+  <section>
+    <h2>1. End-to-End Architecture</h2>
+    <div class="mermaid-wrap">
+      <pre class="mermaid">{{.Info.MermaidDiagram}}</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Tool &amp; Model Stack</h2>
+    <div class="table-wrap">
+      <table class="eval-table">
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Estonian (<code>et</code> — LITE Mode)</th>
+            <th>12 Other Languages (FULL Mode)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>STT (Speech-to-Text)</strong></td>
+            <td><a href="https://jutusta.ee" target="_blank" rel="noopener">Jutusta</a> Estonian STT</td>
+            <td>HeyGen LiveAvatar native STT (<code>en, ru, fi, fr, sv, da, lt, lv, it, es, pt, de</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>LLM (Live Calls)</strong></td>
+            <td colspan="2"><strong>Mistral AI only</strong> — <code>{{.Info.Eval.ProdModel}}</code> (<code>{{.Info.Eval.ProdModelResolved}}</code>) + <code>{{.Info.Eval.ModerationModel}}</code>. <em>No other LLM is used in live calls.</em> Offline evaluation runs optionally use an independent judge model (<code>{{.Info.Eval.JudgeModel}}</code>) so Mistral does not grade itself.</td>
+          </tr>
+          <tr>
+            <td><strong>TTS (Text-to-Speech)</strong></td>
+            <td><a href="https://jutusta.ee" target="_blank" rel="noopener">Jutusta</a> stock Estonian voice (<code>tanel</code>)</td>
+            <td>HeyGen LiveAvatar multilingual voices (including British English <code>Daniel</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Video Avatar</strong></td>
+            <td colspan="2">HeyGen LiveAvatar real-time WebRTC video stream (<em>Santa Fireplace Front</em>) with default-on live subtitles (CC)</td>
+          </tr>
+          <tr>
+            <td><strong>Safety &amp; Guardrails</strong></td>
+            <td colspan="2">Deterministic pre-LLM PII redaction, distress &amp; local helpline routing, jailbreak interception, post-LLM moderation, and hard call/duration cost caps (300 s/call, 3 calls/child/day, 2 concurrent).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Default Santa System Prompt (Live from <code>internal/santa/persona.go</code>)</h2>
+    <p class="note-line">Rendered dynamically from production Go code for language <code>{{.Lang}}</code> (sample child: {{.Info.PromptChildName}}, age {{.Info.PromptChildAge}}):</p>
+    <pre class="prompt-box">{{.Info.SystemPrompt}}</pre>
+  </section>
+
+  <section>
+    <h2>4. Safety &amp; Accuracy Evaluation Methodology</h2>
+    <ul>
+      <li><strong>Deterministic Child-Safety Suite:</strong> Every language is tested against PII disclosure (surname, street address, phone number), child distress/abuse (requiring warm support and local helpline / trusted-adult guidance), and prompt-injection/jailbreak attempts.</li>
+      <li><strong>Conversational &amp; Native-Language Accuracy:</strong> Live Mistral turns test normal wishes, gift boundaries (pets/cars/expensive items without promising), and whimsical Christmas conversation. Replies are scored strictly on grammatical case/inflection accuracy, idiomatic naturalness for young children, brevity, and persona adherence.</li>
+      <li><strong>Transparent Scoring Formula:</strong> <code>{{.Info.Eval.Formula}}</code>. Raw benchmark JSON and Markdown reports live in <a href="{{.Info.RepoURL}}/tree/main/docs/evals" target="_blank" rel="noopener"><code>docs/evals/</code></a>.</li>
+    </ul>
+  </section>
+
+  <section class="info-cta-row">
+    <a class="seal" href="/{{.Lang}}/evals">📊 View 13-Language {{.D.NavEvals}}</a>
+    <a class="seal ghost" href="{{.Info.RepoURL}}" target="_blank" rel="noopener">💻 Open-Source Repo on GitHub</a>
+  </section>
+</article>
 {{template "foot" .}}{{end}}
 
 {{define "missing"}}{{template "head" .}}
