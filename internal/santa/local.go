@@ -38,7 +38,7 @@ func Local(profile, lang, name string, age int, history []Line, user string) str
 }
 
 func asksForHome(low string) bool {
-	keys := []string{"kus sa elad", "kus sa elad?", "where do you live", "where are you", "korvatunturi", "корватунтури", "где ты жив", "где живёшь", "где ты живешь", "missä asut", "missä sinä asut", "où habites", "où tu habites", "où vis-tu", "var bor du", "hvor bor du", "kur gyveni", "kur tu gyveni", "kur tu dzīvo", "kur dzīvo"}
+	keys := []string{"kus sa elad", "kus sa elad?", "where do you live", "where are you", "korvatunturi", "корватунтури", "где ты жив", "где живёшь", "где ты живешь", "missä asut", "missä sinä asut", "où habites", "où tu habites", "où vis-tu", "var bor du", "hvor bor du", "kur gyveni", "kur tu gyveni", "kur tu dzīvo", "kur dzīvo", "dove abiti", "dove vivi", "dónde vives", "donde vives", "onde moras", "onde você mora", "onde voce mora", "wo wohnst du", "wo lebst du"}
 	for _, k := range keys {
 		if strings.Contains(low, k) {
 			return true
@@ -48,7 +48,7 @@ func asksForHome(low string) bool {
 }
 
 func aboutReindeer(low string) bool {
-	for _, k := range []string{"põhjapõder", "põhjapõtra", "reindeer", "rudolf", "rudolph", "олен", "poro", "renne", "renar", "rensdyr", "šiaur", "ziemeļbried", "briedis", "briež"} {
+	for _, k := range []string{"põhjapõder", "põhjapõtra", "reindeer", "rudolf", "rudolph", "олен", "poro", "renne", "renar", "rensdyr", "šiaur", "ziemeļbried", "briedis", "briež", "renna", "renne", "reno", "renos", "rener", "rentier"} {
 		if strings.Contains(low, k) {
 			return true
 		}
@@ -57,7 +57,7 @@ func aboutReindeer(low string) bool {
 }
 
 func aboutElves(low string) bool {
-	for _, k := range []string{"päkapikk", "elf", "эльф", "гном", "tonttu", "tontu", "lutin", "tomte", "nisse", "nykštuk", "rūķ"} {
+	for _, k := range []string{"päkapikk", "elf", "эльф", "гном", "tonttu", "tontu", "lutin", "tomte", "nisse", "nykštuk", "rūķ", "elfo", "elfi", "duende", "wichtel"} {
 		if strings.Contains(low, k) {
 			return true
 		}

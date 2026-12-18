@@ -1,0 +1,387 @@
+{
+ "MetaDescription": "Una breve chiamata dal vivo con Babbo Natale. Il genitore ha l'account, e anche la lista dei desideri.",
+ "Menu": "Menu",
+ "Skip": "Salta al contenuto",
+ "NavHome": "Inizio",
+ "NavStory": "La storia di Babbo Natale",
+ "NavPlace": "Dove vive",
+ "NavHelpers": "Folletti e renne",
+ "NavLetter": "Una lettera",
+ "NavTraditions": "Tradizioni",
+ "NavFAQ": "Domande frequenti",
+ "NavPrivacy": "Privacy",
+ "NavAccount": "Account genitore",
+ "FooterPowered": "Realizzato con Mistral AI – al servizio del Babbo Natale sovrano europeo",
+ "FooterVoice": "Voce: Jutusta",
+ "HeroKicker": "Per i genitori",
+ "HeroTitle": "Parla con Babbo Natale",
+ "HeroLead": "Una breve chiamata dal vivo per un bambino. Un genitore apre l'account, dà il consenso e legge i desideri dopo. Il bambino non vede mai un prezzo.",
+ "HeroPrimary": "Account genitore",
+ "HeroSecondary": "La storia",
+ "StepsTitle": "Come funziona",
+ "Steps": [
+  {
+   "Title": "Il genitore",
+   "Text": "Apre un account con la propria email. Il bambino non si registra."
+  },
+  {
+   "Title": "Un profilo",
+   "Text": "Nome, età e lingua. Il genitore dà il consenso prima della chiamata."
+  },
+  {
+   "Title": "Una breve chiamata",
+   "Text": "Qualche minuto con Babbo Natale. Il genitore conserva il testo. L'audio non viene conservato."
+  }
+ ],
+ "Trust": [
+  {
+   "Title": "Nessun file audio",
+   "Text": "Il suono grezzo non viene scritto su disco. Il genitore conserva la trascrizione."
+  },
+  {
+   "Title": "Breve",
+   "Text": "La chiamata finisce da sola. I minuti video costano, quindi c'è un limite."
+  },
+  {
+   "Title": "Desideri per gli adulti",
+   "Text": "Solo il genitore vede la lista e le idee regalo. Il bambino non vede i link."
+  }
+ ],
+ "Pages": {
+  "helpers": {
+   "Kicker": "Aiutanti",
+   "Title": "Folletti e renne",
+   "Lead": "Folletti in laboratorio, nove renne davanti alla slitta.",
+   "Sections": [
+    {
+     "Heading": "Folletti",
+     "Paragraphs": [
+      "Leggono le lettere, aggiustano i giocattoli e fanno i biscotti. Non sono lì per spaventare nessuno."
+     ],
+     "Bullets": [
+      "Lettere",
+      "Giocattoli",
+      "Biscotti"
+     ]
+    },
+    {
+     "Heading": "Renne",
+     "Paragraphs": [
+      "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen, e Rudolph con il naso rosso."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "korvatunturi": {
+   "Kicker": "Casa",
+   "Title": "Dove vive Babbo Natale",
+   "Lead": "Vive nel nord lontano, in un laboratorio caldo.",
+   "Sections": [
+    {
+     "Heading": "Due storie antiche",
+     "Paragraphs": [
+      "Una storia chiama la casa il Polo Nord. Un'altra, del nord, la chiama Korvatunturi, la montagna da cui si sentono i desideri. Per un bambino vanno bene entrambe: neve, un laboratorio e le renne. Non chiediamo una città."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Lettere",
+     "Paragraphs": [
+      "La vostra posta sa dove vengono portate le lettere per Babbo Natale. Su questo sito la lettera resta con il genitore, senza via e senza numero di telefono."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "privacy": {
+   "Kicker": "Dati",
+   "Title": "Privacy",
+   "Lead": "L'account è del genitore. Non chiediamo in quale paese vivete.",
+   "Sections": [
+    {
+     "Heading": "Chi è il responsabile",
+     "Paragraphs": [
+      "Il titolare del trattamento è Predictive Labs OÜ, Estonia. Potete scrivere all'indirizzo in fondo a questa pagina."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Cosa conserviamo",
+     "Paragraphs": [
+      "L'email del genitore, il nome del bambino, l'età, la lingua, la trascrizione, i desideri, le idee regalo e le lettere. L'audio grezzo non viene scritto su disco e non viene conservato da noi nel browser."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Perché",
+     "Paragraphs": [
+      "Per fare la chiamata che il genitore ha richiesto, e per mostrargli il testo e i desideri. La base è il contratto e il consenso del genitore. Una chiamata non inizia senza quel consenso."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Chi altro",
+     "Paragraphs": [
+      "Mistral AI scrive le risposte e può controllare il testo per la sicurezza. Jutusta dà la voce in estone e inglese. LiveAvatar mostra il viso. Non gli vengono inviati cognome, indirizzo o numero di telefono: chiediamo che non vengano richiesti, e tagliamo i numeri dal testo."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Quanto a lungo, e i vostri diritti",
+     "Paragraphs": [
+      "I dati restano finché il genitore non li elimina. La scrivania ha pulsanti per eliminare e per scaricare. Potete chiedere accesso, rettifica e cancellazione. Un reclamo può andare all'Ispettorato estone per la protezione dei dati."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "story": {
+   "Kicker": "Storia",
+   "Title": "Chi è Babbo Natale",
+   "Lead": "Babbo Natale è il visitatore caloroso che i bambini aspettano a Natale, la vigilia o la mattina di Natale.",
+   "Sections": [
+    {
+     "Heading": "Il nome",
+     "Paragraphs": [
+      "È Babbo Natale e Father Christmas. Nella chiamata è Babbo Natale. Non chiede in quale paese vivete, e non fa lezioni sulle usanze di un posto."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "Cos'è la chiamata",
+     "Paragraphs": [
+      "Un bambino parla con lui per qualche minuto. Babbo Natale chiede come sta e cosa desidera. Non chiede un indirizzo, una scuola o un numero di telefono. Non promette un regalo particolare. Sono i grandi a decidere."
+     ],
+     "Bullets": null
+    }
+   ]
+  },
+  "traditions": {
+   "Kicker": "A casa",
+   "Title": "Tradizioni di Natale",
+   "Lead": "Le famiglie festeggiano il Natale in modi diversi. Entrambi sono normali.",
+   "Sections": [
+    {
+     "Heading": "Quando",
+     "Paragraphs": [
+      "Alcune famiglie si riuniscono la vigilia di Natale, altre la mattina di Natale. Per molti l'Avvento inizia quattro domeniche prima, con una candela o un calendario."
+     ],
+     "Bullets": null
+    },
+    {
+     "Heading": "La stanza e la tavola",
+     "Paragraphs": [
+      "Un albero o un ramo, canzoni, e il cibo che la vostra famiglia già cucina. Non scegliamo un piatto giusto, e non nominiamo prezzi."
+     ],
+     "Bullets": [
+      "Un albero e un po' di luce",
+      "Il cibo che cucina la vostra famiglia",
+      "I regali quando li fa di solito la vostra famiglia"
+     ]
+    }
+   ]
+  }
+ },
+ "FAQTitle": "Domande che fanno i genitori",
+ "FAQLead": "Brevi e chiare.",
+ "FAQ": [
+  {
+   "Q": "Chi è il cliente?",
+   "A": "Il genitore. Il bambino non ha un account."
+  },
+  {
+   "Q": "La chiamata viene registrata?",
+   "A": "Il suono non viene conservato. Il genitore può leggere la trascrizione e può eliminarla."
+  },
+  {
+   "Q": "Quanto dura una chiamata?",
+   "A": "Cinque minuti di default, e mai oltre il limite giornaliero."
+  },
+  {
+   "Q": "Quali lingue parla?",
+   "A": "Estone, inglese, finlandese, svedese, danese, francese, lituano, lettone, italiano, spagnolo, portoghese, tedesco e russo. Jutusta dà la voce in estone e inglese, le altre lingue usano la voce propria di LiveAvatar."
+  },
+  {
+   "Q": "È il vero Babbo Natale?",
+   "A": "Per il bambino è una visita. Per il genitore lo diciamo chiaramente: il viso è un avatar, le battute vengono da Mistral AI, la voce in estone e inglese è Jutusta, e l'immagine è LiveAvatar."
+  },
+  {
+   "Q": "Chiederà il nostro indirizzo?",
+   "A": "No. Non si deve chiedere cognome, indirizzo, telefono o scuola. Tagliamo i numeri di telefono dal testo."
+  },
+  {
+   "Q": "Quanto costa?",
+   "A": "Questa versione è la scrivania e una chiamata demo. Dopo un genitore può pagare per una chiamata o una stagione per tutta la famiglia. Non c'è un prezzo nella conversazione, e non lo fissiamo in sterline o dollari."
+  },
+  {
+   "Q": "Come elimino i dati?",
+   "A": "Un pulsante sulla scrivania rimuove i bambini, i testi, i desideri e l'account."
+  }
+ ],
+ "LetterTitle": "Una lettera per Babbo Natale",
+ "LetterLead": "Scrivila su carta, o tienila qui. Non chiediamo un indirizzo di casa.",
+ "LetterBody": [
+  "Alcune famiglie festeggiano il Natale la vigilia, altre la mattina di Natale. La lettera può stare vicino al camino, su una finestra, o con un genitore.",
+  "In molti posti la posta porta le lettere a Babbo Natale e a volte risponde. La vostra posta sa dove vanno quelle lettere. Non raccogliamo quell'indirizzo.",
+  "Su questo sito la lettera resta nell'account del genitore. Non c'è un campo per la via o un numero di telefono."
+ ],
+ "LetterLabel": "La lettera",
+ "LetterSend": "Salva la lettera per il genitore",
+ "LetterLogin": "Accedi come genitore per conservare la lettera.",
+ "LetterSaved": "La lettera è salvata nell'account del genitore.",
+ "LetterPick": "Per chi è la lettera",
+ "LoginTitle": "Accesso genitore",
+ "LoginLead": "Un bambino non ha un account proprio.",
+ "RegisterTitle": "Account genitore",
+ "RegisterLead": "Email e password. Un link monouso funziona una volta configurata l'email.",
+ "Email": "Email",
+ "Password": "Password",
+ "Password2": "Ripeti la password",
+ "SubmitLogin": "Accedi",
+ "SubmitRegister": "Crea account",
+ "HaveAccount": "Ho già un account",
+ "NeedAccount": "Mi serve un account",
+ "MagicTitle": "Un link per accedere",
+ "MagicLead": "Un link, venti minuti.",
+ "MagicSend": "Inviami un link via email",
+ "MagicSent": "Se l'email è configurata, il link è in arrivo.",
+ "NoSMTP": "L'email non è configurata. Usa una password.",
+ "Logout": "Esci",
+ "DashTitle": "Scrivania del genitore",
+ "DashLead": "Profili, trascrizioni e desideri. Non conserviamo l'audio.",
+ "AddChild": "Aggiungi un bambino",
+ "Name": "Nome",
+ "Age": "Età",
+ "LanguageWord": "Lingua",
+ "ConsentText": "Sono il genitore e permetto questa chiamata. Il suono non viene conservato. Il testo resta a me, e posso eliminarlo.",
+ "ConsentSave": "Do il consenso",
+ "Start": "Inizia la chiamata",
+ "NoConsent": "Prima serve il consenso.",
+ "Wishes": "Desideri",
+ "Gifts": "Idee regalo",
+ "Calls": "Chiamate",
+ "Open": "Apri",
+ "DeleteChild": "Rimuovi bambino",
+ "DeleteAll": "Elimina tutti i miei dati",
+ "DeleteConfirm": "Capisco che non si può annullare",
+ "Export": "Scarica i miei dati",
+ "CallTitle": "Una chiamata con Babbo Natale",
+ "CallLead": "A turno. Non chiede un indirizzo, una scuola o un cognome.",
+ "Say": "Di'",
+ "Placeholder": "Scrivi qui se il microfono è silenzioso",
+ "End": "Fine chiamata",
+ "You": "Bambino",
+ "SantaName": "Babbo Natale",
+ "ParentNote": "Un genitore resta con la chiamata. La conversazione è per il bambino. La lista dei desideri è per l'adulto.",
+ "TranscriptTitle": "Trascrizione",
+ "ContactLabel": "Contatto",
+ "SandboxNote": "Sandbox di LiveAvatar: il viso sullo schermo è l'avatar di test. Disattiva la sandbox per il Babbo Natale normale.",
+ "LiveConnect": "Collega video e microfono di Babbo Natale",
+ "LiveBusy": "Connessione con Babbo Natale…",
+ "LiveOn": "Babbo Natale è in linea. Vai avanti e parla.",
+ "LiveFail": "Il video non si è connesso. Puoi scrivere qui sotto.",
+ "LiveMicFail": "Microfono non disponibile. Puoi scrivere qui sotto.",
+ "HeroAlt": "Babbo Natale vicino al camino",
+ "CallSanta": "Chiama Babbo Natale!",
+ "Calling": "Chiamata in corso…",
+ "PickWho": "Chi chiama?",
+ "Hangup": "Ciao ciao!",
+ "MuteLabel": "Silenzio",
+ "TalkLabel": "Parla",
+ "ParentArea": "Genitori",
+ "TypeLabel": "Scrivi",
+ "CCLabel": "Sottotitoli",
+ "HoHoHo": "Oh oh oh!",
+ "Saved": "Salvato",
+ "Deleted": "Eliminato",
+ "Notices": {
+  "full": "Il russo usa la modalità full di LiveAvatar, perché Jutusta non parla russo.",
+  "full_en": "L'inglese usa la modalità full di LiveAvatar perché manca la chiave Jutusta.",
+  "lite": "Avatar dal vivo. Le voci in estone e inglese vengono da Jutusta.",
+  "mock_et_needs_jutusta": "Il video in estone ha bisogno della voce Jutusta. Babbo Natale risponde in testo per ora.",
+  "mock_live_failed": "Il servizio video non ha risposto. La chiamata continua in testo, e la trascrizione viene comunque conservata.",
+  "mock_needs_public": "Il video in questa lingua ha bisogno di un indirizzo sito pubblico così LiveAvatar può chiedere la risposta a Mistral. Questa chiamata è in testo per ora.",
+  "mock_no_avatar": "Demo: nessuna chiave LiveAvatar, quindi Babbo Natale risponde in testo su questa pagina."
+ },
+ "P": {
+  "Area": "Genitori e tutori",
+  "AreaShort": "Genitori",
+  "GateLead": "Qui i genitori aggiungono i bambini, leggono le chat con Babbo Natale e vedono le liste dei desideri con le idee regalo.",
+  "KidsNote": "I bambini non fanno mai l'accesso. Chiamano solo Babbo Natale. Questa parte è solo per i grandi.",
+  "GateSignIn": "Accedi",
+  "GateCreate": "Crea un account",
+  "GoogleBtn": "Continua con Google",
+  "Or": "oppure",
+  "UnlockTitle": "Solo per i grandi",
+  "UnlockLead": "Conferma che sei tu. Inserisci la password per aprire l'area genitori. Si chiude da sola dopo 30 minuti di silenzio.",
+  "UnlockBtn": "Apri",
+  "ErrUnlock": "Quella password non corrisponde.",
+  "BackToSanta": "Torna a Babbo Natale",
+  "TabKids": "Bambini",
+  "TabCalls": "Chiamate",
+  "TabGifts": "Desideri e regali",
+  "TabSettings": "Impostazioni",
+  "Hello": "Ciao",
+  "StatKids": "Bambini",
+  "StatCalls": "Chiamate",
+  "StatWishes": "Desideri",
+  "StatMinutes": "Minuti con Babbo Natale",
+  "ChildrenTitle": "Bambini",
+  "ConsentOK": "Consenso dato",
+  "ConsentNo": "Serve il consenso",
+  "LastCall": "Ultima chiamata",
+  "NeverCalled": "Nessuna chiamata ancora",
+  "EditBtn": "Modifica",
+  "AddFirst": "Aggiungi il tuo primo bambino e Babbo Natale aspetterà la chiamata.",
+  "CallsTitle": "Storico chiamate",
+  "CallsLead": "Ogni chat con Babbo Natale si può leggere qui. La vedi solo tu.",
+  "NoCalls": "Nessuna chiamata ancora. Quando un bambino chiama Babbo Natale, la chat appare qui.",
+  "ReadTranscript": "Leggi la chat",
+  "NoLines": "Nessuna battuta registrata in questa chiamata.",
+  "GiftsTitle": "Desideri e idee regalo",
+  "GiftsLead": "Cosa ha detto ogni bambino a Babbo Natale, e cosa potresti prendere. I bambini non vedono mai questo.",
+  "NoWishes": "Nessun desiderio ancora. Appaiono dopo una chat con Babbo Natale.",
+  "BuyBtn": "Compra",
+  "LettersTitle": "Lettere per Babbo Natale",
+  "GiftNote": "I link aprono una ricerca nel negozio. Scegli tu cosa comprare.",
+  "NoLetters": "Nessuna lettera ancora.",
+  "NoGifts": "Nessuna idea ancora.",
+  "SettingsTitle": "Impostazioni",
+  "SignInMethods": "Modi per accedere",
+  "PasswordSet": "La password è impostata",
+  "PasswordNone": "Nessuna password, accedi con Google",
+  "Connected": "Google è collegato",
+  "ConnectGoogle": "Collega Google",
+  "NotConnected": "Google non è collegato",
+  "DataTitle": "I tuoi dati",
+  "LockBtn": "Blocca l'area genitori",
+  "LockNote": "Si blocca anche da sola dopo 30 minuti, e ogni volta che un bambino apre Babbo Natale.",
+  "EditChild": "Profilo del bambino",
+  "SaveBtn": "Salva",
+  "Back": "← Bambini",
+  "BackCalls": "← Chiamate",
+  "GoogleFail": "L'accesso con Google non ha funzionato. Riprova.",
+  "GoogleExists": "C'è già un account con password per questa email. Accedi con la password, poi collega Google nelle Impostazioni.",
+  "GoogleTaken": "Quell'account Google è già collegato a un altro profilo.",
+  "GoogleSoon": "L'accesso con Google arriva presto.",
+  "ChildCalls": "Le chiamate di questo bambino",
+  "SignedInAs": "Accesso come",
+  "DangerTitle": "Cancellazione",
+  "Sister": "Canale gemello: Tehisaru.tv – TV estone di notizie sull'IA (beta)"
+ },
+ "ErrEmail": "Inserisci un indirizzo email valido.",
+ "ErrPassword": "Usa almeno 8 caratteri.",
+ "ErrMatch": "Le password non corrispondono.",
+ "ErrLogin": "Email o password non corrispondono.",
+ "ErrName": "Solo un nome, senza numeri.",
+ "ErrAge": "L'età deve essere tra 1 e 120.",
+ "ErrLimitChild": "Babbo Natale ha già chiacchierato tanto oggi 🎅 Riprova domani!",
+ "ErrLimitDay": "Babbo Natale riposa oggi 😴 Riprova domani!",
+ "ErrLimitNow": "La linea di Babbo Natale è occupata ora 📞 Riprova tra qualche minuto!",
+ "ErrConsent": "Prima serve il consenso di un genitore.",
+ "ErrGeneric": "Non ha funzionato. Riprova.",
+ "CallTrouble": "Babbo Natale non ha potuto rispondere ora 😴 Riprova tra un minuto.",
+ "CallOK": "OK",
+ "MicAsk": "Premi “Consenti” nel browser così Babbo Natale può sentirti 🎤"
+}
