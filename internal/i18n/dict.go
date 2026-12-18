@@ -13,6 +13,9 @@ type Dict struct {
 	NavLetter       string
 	NavTraditions   string
 	NavFAQ          string
+	NavAbout        string
+	NavEvals        string
+	NavMethodology  string
 	NavPrivacy      string
 	NavAccount      string
 	FooterPowered   string

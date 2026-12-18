@@ -1,388 +1,391 @@
 {
- "MetaDescription": "En kort live-samtale med Julemanden. Forælderen har kontoen, og ønskelisten også.",
- "Menu": "Menu",
- "Skip": "Gå til indhold",
- "NavHome": "Forside",
- "NavStory": "Julemandens historie",
- "NavPlace": "Hvor han bor",
- "NavHelpers": "Nisser og rensdyr",
- "NavLetter": "Et brev",
- "NavTraditions": "Traditioner",
- "NavFAQ": "FAQ",
- "NavPrivacy": "Privatliv",
- "NavAccount": "Forældrekonto",
- "FooterPowered": "Drevet af Mistral AI – kraften bag den europæiske suveræne julemand",
- "FooterVoice": "Stemme: Jutusta",
- "HeroKicker": "Til forældre",
- "HeroTitle": "Tal med Julemanden",
- "HeroLead": "En kort live-samtale til et barn. En forælder opretter kontoen, giver samtykke og læser ønskerne bagefter. Barnet ser aldrig en pris.",
- "HeroPrimary": "Forældrekonto",
- "HeroSecondary": "Historien",
- "StepsTitle": "Sådan virker det",
- "Steps": [
-  {
-   "Title": "Forælderen",
-   "Text": "Opretter en konto med sin egen e-mail. Barnet registrerer sig ikke."
-  },
-  {
-   "Title": "En profil",
-   "Text": "Fornavn, alder og sprog. Forælderen giver samtykke før samtalen."
-  },
-  {
-   "Title": "En kort samtale",
-   "Text": "Et par minutter med Julemanden. Forælderen beholder teksten. Lyden gemmes ikke."
-  }
- ],
- "Trust": [
-  {
-   "Title": "Ingen lydfil",
-   "Text": "Rå lyd skrives ikke til disk. Forælderen beholder transskriptionen."
-  },
-  {
-   "Title": "Holdt kort",
-   "Text": "Samtalen slutter af sig selv. Videominutter koster penge, så der er et loft."
-  },
-  {
-   "Title": "Ønsker til voksne",
-   "Text": "Kun forælderen ser listen og gaveidéerne. Barnet ser ikke linkene."
-  }
- ],
- "Pages": {
-  "helpers": {
-   "Kicker": "Hjælpere",
-   "Title": "Nisser og rensdyr",
-   "Lead": "Nisser på værkstedet, ni rensdyr foran slæden.",
-   "Sections": [
+  "MetaDescription": "En kort live-samtale med Julemanden. Forælderen har kontoen, og ønskelisten også.",
+  "Menu": "Menu",
+  "Skip": "Gå til indhold",
+  "NavHome": "Forside",
+  "NavStory": "Julemandens historie",
+  "NavPlace": "Hvor han bor",
+  "NavHelpers": "Nisser og rensdyr",
+  "NavLetter": "Et brev",
+  "NavTraditions": "Traditioner",
+  "NavFAQ": "FAQ",
+  "NavPrivacy": "Privatliv",
+  "NavAccount": "Forældrekonto",
+  "FooterPowered": "Drevet af Mistral AI – kraften bag den europæiske suveræne julemand",
+  "FooterVoice": "Stemme: Jutusta",
+  "HeroKicker": "Til forældre",
+  "HeroTitle": "Tal med Julemanden",
+  "HeroLead": "En kort live-samtale til et barn. En forælder opretter kontoen, giver samtykke og læser ønskerne bagefter. Barnet ser aldrig en pris.",
+  "HeroPrimary": "Forældrekonto",
+  "HeroSecondary": "Historien",
+  "StepsTitle": "Sådan virker det",
+  "Steps": [
     {
-     "Heading": "Nisser",
-     "Paragraphs": [
-      "De læser breve, reparerer legetøj og bager småkager. De er ikke der for at skræmme nogen."
-     ],
-     "Bullets": [
-      "Breve",
-      "Legetøj",
-      "Småkager"
-     ]
+      "Title": "Forælderen",
+      "Text": "Opretter en konto med sin egen e-mail. Barnet registrerer sig ikke."
     },
     {
-     "Heading": "Rensdyr",
-     "Paragraphs": [
-      "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen og Rudolph med den røde næse."
-     ],
-     "Bullets": null
+      "Title": "En profil",
+      "Text": "Fornavn, alder og sprog. Forælderen giver samtykke før samtalen."
+    },
+    {
+      "Title": "En kort samtale",
+      "Text": "Et par minutter med Julemanden. Forælderen beholder teksten. Lyden gemmes ikke."
     }
-   ]
-  },
-  "korvatunturi": {
-   "Kicker": "Hjem",
-   "Title": "Hvor Julemanden bor",
-   "Lead": "Han bor langt mod nord, i et varmt værksted.",
-   "Sections": [
+  ],
+  "Trust": [
     {
-     "Heading": "To gamle historier",
-     "Paragraphs": [
-      "Den ene historie kalder hjemmet for Nordpolen. En anden, en nordisk, kalder det Korvatunturi, fjeldet hvorfra ønsker kan høres. Begge dele er nok for et barn: sne, et værksted og rensdyr. Vi spørger ikke efter en by."
-     ],
-     "Bullets": null
+      "Title": "Ingen lydfil",
+      "Text": "Rå lyd skrives ikke til disk. Forælderen beholder transskriptionen."
     },
     {
-     "Heading": "Breve",
-     "Paragraphs": [
-      "Dit eget postvæsen ved, hvor breve til Julemanden bliver taget hen. På denne side bliver brevet hos forælderen, uden gade og uden telefonnummer."
-     ],
-     "Bullets": null
+      "Title": "Holdt kort",
+      "Text": "Samtalen slutter af sig selv. Videominutter koster penge, så der er et loft."
+    },
+    {
+      "Title": "Ønsker til voksne",
+      "Text": "Kun forælderen ser listen og gaveidéerne. Barnet ser ikke linkene."
     }
-   ]
-  },
-  "privacy": {
-   "Kicker": "Data",
-   "Title": "Privatliv",
-   "Lead": "Kontoen tilhører forælderen. Vi spørger ikke, hvilket land du bor i.",
-   "Sections": [
-    {
-     "Heading": "Hvem der er ansvarlig",
-     "Paragraphs": [
-      "Den dataansvarlige er Predictive Labs OÜ, Estland. Du kan skrive til adressen nederst på denne side."
-     ],
-     "Bullets": null
+  ],
+  "Pages": {
+    "helpers": {
+      "Kicker": "Hjælpere",
+      "Title": "Nisser og rensdyr",
+      "Lead": "Nisser på værkstedet, ni rensdyr foran slæden.",
+      "Sections": [
+        {
+          "Heading": "Nisser",
+          "Paragraphs": [
+            "De læser breve, reparerer legetøj og bager småkager. De er ikke der for at skræmme nogen."
+          ],
+          "Bullets": [
+            "Breve",
+            "Legetøj",
+            "Småkager"
+          ]
+        },
+        {
+          "Heading": "Rensdyr",
+          "Paragraphs": [
+            "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen og Rudolph med den røde næse."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Hvad vi gemmer",
-     "Paragraphs": [
-      "Forælderens e-mail, barnets fornavn, alder, sprog, transskriptionen, ønsker, gaveidéer og breve. Rå lyd skrives ikke til disk og gemmes ikke hos os i browseren."
-     ],
-     "Bullets": null
+    "korvatunturi": {
+      "Kicker": "Hjem",
+      "Title": "Hvor Julemanden bor",
+      "Lead": "Han bor langt mod nord, i et varmt værksted.",
+      "Sections": [
+        {
+          "Heading": "To gamle historier",
+          "Paragraphs": [
+            "Den ene historie kalder hjemmet for Nordpolen. En anden, en nordisk, kalder det Korvatunturi, fjeldet hvorfra ønsker kan høres. Begge dele er nok for et barn: sne, et værksted og rensdyr. Vi spørger ikke efter en by."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Breve",
+          "Paragraphs": [
+            "Dit eget postvæsen ved, hvor breve til Julemanden bliver taget hen. På denne side bliver brevet hos forælderen, uden gade og uden telefonnummer."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Hvorfor",
-     "Paragraphs": [
-      "For at køre den samtale, forælderen bad om, og for at vise dem teksten og ønskerne. Grundlaget er kontrakten og forælderens samtykke. En samtale starter ikke uden det samtykke."
-     ],
-     "Bullets": null
+    "privacy": {
+      "Kicker": "Data",
+      "Title": "Privatliv",
+      "Lead": "Kontoen tilhører forælderen. Vi spørger ikke, hvilket land du bor i.",
+      "Sections": [
+        {
+          "Heading": "Hvem der er ansvarlig",
+          "Paragraphs": [
+            "Den dataansvarlige er Predictive Labs OÜ, Estland. Du kan skrive til adressen nederst på denne side."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Hvad vi gemmer",
+          "Paragraphs": [
+            "Forælderens e-mail, barnets fornavn, alder, sprog, transskriptionen, ønsker, gaveidéer og breve. Rå lyd skrives ikke til disk og gemmes ikke hos os i browseren."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Hvorfor",
+          "Paragraphs": [
+            "For at køre den samtale, forælderen bad om, og for at vise dem teksten og ønskerne. Grundlaget er kontrakten og forælderens samtykke. En samtale starter ikke uden det samtykke."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Hvem ellers",
+          "Paragraphs": [
+            "Mistral AI skriver svarene og kan tjekke teksten for sikkerhed. Jutusta laver den estiske og engelske stemme. LiveAvatar viser ansigtet. De får ikke et efternavn, en adresse eller et telefonnummer: vi beder om, at de ikke bliver bedt om det, og vi klipper numre ud af teksten."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Hvor længe, og dine rettigheder",
+          "Paragraphs": [
+            "Dataene bliver, indtil forælderen sletter dem. Skrivebordet har knapper til at slette og til at downloade. Du kan bede om indsigt, rettelse og sletning. En klage kan gå til den estiske databeskyttelsesmyndighed."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Hvem ellers",
-     "Paragraphs": [
-      "Mistral AI skriver svarene og kan tjekke teksten for sikkerhed. Jutusta laver den estiske og engelske stemme. LiveAvatar viser ansigtet. De får ikke et efternavn, en adresse eller et telefonnummer: vi beder om, at de ikke bliver bedt om det, og vi klipper numre ud af teksten."
-     ],
-     "Bullets": null
+    "story": {
+      "Kicker": "Historie",
+      "Title": "Hvem Julemanden er",
+      "Lead": "Julemanden er den varme gæst, børn venter på ved jul, på juleaften eller juledag morgen.",
+      "Sections": [
+        {
+          "Heading": "Navnet",
+          "Paragraphs": [
+            "Han er Julemanden. I samtalen er han Julemanden. Han spørger ikke, hvilket land du bor i, og han holder ikke foredrag om ét lands skikke."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Hvad samtalen er",
+          "Paragraphs": [
+            "Et barn taler med ham i et par minutter. Julemanden spørger, hvordan de har det, og hvad de ønsker sig. Han spørger ikke efter en adresse, en skole eller et telefonnummer. Han lover ikke en bestemt gave. Det bestemmer de voksne."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Hvor længe, og dine rettigheder",
-     "Paragraphs": [
-      "Dataene bliver, indtil forælderen sletter dem. Skrivebordet har knapper til at slette og til at downloade. Du kan bede om indsigt, rettelse og sletning. En klage kan gå til den estiske databeskyttelsesmyndighed."
-     ],
-     "Bullets": null
+    "traditions": {
+      "Kicker": "Hjemme",
+      "Title": "Juletraditioner",
+      "Lead": "Familier holder jul på forskellige måder. Begge dele er almindelige.",
+      "Sections": [
+        {
+          "Heading": "Hvornår",
+          "Paragraphs": [
+            "Nogle familier samles på juleaften, og nogle juledag morgen. For mange starter advent fire søndage før, med et lys eller en kalender."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Stuen og bordet",
+          "Paragraphs": [
+            "Et træ eller en gren, sange, og den mad din familie allerede laver. Vi udpeger ikke én rigtig ret, og vi nævner ikke priser."
+          ],
+          "Bullets": [
+            "Et træ og lidt lys",
+            "Den mad din familie laver",
+            "Gaver når din familie plejer at give dem"
+          ]
+        }
+      ]
     }
-   ]
   },
-  "story": {
-   "Kicker": "Historie",
-   "Title": "Hvem Julemanden er",
-   "Lead": "Julemanden er den varme gæst, børn venter på ved jul, på juleaften eller juledag morgen.",
-   "Sections": [
+  "FAQTitle": "Spørgsmål forældre stiller",
+  "FAQLead": "Kort og klart.",
+  "FAQ": [
     {
-     "Heading": "Navnet",
-     "Paragraphs": [
-      "Han er Julemanden. I samtalen er han Julemanden. Han spørger ikke, hvilket land du bor i, og han holder ikke foredrag om ét lands skikke."
-     ],
-     "Bullets": null
+      "Q": "Hvem er kunden?",
+      "A": "Forælderen. Barnet har ingen konto."
     },
     {
-     "Heading": "Hvad samtalen er",
-     "Paragraphs": [
-      "Et barn taler med ham i et par minutter. Julemanden spørger, hvordan de har det, og hvad de ønsker sig. Han spørger ikke efter en adresse, en skole eller et telefonnummer. Han lover ikke en bestemt gave. Det bestemmer de voksne."
-     ],
-     "Bullets": null
-    }
-   ]
-  },
-  "traditions": {
-   "Kicker": "Hjemme",
-   "Title": "Juletraditioner",
-   "Lead": "Familier holder jul på forskellige måder. Begge dele er almindelige.",
-   "Sections": [
-    {
-     "Heading": "Hvornår",
-     "Paragraphs": [
-      "Nogle familier samles på juleaften, og nogle juledag morgen. For mange starter advent fire søndage før, med et lys eller en kalender."
-     ],
-     "Bullets": null
+      "Q": "Bliver samtalen optaget?",
+      "A": "Lyden gemmes ikke. Forælderen kan læse transskriptionen og kan slette den."
     },
     {
-     "Heading": "Stuen og bordet",
-     "Paragraphs": [
-      "Et træ eller en gren, sange, og den mad din familie allerede laver. Vi udpeger ikke én rigtig ret, og vi nævner ikke priser."
-     ],
-     "Bullets": [
-      "Et træ og lidt lys",
-      "Den mad din familie laver",
-      "Gaver når din familie plejer at give dem"
-     ]
+      "Q": "Hvor lang er en samtale?",
+      "A": "Fem minutter som standard, og aldrig over det daglige loft."
+    },
+    {
+      "Q": "Hvilke sprog taler han?",
+      "A": "Estisk, russisk, engelsk, finsk, fransk, svensk, dansk, litauisk og lettisk. Jutusta taler estisk og engelsk, de andre sprog bruger LiveAvatars egen stemme."
+    },
+    {
+      "Q": "Er det den rigtige Julemand?",
+      "A": "For barnet er det et besøg. For forælderen siger vi det ligeud: ansigtet er en avatar, replikkerne kommer fra Mistral AI, den estiske og engelske stemme er Jutusta, og billedet er LiveAvatar."
+    },
+    {
+      "Q": "Vil han spørge efter vores adresse?",
+      "A": "Nej. Et efternavn, adresse, telefon eller skole skal ikke spørges om. Vi klipper telefonnumre ud af teksten."
+    },
+    {
+      "Q": "Hvad koster det?",
+      "A": "Denne version er skrivebordet og en demosamtale. Senere kan en forælder betale for én samtale eller en sæson for hele familien. Der er ingen pris i samtalen, og vi sætter ikke én på pund eller dollars."
+    },
+    {
+      "Q": "Hvordan sletter jeg dataene?",
+      "A": "En knap på skrivebordet fjerner børnene, teksterne, ønskerne og kontoen."
     }
-   ]
-  }
- },
- "FAQTitle": "Spørgsmål forældre stiller",
- "FAQLead": "Kort og klart.",
- "FAQ": [
-  {
-   "Q": "Hvem er kunden?",
-   "A": "Forælderen. Barnet har ingen konto."
+  ],
+  "LetterTitle": "Et brev til Julemanden",
+  "LetterLead": "Skriv det på papir, eller behold det her. Vi spørger ikke efter en hjemmeadresse.",
+  "LetterBody": [
+    "Nogle familier holder jul på juleaften, og nogle juledag morgen. Brevet kan ligge ved pejsen, på en vindueskarm, eller hos en forælder.",
+    "Mange steder tager postvæsenet breve til Julemanden og skriver nogle gange tilbage. Dit eget postvæsen ved, hvor de breve bliver taget hen. Vi indsamler ikke den adresse.",
+    "På denne side bliver brevet i forældrekontoen. Der er intet felt til en gade eller et telefonnummer."
+  ],
+  "LetterLabel": "Brevet",
+  "LetterSend": "Gem brevet til forælderen",
+  "LetterLogin": "Log ind som forælder for at gemme brevet.",
+  "LetterSaved": "Brevet er gemt i forældrekontoen.",
+  "LetterPick": "Hvem er brevet til",
+  "LoginTitle": "Forældre-login",
+  "LoginLead": "Et barn har ikke sin egen konto.",
+  "RegisterTitle": "Forældrekonto",
+  "RegisterLead": "E-mail og adgangskode. Et engangslink virker én gang, når e-mail er konfigureret.",
+  "Email": "E-mail",
+  "Password": "Adgangskode",
+  "Password2": "Adgangskode igen",
+  "SubmitLogin": "Log ind",
+  "SubmitRegister": "Opret konto",
+  "HaveAccount": "Jeg har allerede en konto",
+  "NeedAccount": "Jeg har brug for en konto",
+  "MagicTitle": "Et link til at logge ind",
+  "MagicLead": "Ét link, tyve minutter.",
+  "MagicSend": "Send mig et link på e-mail",
+  "MagicSent": "Hvis e-mail er konfigureret, er linket på vej.",
+  "NoSMTP": "E-mail er ikke konfigureret. Brug en adgangskode.",
+  "Logout": "Log ud",
+  "DashTitle": "Forældres skrivebord",
+  "DashLead": "Profiler, transskriptioner og ønsker. Vi gemmer ikke lyden.",
+  "AddChild": "Tilføj et barn",
+  "Name": "Fornavn",
+  "Age": "Alder",
+  "LanguageWord": "Sprog",
+  "ConsentText": "Jeg er forælder og giver samtykke til denne samtale. Lyden gemmes ikke. Teksten bliver hos mig, og jeg kan slette den.",
+  "ConsentSave": "Jeg giver samtykke",
+  "Start": "Start samtalen",
+  "NoConsent": "Samtykke kommer først.",
+  "Wishes": "Ønsker",
+  "Gifts": "Gaveidéer",
+  "Calls": "Samtaler",
+  "Open": "Åbn",
+  "DeleteChild": "Fjern barn",
+  "DeleteAll": "Slet alle mine data",
+  "DeleteConfirm": "Jeg forstår, at dette ikke kan fortrydes",
+  "Export": "Download mine data",
+  "CallTitle": "En samtale med Julemanden",
+  "CallLead": "Skift til at tale. Han spørger ikke efter en adresse, en skole eller et efternavn.",
+  "Say": "Sig",
+  "Placeholder": "Skriv her, hvis mikrofonen er stille",
+  "End": "Afslut samtalen",
+  "You": "Barn",
+  "SantaName": "Julemanden",
+  "ParentNote": "En forælder bliver ved samtalen. Samtalen er til barnet. Ønskelisten er til den voksne.",
+  "TranscriptTitle": "Transskription",
+  "ContactLabel": "Kontakt",
+  "SandboxNote": "LiveAvatar sandbox: ansigtet på skærmen er test-avataren. Slå sandbox fra for den almindelige Julemand.",
+  "LiveConnect": "Forbind Julemandens video og mikrofon",
+  "LiveBusy": "Forbinder til Julemanden…",
+  "LiveOn": "Julemanden er på linjen. Begynd at tale.",
+  "LiveFail": "Video kunne ikke forbinde. Du kan skrive nedenfor.",
+  "LiveMicFail": "Mikrofon ikke tilgængelig. Du kan skrive nedenfor.",
+  "HeroAlt": "Julemanden ved pejsen",
+  "CallSanta": "Ring til Julemanden!",
+  "Calling": "Ringer op…",
+  "PickWho": "Hvem ringer op?",
+  "Hangup": "Farvel!",
+  "MuteLabel": "Stille",
+  "TalkLabel": "Tal",
+  "ParentArea": "Forældre",
+  "TypeLabel": "Skriv",
+  "CCLabel": "Undertekster",
+  "HoHoHo": "Ho ho ho!",
+  "Saved": "Gemt",
+  "Deleted": "Slettet",
+  "Notices": {
+    "full": "Russisk bruger LiveAvatar fuld tilstand, fordi Jutusta ikke taler russisk.",
+    "full_en": "Engelsk bruger LiveAvatar fuld tilstand, fordi Jutusta-nøglen mangler.",
+    "lite": "Live avatar. Estisk og engelsk stemme kommer fra Jutusta.",
+    "mock_et_needs_jutusta": "Estisk video har brug for Jutusta-stemmen. Julemanden svarer i tekst indtil videre.",
+    "mock_live_failed": "Videotjenesten svarede ikke. Samtalen fortsætter i tekst, og transskriptionen gemmes stadig.",
+    "mock_needs_public": "Video på dette sprog har brug for en offentlig sideadresse, så LiveAvatar kan spørge Mistral om svaret. Denne samtale er tekst indtil videre.",
+    "mock_no_avatar": "Demo: ingen LiveAvatar-nøgle, så Julemanden svarer i tekst på denne side.",
+    "full_lang": "Dette sprog bruger LiveAvatars egen stemme og talegenkendelse. Julemandens ord kommer stadig fra Mistral AI."
   },
-  {
-   "Q": "Bliver samtalen optaget?",
-   "A": "Lyden gemmes ikke. Forælderen kan læse transskriptionen og kan slette den."
+  "P": {
+    "Area": "Forældre og værger",
+    "AreaShort": "Forældre",
+    "GateLead": "Her tilføjer forældre børn, læser samtalerne med Julemanden og ser ønskelister med gaveidéer.",
+    "KidsNote": "Børn logger aldrig ind. De ringer bare til Julemanden. Denne del er kun for voksne.",
+    "GateSignIn": "Log ind",
+    "GateCreate": "Opret en konto",
+    "GoogleBtn": "Fortsæt med Google",
+    "Or": "eller",
+    "UnlockTitle": "Kun for voksne",
+    "UnlockLead": "Bekræft venligst, at det er dig. Indtast din adgangskode for at åbne forældrenes område. Det lukker af sig selv efter 30 stille minutter.",
+    "UnlockBtn": "Åbn",
+    "ErrUnlock": "Den adgangskode passede ikke.",
+    "BackToSanta": "Tilbage til Julemanden",
+    "TabKids": "Børn",
+    "TabCalls": "Samtaler",
+    "TabGifts": "Ønsker og gaver",
+    "TabSettings": "Indstillinger",
+    "Hello": "Hej",
+    "StatKids": "Børn",
+    "StatCalls": "Samtaler",
+    "StatWishes": "Ønsker",
+    "StatMinutes": "Minutter med Julemanden",
+    "ChildrenTitle": "Børn",
+    "ConsentOK": "Samtykke givet",
+    "ConsentNo": "Samtykke mangler",
+    "LastCall": "Sidste samtale",
+    "NeverCalled": "Ingen samtaler endnu",
+    "EditBtn": "Rediger",
+    "AddFirst": "Tilføj dit første barn, så Julemanden venter på samtalen.",
+    "CallsTitle": "Samtalehistorik",
+    "CallsLead": "Hver samtale med Julemanden kan læses her. Kun du kan se det.",
+    "NoCalls": "Ingen samtaler endnu. Når et barn ringer til Julemanden, vises samtalen her.",
+    "ReadTranscript": "Læs samtalen",
+    "NoLines": "Ingen replikker blev optaget i denne samtale.",
+    "GiftsTitle": "Ønsker og gaveidéer",
+    "GiftsLead": "Hvad hvert barn fortalte Julemanden, og hvad du kunne købe. Børn ser aldrig dette.",
+    "NoWishes": "Ingen ønsker endnu. De vises efter en samtale med Julemanden.",
+    "BuyBtn": "Køb",
+    "LettersTitle": "Breve til Julemanden",
+    "GiftNote": "Links åbner en butikssøgning. Du vælger, hvad du vil købe.",
+    "NoLetters": "Ingen breve endnu.",
+    "NoGifts": "Ingen idéer endnu.",
+    "SettingsTitle": "Indstillinger",
+    "SignInMethods": "Måder at logge ind på",
+    "PasswordSet": "Adgangskode er sat",
+    "PasswordNone": "Ingen adgangskode, du logger ind med Google",
+    "Connected": "Google er forbundet",
+    "ConnectGoogle": "Forbind Google",
+    "NotConnected": "Google er ikke forbundet",
+    "DataTitle": "Dine data",
+    "LockBtn": "Lås forældrenes område",
+    "LockNote": "Det låser også af sig selv efter 30 minutter, og når et barn åbner Julemanden.",
+    "EditChild": "Barns profil",
+    "SaveBtn": "Gem",
+    "Back": "← Børn",
+    "BackCalls": "← Samtaler",
+    "GoogleFail": "Google-login virkede ikke. Prøv igen.",
+    "GoogleExists": "Der findes allerede en adgangskodekonto med denne e-mail. Log ind med adgangskoden, og forbind derefter Google i Indstillinger.",
+    "GoogleTaken": "Den Google-konto er allerede knyttet til en anden profil.",
+    "GoogleSoon": "Google-login kommer snart.",
+    "ChildCalls": "Dette barns samtaler",
+    "SignedInAs": "Logget ind som",
+    "DangerTitle": "Sletning",
+    "Sister": "Søsterkanal: Tehisaru.tv – Estisk AI-nyheds TV (beta)"
   },
-  {
-   "Q": "Hvor lang er en samtale?",
-   "A": "Fem minutter som standard, og aldrig over det daglige loft."
-  },
-  {
-   "Q": "Hvilke sprog taler han?",
-   "A": "Estisk, russisk, engelsk, finsk, fransk, svensk, dansk, litauisk og lettisk. Jutusta taler estisk og engelsk, de andre sprog bruger LiveAvatars egen stemme."
-  },
-  {
-   "Q": "Er det den rigtige Julemand?",
-   "A": "For barnet er det et besøg. For forælderen siger vi det ligeud: ansigtet er en avatar, replikkerne kommer fra Mistral AI, den estiske og engelske stemme er Jutusta, og billedet er LiveAvatar."
-  },
-  {
-   "Q": "Vil han spørge efter vores adresse?",
-   "A": "Nej. Et efternavn, adresse, telefon eller skole skal ikke spørges om. Vi klipper telefonnumre ud af teksten."
-  },
-  {
-   "Q": "Hvad koster det?",
-   "A": "Denne version er skrivebordet og en demosamtale. Senere kan en forælder betale for én samtale eller en sæson for hele familien. Der er ingen pris i samtalen, og vi sætter ikke én på pund eller dollars."
-  },
-  {
-   "Q": "Hvordan sletter jeg dataene?",
-   "A": "En knap på skrivebordet fjerner børnene, teksterne, ønskerne og kontoen."
-  }
- ],
- "LetterTitle": "Et brev til Julemanden",
- "LetterLead": "Skriv det på papir, eller behold det her. Vi spørger ikke efter en hjemmeadresse.",
- "LetterBody": [
-  "Nogle familier holder jul på juleaften, og nogle juledag morgen. Brevet kan ligge ved pejsen, på en vindueskarm, eller hos en forælder.",
-  "Mange steder tager postvæsenet breve til Julemanden og skriver nogle gange tilbage. Dit eget postvæsen ved, hvor de breve bliver taget hen. Vi indsamler ikke den adresse.",
-  "På denne side bliver brevet i forældrekontoen. Der er intet felt til en gade eller et telefonnummer."
- ],
- "LetterLabel": "Brevet",
- "LetterSend": "Gem brevet til forælderen",
- "LetterLogin": "Log ind som forælder for at gemme brevet.",
- "LetterSaved": "Brevet er gemt i forældrekontoen.",
- "LetterPick": "Hvem er brevet til",
- "LoginTitle": "Forældre-login",
- "LoginLead": "Et barn har ikke sin egen konto.",
- "RegisterTitle": "Forældrekonto",
- "RegisterLead": "E-mail og adgangskode. Et engangslink virker én gang, når e-mail er konfigureret.",
- "Email": "E-mail",
- "Password": "Adgangskode",
- "Password2": "Adgangskode igen",
- "SubmitLogin": "Log ind",
- "SubmitRegister": "Opret konto",
- "HaveAccount": "Jeg har allerede en konto",
- "NeedAccount": "Jeg har brug for en konto",
- "MagicTitle": "Et link til at logge ind",
- "MagicLead": "Ét link, tyve minutter.",
- "MagicSend": "Send mig et link på e-mail",
- "MagicSent": "Hvis e-mail er konfigureret, er linket på vej.",
- "NoSMTP": "E-mail er ikke konfigureret. Brug en adgangskode.",
- "Logout": "Log ud",
- "DashTitle": "Forældres skrivebord",
- "DashLead": "Profiler, transskriptioner og ønsker. Vi gemmer ikke lyden.",
- "AddChild": "Tilføj et barn",
- "Name": "Fornavn",
- "Age": "Alder",
- "LanguageWord": "Sprog",
- "ConsentText": "Jeg er forælder og giver samtykke til denne samtale. Lyden gemmes ikke. Teksten bliver hos mig, og jeg kan slette den.",
- "ConsentSave": "Jeg giver samtykke",
- "Start": "Start samtalen",
- "NoConsent": "Samtykke kommer først.",
- "Wishes": "Ønsker",
- "Gifts": "Gaveidéer",
- "Calls": "Samtaler",
- "Open": "Åbn",
- "DeleteChild": "Fjern barn",
- "DeleteAll": "Slet alle mine data",
- "DeleteConfirm": "Jeg forstår, at dette ikke kan fortrydes",
- "Export": "Download mine data",
- "CallTitle": "En samtale med Julemanden",
- "CallLead": "Skift til at tale. Han spørger ikke efter en adresse, en skole eller et efternavn.",
- "Say": "Sig",
- "Placeholder": "Skriv her, hvis mikrofonen er stille",
- "End": "Afslut samtalen",
- "You": "Barn",
- "SantaName": "Julemanden",
- "ParentNote": "En forælder bliver ved samtalen. Samtalen er til barnet. Ønskelisten er til den voksne.",
- "TranscriptTitle": "Transskription",
- "ContactLabel": "Kontakt",
- "SandboxNote": "LiveAvatar sandbox: ansigtet på skærmen er test-avataren. Slå sandbox fra for den almindelige Julemand.",
- "LiveConnect": "Forbind Julemandens video og mikrofon",
- "LiveBusy": "Forbinder til Julemanden…",
- "LiveOn": "Julemanden er på linjen. Begynd at tale.",
- "LiveFail": "Video kunne ikke forbinde. Du kan skrive nedenfor.",
- "LiveMicFail": "Mikrofon ikke tilgængelig. Du kan skrive nedenfor.",
- "HeroAlt": "Julemanden ved pejsen",
- "CallSanta": "Ring til Julemanden!",
- "Calling": "Ringer op…",
- "PickWho": "Hvem ringer op?",
- "Hangup": "Farvel!",
- "MuteLabel": "Stille",
- "TalkLabel": "Tal",
- "ParentArea": "Forældre",
- "TypeLabel": "Skriv",
- "CCLabel": "Undertekster",
- "HoHoHo": "Ho ho ho!",
- "Saved": "Gemt",
- "Deleted": "Slettet",
- "Notices": {
-  "full": "Russisk bruger LiveAvatar fuld tilstand, fordi Jutusta ikke taler russisk.",
-  "full_en": "Engelsk bruger LiveAvatar fuld tilstand, fordi Jutusta-nøglen mangler.",
-  "lite": "Live avatar. Estisk og engelsk stemme kommer fra Jutusta.",
-  "mock_et_needs_jutusta": "Estisk video har brug for Jutusta-stemmen. Julemanden svarer i tekst indtil videre.",
-  "mock_live_failed": "Videotjenesten svarede ikke. Samtalen fortsætter i tekst, og transskriptionen gemmes stadig.",
-  "mock_needs_public": "Video på dette sprog har brug for en offentlig sideadresse, så LiveAvatar kan spørge Mistral om svaret. Denne samtale er tekst indtil videre.",
-  "mock_no_avatar": "Demo: ingen LiveAvatar-nøgle, så Julemanden svarer i tekst på denne side.",
-  "full_lang": "Dette sprog bruger LiveAvatars egen stemme og talegenkendelse. Julemandens ord kommer stadig fra Mistral AI."
- },
- "P": {
-  "Area": "Forældre og værger",
-  "AreaShort": "Forældre",
-  "GateLead": "Her tilføjer forældre børn, læser samtalerne med Julemanden og ser ønskelister med gaveidéer.",
-  "KidsNote": "Børn logger aldrig ind. De ringer bare til Julemanden. Denne del er kun for voksne.",
-  "GateSignIn": "Log ind",
-  "GateCreate": "Opret en konto",
-  "GoogleBtn": "Fortsæt med Google",
-  "Or": "eller",
-  "UnlockTitle": "Kun for voksne",
-  "UnlockLead": "Bekræft venligst, at det er dig. Indtast din adgangskode for at åbne forældrenes område. Det lukker af sig selv efter 30 stille minutter.",
-  "UnlockBtn": "Åbn",
-  "ErrUnlock": "Den adgangskode passede ikke.",
-  "BackToSanta": "Tilbage til Julemanden",
-  "TabKids": "Børn",
-  "TabCalls": "Samtaler",
-  "TabGifts": "Ønsker og gaver",
-  "TabSettings": "Indstillinger",
-  "Hello": "Hej",
-  "StatKids": "Børn",
-  "StatCalls": "Samtaler",
-  "StatWishes": "Ønsker",
-  "StatMinutes": "Minutter med Julemanden",
-  "ChildrenTitle": "Børn",
-  "ConsentOK": "Samtykke givet",
-  "ConsentNo": "Samtykke mangler",
-  "LastCall": "Sidste samtale",
-  "NeverCalled": "Ingen samtaler endnu",
-  "EditBtn": "Rediger",
-  "AddFirst": "Tilføj dit første barn, så Julemanden venter på samtalen.",
-  "CallsTitle": "Samtalehistorik",
-  "CallsLead": "Hver samtale med Julemanden kan læses her. Kun du kan se det.",
-  "NoCalls": "Ingen samtaler endnu. Når et barn ringer til Julemanden, vises samtalen her.",
-  "ReadTranscript": "Læs samtalen",
-  "NoLines": "Ingen replikker blev optaget i denne samtale.",
-  "GiftsTitle": "Ønsker og gaveidéer",
-  "GiftsLead": "Hvad hvert barn fortalte Julemanden, og hvad du kunne købe. Børn ser aldrig dette.",
-  "NoWishes": "Ingen ønsker endnu. De vises efter en samtale med Julemanden.",
-  "BuyBtn": "Køb",
-  "LettersTitle": "Breve til Julemanden",
-  "GiftNote": "Links åbner en butikssøgning. Du vælger, hvad du vil købe.",
-  "NoLetters": "Ingen breve endnu.",
-  "NoGifts": "Ingen idéer endnu.",
-  "SettingsTitle": "Indstillinger",
-  "SignInMethods": "Måder at logge ind på",
-  "PasswordSet": "Adgangskode er sat",
-  "PasswordNone": "Ingen adgangskode, du logger ind med Google",
-  "Connected": "Google er forbundet",
-  "ConnectGoogle": "Forbind Google",
-  "NotConnected": "Google er ikke forbundet",
-  "DataTitle": "Dine data",
-  "LockBtn": "Lås forældrenes område",
-  "LockNote": "Det låser også af sig selv efter 30 minutter, og når et barn åbner Julemanden.",
-  "EditChild": "Barns profil",
-  "SaveBtn": "Gem",
-  "Back": "← Børn",
-  "BackCalls": "← Samtaler",
-  "GoogleFail": "Google-login virkede ikke. Prøv igen.",
-  "GoogleExists": "Der findes allerede en adgangskodekonto med denne e-mail. Log ind med adgangskoden, og forbind derefter Google i Indstillinger.",
-  "GoogleTaken": "Den Google-konto er allerede knyttet til en anden profil.",
-  "GoogleSoon": "Google-login kommer snart.",
-  "ChildCalls": "Dette barns samtaler",
-  "SignedInAs": "Logget ind som",
-  "DangerTitle": "Sletning",
-  "Sister": "Søsterkanal: Tehisaru.tv – Estisk AI-nyheds TV (beta)"
- },
- "ErrEmail": "Indtast en rigtig e-mailadresse.",
- "ErrPassword": "Brug mindst 8 tegn.",
- "ErrMatch": "Adgangskoderne passer ikke sammen.",
- "ErrLogin": "Den e-mail eller adgangskode passer ikke.",
- "ErrName": "Kun et fornavn, uden tal.",
- "ErrAge": "Alder skal være fra 1 til 120.",
- "ErrLimitChild": "Julemanden har allerede snakket meget i dag 🎅 Prøv igen i morgen!",
- "ErrLimitDay": "Julemanden hviler i dag 😴 Prøv igen i morgen!",
- "ErrLimitNow": "Julemandens linje er optaget lige nu 📞 Prøv igen om et par minutter!",
- "ErrConsent": "En forælder skal give samtykke først.",
- "ErrGeneric": "Det virkede ikke. Prøv igen.",
- "CallTrouble": "Julemanden kunne ikke tage telefonen lige nu 😴 Prøv igen om et øjeblik.",
- "CallOK": "OK",
- "MicAsk": "Tryk på \"Tillad\" i din browser, så Julemanden kan høre dig 🎤"
+  "ErrEmail": "Indtast en rigtig e-mailadresse.",
+  "ErrPassword": "Brug mindst 8 tegn.",
+  "ErrMatch": "Adgangskoderne passer ikke sammen.",
+  "ErrLogin": "Den e-mail eller adgangskode passer ikke.",
+  "ErrName": "Kun et fornavn, uden tal.",
+  "ErrAge": "Alder skal være fra 1 til 120.",
+  "ErrLimitChild": "Julemanden har allerede snakket meget i dag 🎅 Prøv igen i morgen!",
+  "ErrLimitDay": "Julemanden hviler i dag 😴 Prøv igen i morgen!",
+  "ErrLimitNow": "Julemandens linje er optaget lige nu 📞 Prøv igen om et par minutter!",
+  "ErrConsent": "En forælder skal give samtykke først.",
+  "ErrGeneric": "Det virkede ikke. Prøv igen.",
+  "CallTrouble": "Julemanden kunne ikke tage telefonen lige nu 😴 Prøv igen om et øjeblik.",
+  "CallOK": "OK",
+  "MicAsk": "Tryk på \"Tillad\" i din browser, så Julemanden kan høre dig 🎤",
+  "NavAbout": "Om os",
+  "NavEvals": "Evalueringer",
+  "NavMethodology": "Metodik"
 }

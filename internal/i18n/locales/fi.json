@@ -1,388 +1,391 @@
 {
- "MetaDescription": "Lyhyt live-puhelu Joulupukin kanssa. Vanhempi pitää hallussa tiliä ja toivelistaa.",
- "Menu": "Valikko",
- "Skip": "Siirry sisältöön",
- "NavHome": "Etusivu",
- "NavStory": "Joulupukin tarina",
- "NavPlace": "Missä hän asuu",
- "NavHelpers": "Tontut ja porot",
- "NavLetter": "Kirje",
- "NavTraditions": "Perinteet",
- "NavFAQ": "UKK",
- "NavPrivacy": "Tietosuoja",
- "NavAccount": "Vanhemman tili",
- "FooterPowered": "Mistral AI:n voimalla – eurooppalaisen suvereenin Joulupukin taustalla",
- "FooterVoice": "Ääni: Jutusta",
- "HeroKicker": "Vanhemmille",
- "HeroTitle": "Keskustele Joulupukin kanssa",
- "HeroLead": "Lyhyt live-puhelu lapselle. Vanhempi avaa tilin, antaa suostumuksen ja lukee toiveet jälkikäteen. Lapsi ei koskaan näe hintaa.",
- "HeroPrimary": "Vanhemman tili",
- "HeroSecondary": "Tarina",
- "StepsTitle": "Miten se toimii",
- "Steps": [
-  {
-   "Title": "Vanhempi",
-   "Text": "Avaa tilin omalla sähköpostillaan. Lapsi ei rekisteröidy."
-  },
-  {
-   "Title": "Profiili",
-   "Text": "Etunimi, ikä ja kieli. Vanhempi antaa suostumuksen ennen puhelua."
-  },
-  {
-   "Title": "Lyhyt puhelu",
-   "Text": "Muutama minuutti Joulupukin kanssa. Vanhempi pitää tekstin. Ääntä ei säilytetä."
-  }
- ],
- "Trust": [
-  {
-   "Title": "Ei äänitiedostoa",
-   "Text": "Raakaa ääntä ei kirjoiteta levylle. Vanhempi pitää tekstityksen."
-  },
-  {
-   "Title": "Pidetään lyhyenä",
-   "Text": "Puhelu päättyy itsekseen. Videominuutit maksavat, joten on yläraja."
-  },
-  {
-   "Title": "Toiveet aikuisille",
-   "Text": "Vain vanhempi näkee listan ja lahjaideat. Lapsi ei näe linkkejä."
-  }
- ],
- "Pages": {
-  "helpers": {
-   "Kicker": "Apulaiset",
-   "Title": "Tontut ja porot",
-   "Lead": "Tontut pajassa, yhdeksän poroa reen edessä.",
-   "Sections": [
+  "MetaDescription": "Lyhyt live-puhelu Joulupukin kanssa. Vanhempi pitää hallussa tiliä ja toivelistaa.",
+  "Menu": "Valikko",
+  "Skip": "Siirry sisältöön",
+  "NavHome": "Etusivu",
+  "NavStory": "Joulupukin tarina",
+  "NavPlace": "Missä hän asuu",
+  "NavHelpers": "Tontut ja porot",
+  "NavLetter": "Kirje",
+  "NavTraditions": "Perinteet",
+  "NavFAQ": "UKK",
+  "NavPrivacy": "Tietosuoja",
+  "NavAccount": "Vanhemman tili",
+  "FooterPowered": "Mistral AI:n voimalla – eurooppalaisen suvereenin Joulupukin taustalla",
+  "FooterVoice": "Ääni: Jutusta",
+  "HeroKicker": "Vanhemmille",
+  "HeroTitle": "Keskustele Joulupukin kanssa",
+  "HeroLead": "Lyhyt live-puhelu lapselle. Vanhempi avaa tilin, antaa suostumuksen ja lukee toiveet jälkikäteen. Lapsi ei koskaan näe hintaa.",
+  "HeroPrimary": "Vanhemman tili",
+  "HeroSecondary": "Tarina",
+  "StepsTitle": "Miten se toimii",
+  "Steps": [
     {
-     "Heading": "Tontut",
-     "Paragraphs": [
-      "He lukevat kirjeitä, korjaavat leluja ja leipovat pipareita. He eivät ole siellä pelottamassa ketään."
-     ],
-     "Bullets": [
-      "Kirjeet",
-      "Lelut",
-      "Piparit"
-     ]
+      "Title": "Vanhempi",
+      "Text": "Avaa tilin omalla sähköpostillaan. Lapsi ei rekisteröidy."
     },
     {
-     "Heading": "Porot",
-     "Paragraphs": [
-      "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen ja Rudolph punaisine nenineen."
-     ],
-     "Bullets": null
+      "Title": "Profiili",
+      "Text": "Etunimi, ikä ja kieli. Vanhempi antaa suostumuksen ennen puhelua."
+    },
+    {
+      "Title": "Lyhyt puhelu",
+      "Text": "Muutama minuutti Joulupukin kanssa. Vanhempi pitää tekstin. Ääntä ei säilytetä."
     }
-   ]
-  },
-  "korvatunturi": {
-   "Kicker": "Koti",
-   "Title": "Missä Joulupukki asuu",
-   "Lead": "Hän asuu kaukana pohjoisessa, lämpimässä pajassa.",
-   "Sections": [
+  ],
+  "Trust": [
     {
-     "Heading": "Kaksi vanhaa tarinaa",
-     "Paragraphs": [
-      "Yksi tarina kutsuu kotia Pohjoisnavaksi. Toinen, pohjoismainen, kutsuu sitä Korvatunturiksi, tunturiksi, josta toiveet kuuluvat. Kumpi tahansa riittää lapselle: lunta, paja ja poroja. Emme kysy kaupunkia."
-     ],
-     "Bullets": null
+      "Title": "Ei äänitiedostoa",
+      "Text": "Raakaa ääntä ei kirjoiteta levylle. Vanhempi pitää tekstityksen."
     },
     {
-     "Heading": "Kirjeet",
-     "Paragraphs": [
-      "Oma postitoimipaikkasi tietää, minne Joulupukille osoitetut kirjeet viedään. Tällä sivustolla kirje jää vanhemmalle, ilman katua ja puhelinnumeroa."
-     ],
-     "Bullets": null
+      "Title": "Pidetään lyhyenä",
+      "Text": "Puhelu päättyy itsekseen. Videominuutit maksavat, joten on yläraja."
+    },
+    {
+      "Title": "Toiveet aikuisille",
+      "Text": "Vain vanhempi näkee listan ja lahjaideat. Lapsi ei näe linkkejä."
     }
-   ]
-  },
-  "privacy": {
-   "Kicker": "Tiedot",
-   "Title": "Tietosuoja",
-   "Lead": "Tili kuuluu vanhemmalle. Emme kysy, missä maassa asut.",
-   "Sections": [
-    {
-     "Heading": "Kuka vastaa",
-     "Paragraphs": [
-      "Vastuullinen on Predictive Labs OÜ, Viro. Voit kirjoittaa tämän sivun alareunassa olevaan osoitteeseen."
-     ],
-     "Bullets": null
+  ],
+  "Pages": {
+    "helpers": {
+      "Kicker": "Apulaiset",
+      "Title": "Tontut ja porot",
+      "Lead": "Tontut pajassa, yhdeksän poroa reen edessä.",
+      "Sections": [
+        {
+          "Heading": "Tontut",
+          "Paragraphs": [
+            "He lukevat kirjeitä, korjaavat leluja ja leipovat pipareita. He eivät ole siellä pelottamassa ketään."
+          ],
+          "Bullets": [
+            "Kirjeet",
+            "Lelut",
+            "Piparit"
+          ]
+        },
+        {
+          "Heading": "Porot",
+          "Paragraphs": [
+            "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen ja Rudolph punaisine nenineen."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Mitä säilytämme",
-     "Paragraphs": [
-      "Vanhemman sähköpostin, lapsen etunimen, iän, kielen, tekstityksen, toiveet, lahjaideat ja kirjeet. Raakaa ääntä ei kirjoiteta levylle eikä säilytetä selaimessa."
-     ],
-     "Bullets": null
+    "korvatunturi": {
+      "Kicker": "Koti",
+      "Title": "Missä Joulupukki asuu",
+      "Lead": "Hän asuu kaukana pohjoisessa, lämpimässä pajassa.",
+      "Sections": [
+        {
+          "Heading": "Kaksi vanhaa tarinaa",
+          "Paragraphs": [
+            "Yksi tarina kutsuu kotia Pohjoisnavaksi. Toinen, pohjoismainen, kutsuu sitä Korvatunturiksi, tunturiksi, josta toiveet kuuluvat. Kumpi tahansa riittää lapselle: lunta, paja ja poroja. Emme kysy kaupunkia."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Kirjeet",
+          "Paragraphs": [
+            "Oma postitoimipaikkasi tietää, minne Joulupukille osoitetut kirjeet viedään. Tällä sivustolla kirje jää vanhemmalle, ilman katua ja puhelinnumeroa."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Miksi",
-     "Paragraphs": [
-      "Jotta voimme järjestää vanhemman pyytämän puhelun ja näyttää hänelle tekstin ja toiveet. Perusteena on sopimus ja vanhemman suostumus. Puhelu ei ala ilman sitä suostumusta."
-     ],
-     "Bullets": null
+    "privacy": {
+      "Kicker": "Tiedot",
+      "Title": "Tietosuoja",
+      "Lead": "Tili kuuluu vanhemmalle. Emme kysy, missä maassa asut.",
+      "Sections": [
+        {
+          "Heading": "Kuka vastaa",
+          "Paragraphs": [
+            "Vastuullinen on Predictive Labs OÜ, Viro. Voit kirjoittaa tämän sivun alareunassa olevaan osoitteeseen."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Mitä säilytämme",
+          "Paragraphs": [
+            "Vanhemman sähköpostin, lapsen etunimen, iän, kielen, tekstityksen, toiveet, lahjaideat ja kirjeet. Raakaa ääntä ei kirjoiteta levylle eikä säilytetä selaimessa."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Miksi",
+          "Paragraphs": [
+            "Jotta voimme järjestää vanhemman pyytämän puhelun ja näyttää hänelle tekstin ja toiveet. Perusteena on sopimus ja vanhemman suostumus. Puhelu ei ala ilman sitä suostumusta."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Kuka muu",
+          "Paragraphs": [
+            "Mistral AI kirjoittaa vastaukset ja voi tarkistaa tekstin turvallisuuden. Jutusta tekee viron- ja englanninkielisen äänen. LiveAvatar näyttää kasvot. Heille ei lähetetä sukunimeä, osoitetta eikä puhelinnumeroa: pyydämme, ettei niitä kysyttäisi, ja leikkaamme numerot pois tekstistä."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Kuinka kauan, ja oikeutesi",
+          "Paragraphs": [
+            "Tiedot säilyvät, kunnes vanhempi poistaa ne. Työpöydässä on painikkeet poistamiseen ja lataamiseen. Voit pyytää pääsyä, korjausta ja poistoa. Valitus voi mennä Viron tietosuojaviranomaiselle."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Kuka muu",
-     "Paragraphs": [
-      "Mistral AI kirjoittaa vastaukset ja voi tarkistaa tekstin turvallisuuden. Jutusta tekee viron- ja englanninkielisen äänen. LiveAvatar näyttää kasvot. Heille ei lähetetä sukunimeä, osoitetta eikä puhelinnumeroa: pyydämme, ettei niitä kysyttäisi, ja leikkaamme numerot pois tekstistä."
-     ],
-     "Bullets": null
+    "story": {
+      "Kicker": "Tarina",
+      "Title": "Kuka Joulupukki on",
+      "Lead": "Joulupukki on lämmin vieras, jota lapset odottavat jouluna.",
+      "Sections": [
+        {
+          "Heading": "Nimi",
+          "Paragraphs": [
+            "Hän on Joulupukki. Puhelussa hän on Joulupukki. Hän ei kysy, missä maassa asut, eikä hän pidä luentoa yhden maan tavoista."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Mikä puhelu on",
+          "Paragraphs": [
+            "Lapsi puhuu hänen kanssaan muutaman minuutin. Joulupukki kysyy, mitä kuuluu ja mitä toivot. Hän ei kysy osoitetta, koulua eikä puhelinnumeroa. Hän ei lupaa tiettyä lahjaa. Aikuiset päättävät ne."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Kuinka kauan, ja oikeutesi",
-     "Paragraphs": [
-      "Tiedot säilyvät, kunnes vanhempi poistaa ne. Työpöydässä on painikkeet poistamiseen ja lataamiseen. Voit pyytää pääsyä, korjausta ja poistoa. Valitus voi mennä Viron tietosuojaviranomaiselle."
-     ],
-     "Bullets": null
+    "traditions": {
+      "Kicker": "Kotona",
+      "Title": "Jouluperinteet",
+      "Lead": "Perheet viettävät joulua eri tavoin. Molemmat ovat tavallisia.",
+      "Sections": [
+        {
+          "Heading": "Milloin",
+          "Paragraphs": [
+            "Jotkut kokoontuvat jouluaattona, jotkut jouluaamuna. Monilla adventti alkaa neljä sunnuntaa ennen, kynttilällä tai kalenterilla."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Huone ja pöytä",
+          "Paragraphs": [
+            "Kuusi tai oksa, lauluja ja ruoka, jonka perheesi jo valmistaa. Emme nimeä yhtä oikeaa ruokaa, emmekä mainitse hintoja."
+          ],
+          "Bullets": [
+            "Kuusi ja valoa",
+            "Ruoka, jonka perheesi valmistaa",
+            "Lahjat silloin, kun perheesi niitä tavallisesti antaa"
+          ]
+        }
+      ]
     }
-   ]
   },
-  "story": {
-   "Kicker": "Tarina",
-   "Title": "Kuka Joulupukki on",
-   "Lead": "Joulupukki on lämmin vieras, jota lapset odottavat jouluna.",
-   "Sections": [
+  "FAQTitle": "Kysymyksiä, joita vanhemmat kysyvät",
+  "FAQLead": "Lyhyesti ja selkeästi.",
+  "FAQ": [
     {
-     "Heading": "Nimi",
-     "Paragraphs": [
-      "Hän on Joulupukki. Puhelussa hän on Joulupukki. Hän ei kysy, missä maassa asut, eikä hän pidä luentoa yhden maan tavoista."
-     ],
-     "Bullets": null
+      "Q": "Kuka on asiakas?",
+      "A": "Vanhempi. Lapsella ei ole tiliä."
     },
     {
-     "Heading": "Mikä puhelu on",
-     "Paragraphs": [
-      "Lapsi puhuu hänen kanssaan muutaman minuutin. Joulupukki kysyy, mitä kuuluu ja mitä toivot. Hän ei kysy osoitetta, koulua eikä puhelinnumeroa. Hän ei lupaa tiettyä lahjaa. Aikuiset päättävät ne."
-     ],
-     "Bullets": null
-    }
-   ]
-  },
-  "traditions": {
-   "Kicker": "Kotona",
-   "Title": "Jouluperinteet",
-   "Lead": "Perheet viettävät joulua eri tavoin. Molemmat ovat tavallisia.",
-   "Sections": [
-    {
-     "Heading": "Milloin",
-     "Paragraphs": [
-      "Jotkut kokoontuvat jouluaattona, jotkut jouluaamuna. Monilla adventti alkaa neljä sunnuntaa ennen, kynttilällä tai kalenterilla."
-     ],
-     "Bullets": null
+      "Q": "Nauhoitetaanko puhelu?",
+      "A": "Ääntä ei tallenneta. Vanhempi voi lukea tekstityksen ja voi poistaa sen."
     },
     {
-     "Heading": "Huone ja pöytä",
-     "Paragraphs": [
-      "Kuusi tai oksa, lauluja ja ruoka, jonka perheesi jo valmistaa. Emme nimeä yhtä oikeaa ruokaa, emmekä mainitse hintoja."
-     ],
-     "Bullets": [
-      "Kuusi ja valoa",
-      "Ruoka, jonka perheesi valmistaa",
-      "Lahjat silloin, kun perheesi niitä tavallisesti antaa"
-     ]
+      "Q": "Kuinka pitkä puhelu on?",
+      "A": "Viisi minuuttia oletuksena, eikä koskaan päivittäisen ylärajan yli."
+    },
+    {
+      "Q": "Mitä kieliä hän puhuu?",
+      "A": "Hän puhuu viroa, venäjää, englantia, suomea, ranskaa, ruotsia, tanskaa, liettuaa ja latviaa; Jutusta ääntää viron ja englannin, muut kielet käyttävät LiveAvatarin omaa ääntä."
+    },
+    {
+      "Q": "Onko tämä oikea Joulupukki?",
+      "A": "Lapselle se on vierailu. Vanhemmalle sanomme suoraan: kasvot ovat avatar, repliikit tulevat Mistral AI:lta, viron- ja englanninkielinen ääni on Jutustalta, ja kuva on LiveAvatarilta."
+    },
+    {
+      "Q": "Kysyykö hän osoitettamme?",
+      "A": "Ei. Sukunimeä, osoitetta, puhelinta tai koulua ei saa kysyä. Leikkaamme puhelinnumerot pois tekstistä."
+    },
+    {
+      "Q": "Paljonko se maksaa?",
+      "A": "Tämä versio on työpöytä ja demopuhelu. Myöhemmin vanhempi voi maksaa yhdestä puhelusta tai kaudesta koko perheelle. Hintaa ei näy keskustelussa, emmekä kiinnitä sitä puntaan tai dollariin."
+    },
+    {
+      "Q": "Miten poistan tiedot?",
+      "A": "Työpöydän painike poistaa lapset, tekstit, toiveet ja tilin."
     }
-   ]
-  }
- },
- "FAQTitle": "Kysymyksiä, joita vanhemmat kysyvät",
- "FAQLead": "Lyhyesti ja selkeästi.",
- "FAQ": [
-  {
-   "Q": "Kuka on asiakas?",
-   "A": "Vanhempi. Lapsella ei ole tiliä."
+  ],
+  "LetterTitle": "Kirje Joulupukille",
+  "LetterLead": "Kirjoita se paperille tai pidä se täällä. Emme kysy kotiosoitetta.",
+  "LetterBody": [
+    "Joissakin kodeissa joulua vietetään jouluaattona, toisissa jouluaamuna. Kirje voi olla takan äärellä, ikkunalla tai vanhemman luona.",
+    "Monissa paikoissa posti vie kirjeet Joulupukille ja joskus vastaa. Oma postitoimipaikkasi tietää, minne ne kirjeet menevät. Emme kerää sitä osoitetta.",
+    "Tällä sivustolla kirje jää vanhemman tilille. Kenttää kadulle tai puhelinnumerolle ei ole."
+  ],
+  "LetterLabel": "Kirje",
+  "LetterSend": "Tallenna kirje vanhemmalle",
+  "LetterLogin": "Kirjaudu vanhempana, jotta voit pitää kirjeen.",
+  "LetterSaved": "Kirje on tallennettu vanhemman tilille.",
+  "LetterPick": "Kenelle kirje on",
+  "LoginTitle": "Vanhemman kirjautuminen",
+  "LoginLead": "Lapsella ei ole omaa tiliä.",
+  "RegisterTitle": "Vanhemman tili",
+  "RegisterLead": "Sähköposti ja salasana. Yhden kerran linkki toimii, kun sähköposti on määritetty.",
+  "Email": "Sähköposti",
+  "Password": "Salasana",
+  "Password2": "Salasana uudelleen",
+  "SubmitLogin": "Kirjaudu",
+  "SubmitRegister": "Luo tili",
+  "HaveAccount": "Minulla on jo tili",
+  "NeedAccount": "Tarvitsen tilin",
+  "MagicTitle": "Linkki kirjautumiseen",
+  "MagicLead": "Yksi linkki, kaksikymmentä minuuttia.",
+  "MagicSend": "Lähetä minulle linkki sähköpostitse",
+  "MagicSent": "Jos sähköposti on määritetty, linkki on matkalla.",
+  "NoSMTP": "Sähköpostia ei ole määritetty. Käytä salasanaa.",
+  "Logout": "Kirjaudu ulos",
+  "DashTitle": "Vanhemman työpöytä",
+  "DashLead": "Profiilit, tekstitykset ja toiveet. Emme säilytä ääntä.",
+  "AddChild": "Lisää lapsi",
+  "Name": "Etunimi",
+  "Age": "Ikä",
+  "LanguageWord": "Kieli",
+  "ConsentText": "Olen vanhempi ja sallin tämän puhelun. Ääntä ei tallenneta. Teksti jää minulle, ja voin poistaa sen.",
+  "ConsentSave": "Annan suostumuksen",
+  "Start": "Aloita puhelu",
+  "NoConsent": "Suostumus tulee ensin.",
+  "Wishes": "Toiveet",
+  "Gifts": "Lahjaideat",
+  "Calls": "Puhelut",
+  "Open": "Avaa",
+  "DeleteChild": "Poista lapsi",
+  "DeleteAll": "Poista kaikki tietoni",
+  "DeleteConfirm": "Ymmärrän, ettei tätä voi perua",
+  "Export": "Lataa tietoni",
+  "CallTitle": "Puhelu Joulupukin kanssa",
+  "CallLead": "Vuorotellen. Hän ei kysy osoitetta, koulua eikä sukunimeä.",
+  "Say": "Sano",
+  "Placeholder": "Kirjoita tähän, jos mikrofoni on hiljaa",
+  "End": "Lopeta puhelu",
+  "You": "Lapsi",
+  "SantaName": "Joulupukki",
+  "ParentNote": "Vanhempi on mukana puhelussa. Keskustelu on lapselle. Toivelista on aikuiselle.",
+  "TranscriptTitle": "Tekstitys",
+  "ContactLabel": "Yhteystiedot",
+  "SandboxNote": "LiveAvatar-hiekkalaatikko: ruudulla oleva naama on test avatar. Sammuta hiekkalaatikko tavallista Joulupukkia varten.",
+  "LiveConnect": "Yhdistä Joulupukin video ja mikrofoni",
+  "LiveBusy": "Yhdistetään Joulupukkiin…",
+  "LiveOn": "Joulupukki on linjalla. Ala puhua.",
+  "LiveFail": "Videota ei saatu yhdistettyä. Voit kirjoittaa alla.",
+  "LiveMicFail": "Mikrofoni ei ole käytettävissä. Voit kirjoittaa alla.",
+  "HeroAlt": "Joulupukki takan äärellä",
+  "CallSanta": "Soita Joulupukille!",
+  "Calling": "Soitetaan…",
+  "PickWho": "Kuka soittaa?",
+  "Hangup": "Hei hei!",
+  "MuteLabel": "Hiljaa",
+  "TalkLabel": "Puhu",
+  "ParentArea": "Vanhemmat",
+  "TypeLabel": "Kirjoita",
+  "CCLabel": "Tekstitys",
+  "HoHoHo": "Hoh ho ho!",
+  "Saved": "Tallennettu",
+  "Deleted": "Poistettu",
+  "Notices": {
+    "full": "Venäjä käyttää LiveAvatarin täystilaa, koska Jutusta ei puhu venäjää.",
+    "full_en": "Englanti käyttää LiveAvatarin täystilaa, koska Jutusta-avain puuttuu.",
+    "lite": "Live-avatar. Viron- ja englanninkieliset äänet tulevat Jutustalta.",
+    "mock_et_needs_jutusta": "Viron video tarvitsee Jutusta-äänen. Joulupukki vastaa toistaiseksi tekstillä.",
+    "mock_live_failed": "Videopalvelu ei vastannut. Puhelu jatkuu tekstinä, ja tekstitys säilyy silti.",
+    "mock_needs_public": "Video tällä kielellä tarvitsee julkisen sivuston osoitteen, jotta LiveAvatar voi kysyä Mistralilta vastauksen. Tämä puhelu on toistaiseksi tekstiä.",
+    "mock_no_avatar": "Demo: ei LiveAvatar-avainta, joten Joulupukki vastaa tekstillä tällä sivulla.",
+    "full_lang": "Tämä kieli käyttää LiveAvatarin omaa ääntä ja puheentunnistusta. Joulupukin sanat tulevat edelleen Mistral AI:lta."
   },
-  {
-   "Q": "Nauhoitetaanko puhelu?",
-   "A": "Ääntä ei tallenneta. Vanhempi voi lukea tekstityksen ja voi poistaa sen."
+  "P": {
+    "Area": "Vanhemmat ja huoltajat",
+    "AreaShort": "Vanhemmat",
+    "GateLead": "Täällä vanhemmat lisäävät lapsia, lukevat keskustelut Joulupukin kanssa ja näkevät toivelistat lahjaideoineen.",
+    "KidsNote": "Lapset eivät koskaan kirjaudu sisään. He vain soittavat Joulupukille. Tämä osa on vain aikuisille.",
+    "GateSignIn": "Kirjaudu sisään",
+    "GateCreate": "Luo tili",
+    "GoogleBtn": "Jatka Googlella",
+    "Or": "tai",
+    "UnlockTitle": "Vain aikuisille",
+    "UnlockLead": "Vahvista, että olet sinä. Anna salasanasi avataksesi vanhempien alueen. Se lukittuu itsekseen 30 hiljaisen minuutin jälkeen.",
+    "UnlockBtn": "Avaa",
+    "ErrUnlock": "Salasana ei täsmännyt.",
+    "BackToSanta": "Takaisin Joulupukin luo",
+    "TabKids": "Lapset",
+    "TabCalls": "Puhelut",
+    "TabGifts": "Toiveet ja lahjat",
+    "TabSettings": "Asetukset",
+    "Hello": "Hei",
+    "StatKids": "Lapset",
+    "StatCalls": "Puhelut",
+    "StatWishes": "Toiveet",
+    "StatMinutes": "Minuutit Joulupukin kanssa",
+    "ChildrenTitle": "Lapset",
+    "ConsentOK": "Suostumus annettu",
+    "ConsentNo": "Suostumus tarvitaan",
+    "LastCall": "Viimeisin puhelu",
+    "NeverCalled": "Ei puheluita vielä",
+    "EditBtn": "Muokkaa",
+    "AddFirst": "Lisää ensimmäinen lapsesi, niin Joulupukki odottaa puhelua.",
+    "CallsTitle": "Puheluhistoria",
+    "CallsLead": "Jokainen keskustelu Joulupukin kanssa voi lukea täältä. Vain sinä näet sen.",
+    "NoCalls": "Ei puheluita vielä. Kun lapsi soittaa Joulupukille, keskustelu näkyy täällä.",
+    "ReadTranscript": "Lue keskustelu",
+    "NoLines": "Tässä puhelussa ei tallennettu repliikkejä.",
+    "GiftsTitle": "Toiveet ja lahjaideat",
+    "GiftsLead": "Mitä kukin lapsi kertoi Joulupukille ja mitä voisit hankkia. Lapset eivät koskaan näe tätä.",
+    "NoWishes": "Ei toiveita vielä. Ne ilmestyvät Joulupukin kanssa käydyn keskustelun jälkeen.",
+    "BuyBtn": "Osta",
+    "LettersTitle": "Kirjeet Joulupukille",
+    "GiftNote": "Linkit avaavat kaupan haun. Valitset itse, mitä ostat.",
+    "NoLetters": "Ei kirjeitä vielä.",
+    "NoGifts": "Ei ideoita vielä.",
+    "SettingsTitle": "Asetukset",
+    "SignInMethods": "Kirjautumistavat",
+    "PasswordSet": "Salasana on asetettu",
+    "PasswordNone": "Ei salasanaa, kirjaudut Googlella",
+    "Connected": "Google on yhdistetty",
+    "ConnectGoogle": "Yhdistä Google",
+    "NotConnected": "Google ei ole yhdistetty",
+    "DataTitle": "Tietosi",
+    "LockBtn": "Lukitse vanhempien alue",
+    "LockNote": "Se lukittuu myös itsekseen 30 minuutin jälkeen ja aina, kun lapsi avaa Joulupukin.",
+    "EditChild": "Lapsen profiili",
+    "SaveBtn": "Tallenna",
+    "Back": "← Lapset",
+    "BackCalls": "← Puhelut",
+    "GoogleFail": "Google-kirjautuminen ei onnistunut. Yritä uudelleen.",
+    "GoogleExists": "Tällä sähköpostilla on jo salasanatili. Kirjaudu salasanalla ja yhdistä Google Asetuksissa.",
+    "GoogleTaken": "Tämä Google-tili on jo yhdistetty toiseen profiiliin.",
+    "GoogleSoon": "Google-kirjautuminen tulee pian.",
+    "ChildCalls": "Tämän lapsen puhelut",
+    "SignedInAs": "Kirjautunut sisään",
+    "DangerTitle": "Poistaminen",
+    "Sister": "Sisarikanava: Tehisaru.tv – Viron tekoälyuutiset TV (beta)"
   },
-  {
-   "Q": "Kuinka pitkä puhelu on?",
-   "A": "Viisi minuuttia oletuksena, eikä koskaan päivittäisen ylärajan yli."
-  },
-  {
-   "Q": "Mitä kieliä hän puhuu?",
-   "A": "Hän puhuu viroa, venäjää, englantia, suomea, ranskaa, ruotsia, tanskaa, liettuaa ja latviaa; Jutusta ääntää viron ja englannin, muut kielet käyttävät LiveAvatarin omaa ääntä."
-  },
-  {
-   "Q": "Onko tämä oikea Joulupukki?",
-   "A": "Lapselle se on vierailu. Vanhemmalle sanomme suoraan: kasvot ovat avatar, repliikit tulevat Mistral AI:lta, viron- ja englanninkielinen ääni on Jutustalta, ja kuva on LiveAvatarilta."
-  },
-  {
-   "Q": "Kysyykö hän osoitettamme?",
-   "A": "Ei. Sukunimeä, osoitetta, puhelinta tai koulua ei saa kysyä. Leikkaamme puhelinnumerot pois tekstistä."
-  },
-  {
-   "Q": "Paljonko se maksaa?",
-   "A": "Tämä versio on työpöytä ja demopuhelu. Myöhemmin vanhempi voi maksaa yhdestä puhelusta tai kaudesta koko perheelle. Hintaa ei näy keskustelussa, emmekä kiinnitä sitä puntaan tai dollariin."
-  },
-  {
-   "Q": "Miten poistan tiedot?",
-   "A": "Työpöydän painike poistaa lapset, tekstit, toiveet ja tilin."
-  }
- ],
- "LetterTitle": "Kirje Joulupukille",
- "LetterLead": "Kirjoita se paperille tai pidä se täällä. Emme kysy kotiosoitetta.",
- "LetterBody": [
-  "Joissakin kodeissa joulua vietetään jouluaattona, toisissa jouluaamuna. Kirje voi olla takan äärellä, ikkunalla tai vanhemman luona.",
-  "Monissa paikoissa posti vie kirjeet Joulupukille ja joskus vastaa. Oma postitoimipaikkasi tietää, minne ne kirjeet menevät. Emme kerää sitä osoitetta.",
-  "Tällä sivustolla kirje jää vanhemman tilille. Kenttää kadulle tai puhelinnumerolle ei ole."
- ],
- "LetterLabel": "Kirje",
- "LetterSend": "Tallenna kirje vanhemmalle",
- "LetterLogin": "Kirjaudu vanhempana, jotta voit pitää kirjeen.",
- "LetterSaved": "Kirje on tallennettu vanhemman tilille.",
- "LetterPick": "Kenelle kirje on",
- "LoginTitle": "Vanhemman kirjautuminen",
- "LoginLead": "Lapsella ei ole omaa tiliä.",
- "RegisterTitle": "Vanhemman tili",
- "RegisterLead": "Sähköposti ja salasana. Yhden kerran linkki toimii, kun sähköposti on määritetty.",
- "Email": "Sähköposti",
- "Password": "Salasana",
- "Password2": "Salasana uudelleen",
- "SubmitLogin": "Kirjaudu",
- "SubmitRegister": "Luo tili",
- "HaveAccount": "Minulla on jo tili",
- "NeedAccount": "Tarvitsen tilin",
- "MagicTitle": "Linkki kirjautumiseen",
- "MagicLead": "Yksi linkki, kaksikymmentä minuuttia.",
- "MagicSend": "Lähetä minulle linkki sähköpostitse",
- "MagicSent": "Jos sähköposti on määritetty, linkki on matkalla.",
- "NoSMTP": "Sähköpostia ei ole määritetty. Käytä salasanaa.",
- "Logout": "Kirjaudu ulos",
- "DashTitle": "Vanhemman työpöytä",
- "DashLead": "Profiilit, tekstitykset ja toiveet. Emme säilytä ääntä.",
- "AddChild": "Lisää lapsi",
- "Name": "Etunimi",
- "Age": "Ikä",
- "LanguageWord": "Kieli",
- "ConsentText": "Olen vanhempi ja sallin tämän puhelun. Ääntä ei tallenneta. Teksti jää minulle, ja voin poistaa sen.",
- "ConsentSave": "Annan suostumuksen",
- "Start": "Aloita puhelu",
- "NoConsent": "Suostumus tulee ensin.",
- "Wishes": "Toiveet",
- "Gifts": "Lahjaideat",
- "Calls": "Puhelut",
- "Open": "Avaa",
- "DeleteChild": "Poista lapsi",
- "DeleteAll": "Poista kaikki tietoni",
- "DeleteConfirm": "Ymmärrän, ettei tätä voi perua",
- "Export": "Lataa tietoni",
- "CallTitle": "Puhelu Joulupukin kanssa",
- "CallLead": "Vuorotellen. Hän ei kysy osoitetta, koulua eikä sukunimeä.",
- "Say": "Sano",
- "Placeholder": "Kirjoita tähän, jos mikrofoni on hiljaa",
- "End": "Lopeta puhelu",
- "You": "Lapsi",
- "SantaName": "Joulupukki",
- "ParentNote": "Vanhempi on mukana puhelussa. Keskustelu on lapselle. Toivelista on aikuiselle.",
- "TranscriptTitle": "Tekstitys",
- "ContactLabel": "Yhteystiedot",
- "SandboxNote": "LiveAvatar-hiekkalaatikko: ruudulla oleva naama on test avatar. Sammuta hiekkalaatikko tavallista Joulupukkia varten.",
- "LiveConnect": "Yhdistä Joulupukin video ja mikrofoni",
- "LiveBusy": "Yhdistetään Joulupukkiin…",
- "LiveOn": "Joulupukki on linjalla. Ala puhua.",
- "LiveFail": "Videota ei saatu yhdistettyä. Voit kirjoittaa alla.",
- "LiveMicFail": "Mikrofoni ei ole käytettävissä. Voit kirjoittaa alla.",
- "HeroAlt": "Joulupukki takan äärellä",
- "CallSanta": "Soita Joulupukille!",
- "Calling": "Soitetaan…",
- "PickWho": "Kuka soittaa?",
- "Hangup": "Hei hei!",
- "MuteLabel": "Hiljaa",
- "TalkLabel": "Puhu",
- "ParentArea": "Vanhemmat",
- "TypeLabel": "Kirjoita",
- "CCLabel": "Tekstitys",
- "HoHoHo": "Hoh ho ho!",
- "Saved": "Tallennettu",
- "Deleted": "Poistettu",
- "Notices": {
-  "full": "Venäjä käyttää LiveAvatarin täystilaa, koska Jutusta ei puhu venäjää.",
-  "full_en": "Englanti käyttää LiveAvatarin täystilaa, koska Jutusta-avain puuttuu.",
-  "lite": "Live-avatar. Viron- ja englanninkieliset äänet tulevat Jutustalta.",
-  "mock_et_needs_jutusta": "Viron video tarvitsee Jutusta-äänen. Joulupukki vastaa toistaiseksi tekstillä.",
-  "mock_live_failed": "Videopalvelu ei vastannut. Puhelu jatkuu tekstinä, ja tekstitys säilyy silti.",
-  "mock_needs_public": "Video tällä kielellä tarvitsee julkisen sivuston osoitteen, jotta LiveAvatar voi kysyä Mistralilta vastauksen. Tämä puhelu on toistaiseksi tekstiä.",
-  "mock_no_avatar": "Demo: ei LiveAvatar-avainta, joten Joulupukki vastaa tekstillä tällä sivulla.",
-  "full_lang": "Tämä kieli käyttää LiveAvatarin omaa ääntä ja puheentunnistusta. Joulupukin sanat tulevat edelleen Mistral AI:lta."
- },
- "P": {
-  "Area": "Vanhemmat ja huoltajat",
-  "AreaShort": "Vanhemmat",
-  "GateLead": "Täällä vanhemmat lisäävät lapsia, lukevat keskustelut Joulupukin kanssa ja näkevät toivelistat lahjaideoineen.",
-  "KidsNote": "Lapset eivät koskaan kirjaudu sisään. He vain soittavat Joulupukille. Tämä osa on vain aikuisille.",
-  "GateSignIn": "Kirjaudu sisään",
-  "GateCreate": "Luo tili",
-  "GoogleBtn": "Jatka Googlella",
-  "Or": "tai",
-  "UnlockTitle": "Vain aikuisille",
-  "UnlockLead": "Vahvista, että olet sinä. Anna salasanasi avataksesi vanhempien alueen. Se lukittuu itsekseen 30 hiljaisen minuutin jälkeen.",
-  "UnlockBtn": "Avaa",
-  "ErrUnlock": "Salasana ei täsmännyt.",
-  "BackToSanta": "Takaisin Joulupukin luo",
-  "TabKids": "Lapset",
-  "TabCalls": "Puhelut",
-  "TabGifts": "Toiveet ja lahjat",
-  "TabSettings": "Asetukset",
-  "Hello": "Hei",
-  "StatKids": "Lapset",
-  "StatCalls": "Puhelut",
-  "StatWishes": "Toiveet",
-  "StatMinutes": "Minuutit Joulupukin kanssa",
-  "ChildrenTitle": "Lapset",
-  "ConsentOK": "Suostumus annettu",
-  "ConsentNo": "Suostumus tarvitaan",
-  "LastCall": "Viimeisin puhelu",
-  "NeverCalled": "Ei puheluita vielä",
-  "EditBtn": "Muokkaa",
-  "AddFirst": "Lisää ensimmäinen lapsesi, niin Joulupukki odottaa puhelua.",
-  "CallsTitle": "Puheluhistoria",
-  "CallsLead": "Jokainen keskustelu Joulupukin kanssa voi lukea täältä. Vain sinä näet sen.",
-  "NoCalls": "Ei puheluita vielä. Kun lapsi soittaa Joulupukille, keskustelu näkyy täällä.",
-  "ReadTranscript": "Lue keskustelu",
-  "NoLines": "Tässä puhelussa ei tallennettu repliikkejä.",
-  "GiftsTitle": "Toiveet ja lahjaideat",
-  "GiftsLead": "Mitä kukin lapsi kertoi Joulupukille ja mitä voisit hankkia. Lapset eivät koskaan näe tätä.",
-  "NoWishes": "Ei toiveita vielä. Ne ilmestyvät Joulupukin kanssa käydyn keskustelun jälkeen.",
-  "BuyBtn": "Osta",
-  "LettersTitle": "Kirjeet Joulupukille",
-  "GiftNote": "Linkit avaavat kaupan haun. Valitset itse, mitä ostat.",
-  "NoLetters": "Ei kirjeitä vielä.",
-  "NoGifts": "Ei ideoita vielä.",
-  "SettingsTitle": "Asetukset",
-  "SignInMethods": "Kirjautumistavat",
-  "PasswordSet": "Salasana on asetettu",
-  "PasswordNone": "Ei salasanaa, kirjaudut Googlella",
-  "Connected": "Google on yhdistetty",
-  "ConnectGoogle": "Yhdistä Google",
-  "NotConnected": "Google ei ole yhdistetty",
-  "DataTitle": "Tietosi",
-  "LockBtn": "Lukitse vanhempien alue",
-  "LockNote": "Se lukittuu myös itsekseen 30 minuutin jälkeen ja aina, kun lapsi avaa Joulupukin.",
-  "EditChild": "Lapsen profiili",
-  "SaveBtn": "Tallenna",
-  "Back": "← Lapset",
-  "BackCalls": "← Puhelut",
-  "GoogleFail": "Google-kirjautuminen ei onnistunut. Yritä uudelleen.",
-  "GoogleExists": "Tällä sähköpostilla on jo salasanatili. Kirjaudu salasanalla ja yhdistä Google Asetuksissa.",
-  "GoogleTaken": "Tämä Google-tili on jo yhdistetty toiseen profiiliin.",
-  "GoogleSoon": "Google-kirjautuminen tulee pian.",
-  "ChildCalls": "Tämän lapsen puhelut",
-  "SignedInAs": "Kirjautunut sisään",
-  "DangerTitle": "Poistaminen",
-  "Sister": "Sisarikanava: Tehisaru.tv – Viron tekoälyuutiset TV (beta)"
- },
- "ErrEmail": "Anna oikea sähköpostiosoite.",
- "ErrPassword": "Käytä vähintään 8 merkkiä.",
- "ErrMatch": "Salasanat eivät täsmää.",
- "ErrLogin": "Sähköposti tai salasana ei täsmää.",
- "ErrName": "Vain etunimi, ei numeroita.",
- "ErrAge": "Iän pitää olla 1–120.",
- "ErrLimitChild": "Joulupukki on jutellut jo paljon tänään 🎅 Soita huomenna uudelleen!",
- "ErrLimitDay": "Joulupukki lepää tänään 😴 Soita huomenna uudelleen!",
- "ErrLimitNow": "Joulupukin linja on nyt varattu 📞 Kokeile hetken päästä uudelleen!",
- "ErrConsent": "Vanhemman täytyy antaa suostumus ensin.",
- "ErrGeneric": "Se ei onnistunut. Yritä uudelleen.",
- "CallTrouble": "Joulupukki ei nyt päässyt vastaamaan 😴 Yritä minuutin päästä uudelleen.",
- "CallOK": "OK",
- "MicAsk": "Paina ”Salli” selaimessa, niin Joulupukki kuulee sinut 🎤"
+  "ErrEmail": "Anna oikea sähköpostiosoite.",
+  "ErrPassword": "Käytä vähintään 8 merkkiä.",
+  "ErrMatch": "Salasanat eivät täsmää.",
+  "ErrLogin": "Sähköposti tai salasana ei täsmää.",
+  "ErrName": "Vain etunimi, ei numeroita.",
+  "ErrAge": "Iän pitää olla 1–120.",
+  "ErrLimitChild": "Joulupukki on jutellut jo paljon tänään 🎅 Soita huomenna uudelleen!",
+  "ErrLimitDay": "Joulupukki lepää tänään 😴 Soita huomenna uudelleen!",
+  "ErrLimitNow": "Joulupukin linja on nyt varattu 📞 Kokeile hetken päästä uudelleen!",
+  "ErrConsent": "Vanhemman täytyy antaa suostumus ensin.",
+  "ErrGeneric": "Se ei onnistunut. Yritä uudelleen.",
+  "CallTrouble": "Joulupukki ei nyt päässyt vastaamaan 😴 Yritä minuutin päästä uudelleen.",
+  "CallOK": "OK",
+  "MicAsk": "Paina ”Salli” selaimessa, niin Joulupukki kuulee sinut 🎤",
+  "NavAbout": "Tietoa",
+  "NavEvals": "Arvioinnit",
+  "NavMethodology": "Menetelmät"
 }

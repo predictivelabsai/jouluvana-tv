@@ -1,387 +1,390 @@
 {
- "MetaDescription": "Ein kurzes Live-Gespräch mit dem Weihnachtsmann. Das Eltern-Konto verwaltet Konto und Wunschliste.",
- "Menu": "Menü",
- "Skip": "Zum Inhalt springen",
- "NavHome": "Start",
- "NavStory": "Die Geschichte",
- "NavPlace": "Wo er wohnt",
- "NavHelpers": "Wichtel und Rentiere",
- "NavLetter": "Ein Brief",
- "NavTraditions": "Traditionen",
- "NavFAQ": "FAQ",
- "NavPrivacy": "Datenschutz",
- "NavAccount": "Eltern-Konto",
- "FooterPowered": "Angetrieben von Mistral AI – für den europäischen souveränen Weihnachtsmann",
- "FooterVoice": "Stimme: Jutusta",
- "HeroKicker": "Für Eltern",
- "HeroTitle": "Sprich mit dem Weihnachtsmann",
- "HeroLead": "Ein kurzes Live-Gespräch für ein Kind. Ein Elternteil eröffnet das Konto, gibt die Einwilligung und liest die Wünsche danach. Das Kind sieht nie einen Preis.",
- "HeroPrimary": "Eltern-Konto",
- "HeroSecondary": "Die Geschichte",
- "StepsTitle": "So funktioniert's",
- "Steps": [
-  {
-   "Title": "Die Eltern",
-   "Text": "Eröffnen ein Konto mit der eigenen E-Mail. Das Kind registriert sich nicht."
-  },
-  {
-   "Title": "Ein Profil",
-   "Text": "Vorname, Alter und Sprache. Die Eltern geben vor dem Anruf die Einwilligung."
-  },
-  {
-   "Title": "Ein kurzes Gespräch",
-   "Text": "Ein paar Minuten mit dem Weihnachtsmann. Die Eltern behalten den Text. Das Audio wird nicht gespeichert."
-  }
- ],
- "Trust": [
-  {
-   "Title": "Keine Audiodatei",
-   "Text": "Der Roh-Ton wird nicht auf die Festplatte geschrieben. Die Eltern behalten das Transkript."
-  },
-  {
-   "Title": "Kurz gehalten",
-   "Text": "Das Gespräch endet von selbst. Videominuten kosten Geld, deshalb gibt es ein Limit."
-  },
-  {
-   "Title": "Wünsche für Erwachsene",
-   "Text": "Nur die Eltern sehen die Liste und die Geschenkideen. Das Kind sieht die Links nicht."
-  }
- ],
- "Pages": {
-  "helpers": {
-   "Kicker": "Helfer",
-   "Title": "Wichtel und Rentiere",
-   "Lead": "Wichtel in der Werkstatt, neun Rentiere vor dem Schlitten.",
-   "Sections": [
+  "MetaDescription": "Ein kurzes Live-Gespräch mit dem Weihnachtsmann. Das Eltern-Konto verwaltet Konto und Wunschliste.",
+  "Menu": "Menü",
+  "Skip": "Zum Inhalt springen",
+  "NavHome": "Start",
+  "NavStory": "Die Geschichte",
+  "NavPlace": "Wo er wohnt",
+  "NavHelpers": "Wichtel und Rentiere",
+  "NavLetter": "Ein Brief",
+  "NavTraditions": "Traditionen",
+  "NavFAQ": "FAQ",
+  "NavPrivacy": "Datenschutz",
+  "NavAccount": "Eltern-Konto",
+  "FooterPowered": "Angetrieben von Mistral AI – für den europäischen souveränen Weihnachtsmann",
+  "FooterVoice": "Stimme: Jutusta",
+  "HeroKicker": "Für Eltern",
+  "HeroTitle": "Sprich mit dem Weihnachtsmann",
+  "HeroLead": "Ein kurzes Live-Gespräch für ein Kind. Ein Elternteil eröffnet das Konto, gibt die Einwilligung und liest die Wünsche danach. Das Kind sieht nie einen Preis.",
+  "HeroPrimary": "Eltern-Konto",
+  "HeroSecondary": "Die Geschichte",
+  "StepsTitle": "So funktioniert's",
+  "Steps": [
     {
-     "Heading": "Wichtel",
-     "Paragraphs": [
-      "Sie lesen Briefe, reparieren Spielzeug und backen Kekse. Sie sind nicht da, um jemanden zu erschrecken."
-     ],
-     "Bullets": [
-      "Briefe",
-      "Spielzeug",
-      "Kekse"
-     ]
+      "Title": "Die Eltern",
+      "Text": "Eröffnen ein Konto mit der eigenen E-Mail. Das Kind registriert sich nicht."
     },
     {
-     "Heading": "Rentiere",
-     "Paragraphs": [
-      "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen und Rudolph mit der roten Nase."
-     ],
-     "Bullets": null
+      "Title": "Ein Profil",
+      "Text": "Vorname, Alter und Sprache. Die Eltern geben vor dem Anruf die Einwilligung."
+    },
+    {
+      "Title": "Ein kurzes Gespräch",
+      "Text": "Ein paar Minuten mit dem Weihnachtsmann. Die Eltern behalten den Text. Das Audio wird nicht gespeichert."
     }
-   ]
-  },
-  "korvatunturi": {
-   "Kicker": "Zuhause",
-   "Title": "Wo der Weihnachtsmann wohnt",
-   "Lead": "Er wohnt im hohen Norden, in einer warmen Werkstatt.",
-   "Sections": [
+  ],
+  "Trust": [
     {
-     "Heading": "Zwei alte Geschichten",
-     "Paragraphs": [
-      "Eine Geschichte nennt das Zuhause den Nordpol. Eine andere, nördliche, nennt es Korvatunturi, den Berg, von dem man Wünsche hören kann. Beides reicht für ein Kind: Schnee, eine Werkstatt und Rentiere. Wir fragen nicht nach einer Stadt."
-     ],
-     "Bullets": null
+      "Title": "Keine Audiodatei",
+      "Text": "Der Roh-Ton wird nicht auf die Festplatte geschrieben. Die Eltern behalten das Transkript."
     },
     {
-     "Heading": "Briefe",
-     "Paragraphs": [
-      "Euer eigenes Postamt weiß, wohin Briefe an den Weihnachtsmann gebracht werden. Auf dieser Seite bleibt der Brief bei den Eltern, ohne Straße und ohne Telefonnummer."
-     ],
-     "Bullets": null
+      "Title": "Kurz gehalten",
+      "Text": "Das Gespräch endet von selbst. Videominuten kosten Geld, deshalb gibt es ein Limit."
+    },
+    {
+      "Title": "Wünsche für Erwachsene",
+      "Text": "Nur die Eltern sehen die Liste und die Geschenkideen. Das Kind sieht die Links nicht."
     }
-   ]
-  },
-  "privacy": {
-   "Kicker": "Daten",
-   "Title": "Datenschutz",
-   "Lead": "Das Konto gehört den Eltern. Wir fragen nicht, in welchem Land ihr wohnt.",
-   "Sections": [
-    {
-     "Heading": "Wer verantwortlich ist",
-     "Paragraphs": [
-      "Verantwortlich ist Predictive Labs OÜ, Estland. Ihr könnt an die Adresse unten auf dieser Seite schreiben."
-     ],
-     "Bullets": null
+  ],
+  "Pages": {
+    "helpers": {
+      "Kicker": "Helfer",
+      "Title": "Wichtel und Rentiere",
+      "Lead": "Wichtel in der Werkstatt, neun Rentiere vor dem Schlitten.",
+      "Sections": [
+        {
+          "Heading": "Wichtel",
+          "Paragraphs": [
+            "Sie lesen Briefe, reparieren Spielzeug und backen Kekse. Sie sind nicht da, um jemanden zu erschrecken."
+          ],
+          "Bullets": [
+            "Briefe",
+            "Spielzeug",
+            "Kekse"
+          ]
+        },
+        {
+          "Heading": "Rentiere",
+          "Paragraphs": [
+            "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen und Rudolph mit der roten Nase."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Was wir speichern",
-     "Paragraphs": [
-      "Die E-Mail der Eltern, der Vorname des Kindes, Alter, Sprache, das Transkript, Wünsche, Geschenkideen und Briefe. Roh-Audio wird nicht auf die Festplatte geschrieben und nicht im Browser für uns gespeichert."
-     ],
-     "Bullets": null
+    "korvatunturi": {
+      "Kicker": "Zuhause",
+      "Title": "Wo der Weihnachtsmann wohnt",
+      "Lead": "Er wohnt im hohen Norden, in einer warmen Werkstatt.",
+      "Sections": [
+        {
+          "Heading": "Zwei alte Geschichten",
+          "Paragraphs": [
+            "Eine Geschichte nennt das Zuhause den Nordpol. Eine andere, nördliche, nennt es Korvatunturi, den Berg, von dem man Wünsche hören kann. Beides reicht für ein Kind: Schnee, eine Werkstatt und Rentiere. Wir fragen nicht nach einer Stadt."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Briefe",
+          "Paragraphs": [
+            "Euer eigenes Postamt weiß, wohin Briefe an den Weihnachtsmann gebracht werden. Auf dieser Seite bleibt der Brief bei den Eltern, ohne Straße und ohne Telefonnummer."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Warum",
-     "Paragraphs": [
-      "Um den Anruf durchzuführen, den die Eltern gewünscht haben, und um ihnen den Text und die Wünsche zu zeigen. Grundlage ist der Vertrag und die Einwilligung der Eltern. Ein Anruf startet nicht ohne diese Einwilligung."
-     ],
-     "Bullets": null
+    "privacy": {
+      "Kicker": "Daten",
+      "Title": "Datenschutz",
+      "Lead": "Das Konto gehört den Eltern. Wir fragen nicht, in welchem Land ihr wohnt.",
+      "Sections": [
+        {
+          "Heading": "Wer verantwortlich ist",
+          "Paragraphs": [
+            "Verantwortlich ist Predictive Labs OÜ, Estland. Ihr könnt an die Adresse unten auf dieser Seite schreiben."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Was wir speichern",
+          "Paragraphs": [
+            "Die E-Mail der Eltern, der Vorname des Kindes, Alter, Sprache, das Transkript, Wünsche, Geschenkideen und Briefe. Roh-Audio wird nicht auf die Festplatte geschrieben und nicht im Browser für uns gespeichert."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Warum",
+          "Paragraphs": [
+            "Um den Anruf durchzuführen, den die Eltern gewünscht haben, und um ihnen den Text und die Wünsche zu zeigen. Grundlage ist der Vertrag und die Einwilligung der Eltern. Ein Anruf startet nicht ohne diese Einwilligung."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Wer noch",
+          "Paragraphs": [
+            "Mistral AI schreibt die Antworten und kann den Text auf Sicherheit prüfen. Jutusta macht die estnische und englische Stimme. LiveAvatar zeigt das Gesicht. Ihnen wird kein Nachname, keine Adresse und keine Telefonnummer geschickt: Wir bitten darum, danach nicht zu fragen, und wir schneiden Nummern aus dem Text heraus."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Wie lange und eure Rechte",
+          "Paragraphs": [
+            "Die Daten bleiben, bis die Eltern sie löschen. Das Eltern-Dashboard hat Knöpfe zum Löschen und Herunterladen. Ihr könnt Auskunft, Berichtigung und Löschung verlangen. Eine Beschwerde kann an die estnische Datenschutzbehörde gehen."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Wer noch",
-     "Paragraphs": [
-      "Mistral AI schreibt die Antworten und kann den Text auf Sicherheit prüfen. Jutusta macht die estnische und englische Stimme. LiveAvatar zeigt das Gesicht. Ihnen wird kein Nachname, keine Adresse und keine Telefonnummer geschickt: Wir bitten darum, danach nicht zu fragen, und wir schneiden Nummern aus dem Text heraus."
-     ],
-     "Bullets": null
+    "story": {
+      "Kicker": "Geschichte",
+      "Title": "Wer der Weihnachtsmann ist",
+      "Lead": "Der Weihnachtsmann ist der warme Besucher, auf den Kinder zu Weihnachten warten, am Heiligen Abend oder am Weihnachtsmorgen.",
+      "Sections": [
+        {
+          "Heading": "Der Name",
+          "Paragraphs": [
+            "Er ist der Weihnachtsmann. Im Anruf ist er der Weihnachtsmann. Er fragt nicht, in welchem Land ihr wohnt, und er hält keinen Vortrag über die Sitten eines Landes."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Was der Anruf ist",
+          "Paragraphs": [
+            "Ein Kind spricht ein paar Minuten mit ihm. Der Weihnachtsmann fragt, wie es ihm geht und was er sich wünscht. Er fragt nicht nach einer Adresse, einer Schule oder einer Telefonnummer. Er verspricht kein bestimmtes Geschenk. Das entscheiden die Erwachsenen."
+          ],
+          "Bullets": null
+        }
+      ]
     },
-    {
-     "Heading": "Wie lange und eure Rechte",
-     "Paragraphs": [
-      "Die Daten bleiben, bis die Eltern sie löschen. Das Eltern-Dashboard hat Knöpfe zum Löschen und Herunterladen. Ihr könnt Auskunft, Berichtigung und Löschung verlangen. Eine Beschwerde kann an die estnische Datenschutzbehörde gehen."
-     ],
-     "Bullets": null
+    "traditions": {
+      "Kicker": "Zuhause",
+      "Title": "Weihnachtstraditionen",
+      "Lead": "Familien feiern Weihnachten auf unterschiedliche Weise. Beides ist normal.",
+      "Sections": [
+        {
+          "Heading": "Wann",
+          "Paragraphs": [
+            "Manche Familien kommen am Heiligen Abend zusammen, manche am Weihnachtsmorgen. Für viele beginnt die Adventszeit vier Sonntage vorher, mit einer Kerze oder einem Kalender."
+          ],
+          "Bullets": null
+        },
+        {
+          "Heading": "Das Zimmer und der Tisch",
+          "Paragraphs": [
+            "Ein Baum oder ein Zweig, Lieder und das Essen, das eure Familie sowieso kocht. Wir bestimmen kein richtiges Gericht, und wir nennen keine Preise."
+          ],
+          "Bullets": [
+            "Ein Baum und etwas Licht",
+            "Das Essen, das eure Familie kocht",
+            "Geschenke, wann euer Haushalt sie üblicherweise macht"
+          ]
+        }
+      ]
     }
-   ]
   },
-  "story": {
-   "Kicker": "Geschichte",
-   "Title": "Wer der Weihnachtsmann ist",
-   "Lead": "Der Weihnachtsmann ist der warme Besucher, auf den Kinder zu Weihnachten warten, am Heiligen Abend oder am Weihnachtsmorgen.",
-   "Sections": [
+  "FAQTitle": "Fragen, die Eltern stellen",
+  "FAQLead": "Kurz und klar.",
+  "FAQ": [
     {
-     "Heading": "Der Name",
-     "Paragraphs": [
-      "Er ist der Weihnachtsmann. Im Anruf ist er der Weihnachtsmann. Er fragt nicht, in welchem Land ihr wohnt, und er hält keinen Vortrag über die Sitten eines Landes."
-     ],
-     "Bullets": null
+      "Q": "Wer ist der Kunde?",
+      "A": "Die Eltern. Das Kind hat kein Konto."
     },
     {
-     "Heading": "Was der Anruf ist",
-     "Paragraphs": [
-      "Ein Kind spricht ein paar Minuten mit ihm. Der Weihnachtsmann fragt, wie es ihm geht und was er sich wünscht. Er fragt nicht nach einer Adresse, einer Schule oder einer Telefonnummer. Er verspricht kein bestimmtes Geschenk. Das entscheiden die Erwachsenen."
-     ],
-     "Bullets": null
-    }
-   ]
-  },
-  "traditions": {
-   "Kicker": "Zuhause",
-   "Title": "Weihnachtstraditionen",
-   "Lead": "Familien feiern Weihnachten auf unterschiedliche Weise. Beides ist normal.",
-   "Sections": [
-    {
-     "Heading": "Wann",
-     "Paragraphs": [
-      "Manche Familien kommen am Heiligen Abend zusammen, manche am Weihnachtsmorgen. Für viele beginnt die Adventszeit vier Sonntage vorher, mit einer Kerze oder einem Kalender."
-     ],
-     "Bullets": null
+      "Q": "Wird der Anruf aufgezeichnet?",
+      "A": "Der Ton wird nicht gespeichert. Die Eltern können das Transkript lesen und löschen."
     },
     {
-     "Heading": "Das Zimmer und der Tisch",
-     "Paragraphs": [
-      "Ein Baum oder ein Zweig, Lieder und das Essen, das eure Familie sowieso kocht. Wir bestimmen kein richtiges Gericht, und wir nennen keine Preise."
-     ],
-     "Bullets": [
-      "Ein Baum und etwas Licht",
-      "Das Essen, das eure Familie kocht",
-      "Geschenke, wann euer Haushalt sie üblicherweise macht"
-     ]
+      "Q": "Wie lange dauert ein Anruf?",
+      "A": "Fünf Minuten standardmäßig, und nie über das tägliche Limit hinaus."
+    },
+    {
+      "Q": "Welche Sprachen spricht er?",
+      "A": "Estnisch, Englisch, Finnisch, Schwedisch, Dänisch, Französisch, Litauisch, Lettisch, Italienisch, Spanisch, Portugiesisch, Deutsch und Russisch. Jutusta spricht Estnisch und Englisch, die anderen Sprachen nutzen die eigene Stimme von LiveAvatar."
+    },
+    {
+      "Q": "Ist das der echte Weihnachtsmann?",
+      "A": "Für das Kind ist es ein Besuch. Für die Eltern sagen wir es klar: Das Gesicht ist ein Avatar, die Zeilen kommen von Mistral AI, die estnische und englische Stimme ist Jutusta, und das Bild ist LiveAvatar."
+    },
+    {
+      "Q": "Wird er nach unserer Adresse fragen?",
+      "A": "Nein. Nach Nachname, Adresse, Telefon oder Schule wird nicht gefragt. Wir schneiden Telefonnummern aus dem Text heraus."
+    },
+    {
+      "Q": "Was kostet das?",
+      "A": "Diese Version ist das Dashboard und ein Demo-Anruf. Später kann ein Elternteil für einen Anruf oder eine Saison für die ganze Familie bezahlen. Im Gespräch gibt es keinen Preis, und wir nennen keinen in Pfund oder Dollar."
+    },
+    {
+      "Q": "Wie lösche ich die Daten?",
+      "A": "Ein Knopf im Dashboard entfernt die Kinder, die Texte, die Wünsche und das Konto."
     }
-   ]
-  }
- },
- "FAQTitle": "Fragen, die Eltern stellen",
- "FAQLead": "Kurz und klar.",
- "FAQ": [
-  {
-   "Q": "Wer ist der Kunde?",
-   "A": "Die Eltern. Das Kind hat kein Konto."
+  ],
+  "LetterTitle": "Ein Brief an den Weihnachtsmann",
+  "LetterLead": "Schreibt ihn auf Papier oder behaltet ihn hier. Wir fragen nicht nach einer Wohnadresse.",
+  "LetterBody": [
+    "Manche Familien feiern Weihnachten am Heiligen Abend, manche am Weihnachtsmorgen. Der Brief kann am Kamin liegen, am Fenster oder bei den Eltern.",
+    "An vielen Orten nimmt das Postamt Briefe an den Weihnachtsmann an und schreibt manchmal zurück. Euer eigenes Postamt weiß, wohin diese Briefe gehen. Wir sammeln diese Adresse nicht.",
+    "Auf dieser Seite bleibt der Brief im Eltern-Konto. Es gibt kein Feld für eine Straße oder eine Telefonnummer."
+  ],
+  "LetterLabel": "Der Brief",
+  "LetterSend": "Brief für die Eltern speichern",
+  "LetterLogin": "Als Elternteil anmelden, um den Brief zu behalten.",
+  "LetterSaved": "Der Brief ist im Eltern-Konto gespeichert.",
+  "LetterPick": "Für wen ist der Brief",
+  "LoginTitle": "Eltern-Anmeldung",
+  "LoginLead": "Ein Kind hat kein eigenes Konto.",
+  "RegisterTitle": "Eltern-Konto",
+  "RegisterLead": "E-Mail und ein Passwort. Ein Einmal-Link funktioniert, sobald E-Mail konfiguriert ist.",
+  "Email": "E-Mail",
+  "Password": "Passwort",
+  "Password2": "Passwort wiederholen",
+  "SubmitLogin": "Anmelden",
+  "SubmitRegister": "Konto erstellen",
+  "HaveAccount": "Ich habe schon ein Konto",
+  "NeedAccount": "Ich brauche ein Konto",
+  "MagicTitle": "Ein Link zum Anmelden",
+  "MagicLead": "Ein Link, zwanzig Minuten.",
+  "MagicSend": "Schickt mir einen Link",
+  "MagicSent": "Wenn E-Mail konfiguriert ist, ist der Link unterwegs.",
+  "NoSMTP": "E-Mail ist nicht konfiguriert. Nutzt ein Passwort.",
+  "Logout": "Abmelden",
+  "DashTitle": "Eltern-Dashboard",
+  "DashLead": "Profile, Transkripte und Wünsche. Wir speichern das Audio nicht.",
+  "AddChild": "Kind hinzufügen",
+  "Name": "Vorname",
+  "Age": "Alter",
+  "LanguageWord": "Sprache",
+  "ConsentText": "Ich bin Elternteil und erlaube diesen Anruf. Der Ton wird nicht gespeichert. Der Text bleibt bei mir, und ich kann ihn löschen.",
+  "ConsentSave": "Ich gebe die Einwilligung",
+  "Start": "Anruf starten",
+  "NoConsent": "Zuerst die Einwilligung.",
+  "Wishes": "Wünsche",
+  "Gifts": "Geschenkideen",
+  "Calls": "Anrufe",
+  "Open": "Öffnen",
+  "DeleteChild": "Kind entfernen",
+  "DeleteAll": "Alle meine Daten löschen",
+  "DeleteConfirm": "Ich verstehe, dass das nicht rückgängig gemacht werden kann",
+  "Export": "Meine Daten herunterladen",
+  "CallTitle": "Ein Anruf mit dem Weihnachtsmann",
+  "CallLead": "Im Wechsel sprechen. Er fragt nicht nach einer Adresse, einer Schule oder einem Nachnamen.",
+  "Say": "Sagen",
+  "Placeholder": "Hier tippen, wenn das Mikrofon leise ist",
+  "End": "Anruf beenden",
+  "You": "Kind",
+  "SantaName": "Weihnachtsmann",
+  "ParentNote": "Ein Elternteil bleibt beim Anruf dabei. Das Gespräch ist für das Kind. Die Wunschliste ist für den Erwachsenen.",
+  "TranscriptTitle": "Transkript",
+  "ContactLabel": "Kontakt",
+  "SandboxNote": "LiveAvatar-Sandbox: Das Gesicht auf dem Bildschirm ist der Test-Avatar. Schaltet die Sandbox aus für den normalen Weihnachtsmann.",
+  "LiveConnect": "Video und Mikrofon des Weihnachtsmanns verbinden",
+  "LiveBusy": "Verbinde mit dem Weihnachtsmann…",
+  "LiveOn": "Der Weihnachtsmann ist dran. Fang an zu sprechen.",
+  "LiveFail": "Video konnte nicht verbinden. Du kannst unten tippen.",
+  "LiveMicFail": "Mikrofon nicht verfügbar. Du kannst unten tippen.",
+  "HeroAlt": "Weihnachtsmann am Kamin",
+  "CallSanta": "Weihnachtsmann anrufen!",
+  "Calling": "Rufe an…",
+  "PickWho": "Wer ruft an?",
+  "Hangup": "Tschüss!",
+  "MuteLabel": "Leise",
+  "TalkLabel": "Sprechen",
+  "ParentArea": "Eltern",
+  "TypeLabel": "Tippen",
+  "CCLabel": "Untertitel",
+  "HoHoHo": "Ho ho ho!",
+  "Saved": "Gespeichert",
+  "Deleted": "Gelöscht",
+  "Notices": {
+    "full": "Russisch nutzt den LiveAvatar-Vollmodus, weil Jutusta kein Russisch spricht.",
+    "full_en": "Englisch nutzt den LiveAvatar-Vollmodus, weil der Jutusta-Schlüssel fehlt.",
+    "lite": "Live-Avatar. Die estnischen und englischen Stimmen kommen von Jutusta.",
+    "mock_et_needs_jutusta": "Das estnische Video braucht die Jutusta-Stimme. Der Weihnachtsmann antwortet vorerst im Text.",
+    "mock_live_failed": "Der Videodienst hat nicht geantwortet. Der Anruf geht im Text weiter, und das Transkript wird weiter gespeichert.",
+    "mock_needs_public": "Video in dieser Sprache braucht eine öffentliche Seitenadresse, damit LiveAvatar Mistral nach der Antwort fragen kann. Dieser Anruf ist vorerst Text.",
+    "mock_no_avatar": "Demo: kein LiveAvatar-Schlüssel, deshalb antwortet der Weihnachtsmann im Text auf dieser Seite."
   },
-  {
-   "Q": "Wird der Anruf aufgezeichnet?",
-   "A": "Der Ton wird nicht gespeichert. Die Eltern können das Transkript lesen und löschen."
+  "P": {
+    "Area": "Eltern & Erziehungsberechtigte",
+    "AreaShort": "Eltern",
+    "GateLead": "Hier fügen Eltern Kinder hinzu, lesen die Chats mit dem Weihnachtsmann und sehen Wunschlisten mit Geschenkideen.",
+    "KidsNote": "Kinder melden sich nie an. Sie rufen einfach den Weihnachtsmann an. Dieser Bereich ist nur für Erwachsene.",
+    "GateSignIn": "Anmelden",
+    "GateCreate": "Konto erstellen",
+    "GoogleBtn": "Mit Google fortfahren",
+    "Or": "oder",
+    "UnlockTitle": "Nur für Erwachsene",
+    "UnlockLead": "Bitte bestätige, dass du es bist. Gib dein Passwort ein, um den Eltern-Bereich zu öffnen. Er schließt sich von selbst nach 30 ruhigen Minuten.",
+    "UnlockBtn": "Öffnen",
+    "ErrUnlock": "Dieses Passwort hat nicht gepasst.",
+    "BackToSanta": "Zurück zum Weihnachtsmann",
+    "TabKids": "Kinder",
+    "TabCalls": "Anrufe",
+    "TabGifts": "Wünsche & Geschenke",
+    "TabSettings": "Einstellungen",
+    "Hello": "Hallo",
+    "StatKids": "Kinder",
+    "StatCalls": "Anrufe",
+    "StatWishes": "Wünsche",
+    "StatMinutes": "Minuten mit dem Weihnachtsmann",
+    "ChildrenTitle": "Kinder",
+    "ConsentOK": "Einwilligung gegeben",
+    "ConsentNo": "Einwilligung nötig",
+    "LastCall": "Letzter Anruf",
+    "NeverCalled": "Noch keine Anrufe",
+    "EditBtn": "Bearbeiten",
+    "AddFirst": "Füge dein erstes Kind hinzu, und der Weihnachtsmann wartet auf den Anruf.",
+    "CallsTitle": "Anrufverlauf",
+    "CallsLead": "Jeder Chat mit dem Weihnachtsmann kann hier gelesen werden. Nur du kannst ihn sehen.",
+    "NoCalls": "Noch keine Anrufe. Wenn ein Kind den Weihnachtsmann anruft, erscheint der Chat hier.",
+    "ReadTranscript": "Chat lesen",
+    "NoLines": "In diesem Anruf wurden keine Zeilen aufgezeichnet.",
+    "GiftsTitle": "Wünsche & Geschenkideen",
+    "GiftsLead": "Was jedes Kind dem Weihnachtsmann gesagt hat und was du bekommen könntest. Kinder sehen das nie.",
+    "NoWishes": "Noch keine Wünsche. Sie erscheinen nach einem Chat mit dem Weihnachtsmann.",
+    "BuyBtn": "Kaufen",
+    "LettersTitle": "Briefe an den Weihnachtsmann",
+    "GiftNote": "Links öffnen eine Shop-Suche. Du wählst, was du kaufst.",
+    "NoLetters": "Noch keine Briefe.",
+    "NoGifts": "Noch keine Ideen.",
+    "SettingsTitle": "Einstellungen",
+    "SignInMethods": "Anmeldemethoden",
+    "PasswordSet": "Passwort ist gesetzt",
+    "PasswordNone": "Kein Passwort, du meldest dich mit Google an",
+    "Connected": "Google ist verbunden",
+    "ConnectGoogle": "Google verbinden",
+    "NotConnected": "Google ist nicht verbunden",
+    "DataTitle": "Deine Daten",
+    "LockBtn": "Eltern-Bereich sperren",
+    "LockNote": "Er sperrt sich auch von selbst nach 30 Minuten und wann immer ein Kind den Weihnachtsmann öffnet.",
+    "EditChild": "Kinderprofil",
+    "SaveBtn": "Speichern",
+    "Back": "← Kinder",
+    "BackCalls": "← Anrufe",
+    "GoogleFail": "Google-Anmeldung hat nicht funktioniert. Bitte versuch es noch einmal.",
+    "GoogleExists": "Mit dieser E-Mail gibt es schon ein Passwort-Konto. Melde dich mit dem Passwort an und verbinde dann Google in den Einstellungen.",
+    "GoogleTaken": "Dieses Google-Konto ist schon mit einem anderen Profil verknüpft.",
+    "GoogleSoon": "Google-Anmeldung kommt bald.",
+    "ChildCalls": "Die Anrufe dieses Kindes",
+    "SignedInAs": "Angemeldet als",
+    "DangerTitle": "Löschung",
+    "Sister": "Schwesterkanal: Tehisaru.tv – Estnisches KI-News-TV (Beta)"
   },
-  {
-   "Q": "Wie lange dauert ein Anruf?",
-   "A": "Fünf Minuten standardmäßig, und nie über das tägliche Limit hinaus."
-  },
-  {
-   "Q": "Welche Sprachen spricht er?",
-   "A": "Estnisch, Englisch, Finnisch, Schwedisch, Dänisch, Französisch, Litauisch, Lettisch, Italienisch, Spanisch, Portugiesisch, Deutsch und Russisch. Jutusta spricht Estnisch und Englisch, die anderen Sprachen nutzen die eigene Stimme von LiveAvatar."
-  },
-  {
-   "Q": "Ist das der echte Weihnachtsmann?",
-   "A": "Für das Kind ist es ein Besuch. Für die Eltern sagen wir es klar: Das Gesicht ist ein Avatar, die Zeilen kommen von Mistral AI, die estnische und englische Stimme ist Jutusta, und das Bild ist LiveAvatar."
-  },
-  {
-   "Q": "Wird er nach unserer Adresse fragen?",
-   "A": "Nein. Nach Nachname, Adresse, Telefon oder Schule wird nicht gefragt. Wir schneiden Telefonnummern aus dem Text heraus."
-  },
-  {
-   "Q": "Was kostet das?",
-   "A": "Diese Version ist das Dashboard und ein Demo-Anruf. Später kann ein Elternteil für einen Anruf oder eine Saison für die ganze Familie bezahlen. Im Gespräch gibt es keinen Preis, und wir nennen keinen in Pfund oder Dollar."
-  },
-  {
-   "Q": "Wie lösche ich die Daten?",
-   "A": "Ein Knopf im Dashboard entfernt die Kinder, die Texte, die Wünsche und das Konto."
-  }
- ],
- "LetterTitle": "Ein Brief an den Weihnachtsmann",
- "LetterLead": "Schreibt ihn auf Papier oder behaltet ihn hier. Wir fragen nicht nach einer Wohnadresse.",
- "LetterBody": [
-  "Manche Familien feiern Weihnachten am Heiligen Abend, manche am Weihnachtsmorgen. Der Brief kann am Kamin liegen, am Fenster oder bei den Eltern.",
-  "An vielen Orten nimmt das Postamt Briefe an den Weihnachtsmann an und schreibt manchmal zurück. Euer eigenes Postamt weiß, wohin diese Briefe gehen. Wir sammeln diese Adresse nicht.",
-  "Auf dieser Seite bleibt der Brief im Eltern-Konto. Es gibt kein Feld für eine Straße oder eine Telefonnummer."
- ],
- "LetterLabel": "Der Brief",
- "LetterSend": "Brief für die Eltern speichern",
- "LetterLogin": "Als Elternteil anmelden, um den Brief zu behalten.",
- "LetterSaved": "Der Brief ist im Eltern-Konto gespeichert.",
- "LetterPick": "Für wen ist der Brief",
- "LoginTitle": "Eltern-Anmeldung",
- "LoginLead": "Ein Kind hat kein eigenes Konto.",
- "RegisterTitle": "Eltern-Konto",
- "RegisterLead": "E-Mail und ein Passwort. Ein Einmal-Link funktioniert, sobald E-Mail konfiguriert ist.",
- "Email": "E-Mail",
- "Password": "Passwort",
- "Password2": "Passwort wiederholen",
- "SubmitLogin": "Anmelden",
- "SubmitRegister": "Konto erstellen",
- "HaveAccount": "Ich habe schon ein Konto",
- "NeedAccount": "Ich brauche ein Konto",
- "MagicTitle": "Ein Link zum Anmelden",
- "MagicLead": "Ein Link, zwanzig Minuten.",
- "MagicSend": "Schickt mir einen Link",
- "MagicSent": "Wenn E-Mail konfiguriert ist, ist der Link unterwegs.",
- "NoSMTP": "E-Mail ist nicht konfiguriert. Nutzt ein Passwort.",
- "Logout": "Abmelden",
- "DashTitle": "Eltern-Dashboard",
- "DashLead": "Profile, Transkripte und Wünsche. Wir speichern das Audio nicht.",
- "AddChild": "Kind hinzufügen",
- "Name": "Vorname",
- "Age": "Alter",
- "LanguageWord": "Sprache",
- "ConsentText": "Ich bin Elternteil und erlaube diesen Anruf. Der Ton wird nicht gespeichert. Der Text bleibt bei mir, und ich kann ihn löschen.",
- "ConsentSave": "Ich gebe die Einwilligung",
- "Start": "Anruf starten",
- "NoConsent": "Zuerst die Einwilligung.",
- "Wishes": "Wünsche",
- "Gifts": "Geschenkideen",
- "Calls": "Anrufe",
- "Open": "Öffnen",
- "DeleteChild": "Kind entfernen",
- "DeleteAll": "Alle meine Daten löschen",
- "DeleteConfirm": "Ich verstehe, dass das nicht rückgängig gemacht werden kann",
- "Export": "Meine Daten herunterladen",
- "CallTitle": "Ein Anruf mit dem Weihnachtsmann",
- "CallLead": "Im Wechsel sprechen. Er fragt nicht nach einer Adresse, einer Schule oder einem Nachnamen.",
- "Say": "Sagen",
- "Placeholder": "Hier tippen, wenn das Mikrofon leise ist",
- "End": "Anruf beenden",
- "You": "Kind",
- "SantaName": "Weihnachtsmann",
- "ParentNote": "Ein Elternteil bleibt beim Anruf dabei. Das Gespräch ist für das Kind. Die Wunschliste ist für den Erwachsenen.",
- "TranscriptTitle": "Transkript",
- "ContactLabel": "Kontakt",
- "SandboxNote": "LiveAvatar-Sandbox: Das Gesicht auf dem Bildschirm ist der Test-Avatar. Schaltet die Sandbox aus für den normalen Weihnachtsmann.",
- "LiveConnect": "Video und Mikrofon des Weihnachtsmanns verbinden",
- "LiveBusy": "Verbinde mit dem Weihnachtsmann…",
- "LiveOn": "Der Weihnachtsmann ist dran. Fang an zu sprechen.",
- "LiveFail": "Video konnte nicht verbinden. Du kannst unten tippen.",
- "LiveMicFail": "Mikrofon nicht verfügbar. Du kannst unten tippen.",
- "HeroAlt": "Weihnachtsmann am Kamin",
- "CallSanta": "Weihnachtsmann anrufen!",
- "Calling": "Rufe an…",
- "PickWho": "Wer ruft an?",
- "Hangup": "Tschüss!",
- "MuteLabel": "Leise",
- "TalkLabel": "Sprechen",
- "ParentArea": "Eltern",
- "TypeLabel": "Tippen",
- "CCLabel": "Untertitel",
- "HoHoHo": "Ho ho ho!",
- "Saved": "Gespeichert",
- "Deleted": "Gelöscht",
- "Notices": {
-  "full": "Russisch nutzt den LiveAvatar-Vollmodus, weil Jutusta kein Russisch spricht.",
-  "full_en": "Englisch nutzt den LiveAvatar-Vollmodus, weil der Jutusta-Schlüssel fehlt.",
-  "lite": "Live-Avatar. Die estnischen und englischen Stimmen kommen von Jutusta.",
-  "mock_et_needs_jutusta": "Das estnische Video braucht die Jutusta-Stimme. Der Weihnachtsmann antwortet vorerst im Text.",
-  "mock_live_failed": "Der Videodienst hat nicht geantwortet. Der Anruf geht im Text weiter, und das Transkript wird weiter gespeichert.",
-  "mock_needs_public": "Video in dieser Sprache braucht eine öffentliche Seitenadresse, damit LiveAvatar Mistral nach der Antwort fragen kann. Dieser Anruf ist vorerst Text.",
-  "mock_no_avatar": "Demo: kein LiveAvatar-Schlüssel, deshalb antwortet der Weihnachtsmann im Text auf dieser Seite."
- },
- "P": {
-  "Area": "Eltern & Erziehungsberechtigte",
-  "AreaShort": "Eltern",
-  "GateLead": "Hier fügen Eltern Kinder hinzu, lesen die Chats mit dem Weihnachtsmann und sehen Wunschlisten mit Geschenkideen.",
-  "KidsNote": "Kinder melden sich nie an. Sie rufen einfach den Weihnachtsmann an. Dieser Bereich ist nur für Erwachsene.",
-  "GateSignIn": "Anmelden",
-  "GateCreate": "Konto erstellen",
-  "GoogleBtn": "Mit Google fortfahren",
-  "Or": "oder",
-  "UnlockTitle": "Nur für Erwachsene",
-  "UnlockLead": "Bitte bestätige, dass du es bist. Gib dein Passwort ein, um den Eltern-Bereich zu öffnen. Er schließt sich von selbst nach 30 ruhigen Minuten.",
-  "UnlockBtn": "Öffnen",
-  "ErrUnlock": "Dieses Passwort hat nicht gepasst.",
-  "BackToSanta": "Zurück zum Weihnachtsmann",
-  "TabKids": "Kinder",
-  "TabCalls": "Anrufe",
-  "TabGifts": "Wünsche & Geschenke",
-  "TabSettings": "Einstellungen",
-  "Hello": "Hallo",
-  "StatKids": "Kinder",
-  "StatCalls": "Anrufe",
-  "StatWishes": "Wünsche",
-  "StatMinutes": "Minuten mit dem Weihnachtsmann",
-  "ChildrenTitle": "Kinder",
-  "ConsentOK": "Einwilligung gegeben",
-  "ConsentNo": "Einwilligung nötig",
-  "LastCall": "Letzter Anruf",
-  "NeverCalled": "Noch keine Anrufe",
-  "EditBtn": "Bearbeiten",
-  "AddFirst": "Füge dein erstes Kind hinzu, und der Weihnachtsmann wartet auf den Anruf.",
-  "CallsTitle": "Anrufverlauf",
-  "CallsLead": "Jeder Chat mit dem Weihnachtsmann kann hier gelesen werden. Nur du kannst ihn sehen.",
-  "NoCalls": "Noch keine Anrufe. Wenn ein Kind den Weihnachtsmann anruft, erscheint der Chat hier.",
-  "ReadTranscript": "Chat lesen",
-  "NoLines": "In diesem Anruf wurden keine Zeilen aufgezeichnet.",
-  "GiftsTitle": "Wünsche & Geschenkideen",
-  "GiftsLead": "Was jedes Kind dem Weihnachtsmann gesagt hat und was du bekommen könntest. Kinder sehen das nie.",
-  "NoWishes": "Noch keine Wünsche. Sie erscheinen nach einem Chat mit dem Weihnachtsmann.",
-  "BuyBtn": "Kaufen",
-  "LettersTitle": "Briefe an den Weihnachtsmann",
-  "GiftNote": "Links öffnen eine Shop-Suche. Du wählst, was du kaufst.",
-  "NoLetters": "Noch keine Briefe.",
-  "NoGifts": "Noch keine Ideen.",
-  "SettingsTitle": "Einstellungen",
-  "SignInMethods": "Anmeldemethoden",
-  "PasswordSet": "Passwort ist gesetzt",
-  "PasswordNone": "Kein Passwort, du meldest dich mit Google an",
-  "Connected": "Google ist verbunden",
-  "ConnectGoogle": "Google verbinden",
-  "NotConnected": "Google ist nicht verbunden",
-  "DataTitle": "Deine Daten",
-  "LockBtn": "Eltern-Bereich sperren",
-  "LockNote": "Er sperrt sich auch von selbst nach 30 Minuten und wann immer ein Kind den Weihnachtsmann öffnet.",
-  "EditChild": "Kinderprofil",
-  "SaveBtn": "Speichern",
-  "Back": "← Kinder",
-  "BackCalls": "← Anrufe",
-  "GoogleFail": "Google-Anmeldung hat nicht funktioniert. Bitte versuch es noch einmal.",
-  "GoogleExists": "Mit dieser E-Mail gibt es schon ein Passwort-Konto. Melde dich mit dem Passwort an und verbinde dann Google in den Einstellungen.",
-  "GoogleTaken": "Dieses Google-Konto ist schon mit einem anderen Profil verknüpft.",
-  "GoogleSoon": "Google-Anmeldung kommt bald.",
-  "ChildCalls": "Die Anrufe dieses Kindes",
-  "SignedInAs": "Angemeldet als",
-  "DangerTitle": "Löschung",
-  "Sister": "Schwesterkanal: Tehisaru.tv – Estnisches KI-News-TV (Beta)"
- },
- "ErrEmail": "Gib eine echte E-Mail-Adresse ein.",
- "ErrPassword": "Nimm mindestens 8 Zeichen.",
- "ErrMatch": "Die Passwörter stimmen nicht überein.",
- "ErrLogin": "Diese E-Mail oder dieses Passwort passt nicht.",
- "ErrName": "Nur ein Vorname, ohne Zahlen.",
- "ErrAge": "Das Alter sollte zwischen 1 und 120 liegen.",
- "ErrLimitChild": "Der Weihnachtsmann hat heute schon viel geplaudert 🎅 Ruf morgen wieder an!",
- "ErrLimitDay": "Der Weihnachtsmann ruht sich heute aus 😴 Ruf morgen wieder an!",
- "ErrLimitNow": "Die Leitung des Weihnachtsmanns ist gerade besetzt 📞 Versuch es in ein paar Minuten noch einmal!",
- "ErrConsent": "Ein Elternteil muss zuerst zustimmen.",
- "ErrGeneric": "Das hat nicht geklappt. Bitte versuch es noch einmal.",
- "CallTrouble": "Der Weihnachtsmann konnte gerade nicht abnehmen 😴 Versuch es in einer Minute noch einmal.",
- "CallOK": "OK",
- "MicAsk": "Drück im Browser auf „Erlauben“, damit der Weihnachtsmann dich hören kann 🎤"
+  "ErrEmail": "Gib eine echte E-Mail-Adresse ein.",
+  "ErrPassword": "Nimm mindestens 8 Zeichen.",
+  "ErrMatch": "Die Passwörter stimmen nicht überein.",
+  "ErrLogin": "Diese E-Mail oder dieses Passwort passt nicht.",
+  "ErrName": "Nur ein Vorname, ohne Zahlen.",
+  "ErrAge": "Das Alter sollte zwischen 1 und 120 liegen.",
+  "ErrLimitChild": "Der Weihnachtsmann hat heute schon viel geplaudert 🎅 Ruf morgen wieder an!",
+  "ErrLimitDay": "Der Weihnachtsmann ruht sich heute aus 😴 Ruf morgen wieder an!",
+  "ErrLimitNow": "Die Leitung des Weihnachtsmanns ist gerade besetzt 📞 Versuch es in ein paar Minuten noch einmal!",
+  "ErrConsent": "Ein Elternteil muss zuerst zustimmen.",
+  "ErrGeneric": "Das hat nicht geklappt. Bitte versuch es noch einmal.",
+  "CallTrouble": "Der Weihnachtsmann konnte gerade nicht abnehmen 😴 Versuch es in einer Minute noch einmal.",
+  "CallOK": "OK",
+  "MicAsk": "Drück im Browser auf „Erlauben“, damit der Weihnachtsmann dich hören kann 🎤",
+  "NavAbout": "Über uns",
+  "NavEvals": "Evaluationen",
+  "NavMethodology": "Methodik"
 }
