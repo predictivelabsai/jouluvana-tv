@@ -41,6 +41,8 @@ var nativeApps = map[string]string{
 	"joulupukki.app": "Joulupukki.app", "perenoel.app": "Père Noël.app",
 	"jultomten.app": "Jultomten.app", "julemanden.app": "Julemanden.app",
 	"kaledusenelis.app": "Kalėdų Senelis.app", "salavecis.app": "Salavecis.app",
+	"babbonatale.chat": "BabboNatale.chat", "llamapapanoel.chat": "LlamaPapaNoel.chat",
+	"papainoel.chat": "PapaiNoel.chat", "painatal.chat": "PaiNatal.chat", "weihnachtsmann.chat": "Weihnachtsmann.chat",
 }
 
 func (s *Server) webManifest(w http.ResponseWriter, r *http.Request) {
@@ -147,6 +149,14 @@ func installCopy(lang string) (app, ios, close string) {
 		return "Įdiegti programėlę", "Paliesk Bendrinti, tada „Į pradžios ekraną“", "Uždaryti"
 	case "lv":
 		return "Instalēt lietotni", "Pieskaries Kopīgot, tad „Pievienot sākuma ekrānam“", "Aizvērt"
+	case "it":
+		return "Installa l’app", "Tocca Condividi, poi “Aggiungi alla schermata Home”", "Chiudi"
+	case "es":
+		return "Instalar la app", "Toca Compartir y luego “Añadir a pantalla de inicio”", "Cerrar"
+	case "pt":
+		return "Instalar a app", "Toca em Partilhar e depois em “Adicionar ao ecrã principal”", "Fechar"
+	case "de":
+		return "App installieren", "Tippe auf Teilen, dann auf „Zum Home-Bildschirm“", "Schließen"
 	case "ru":
 		return "Установить приложение", "Нажми «Поделиться», затем «На экран „Домой“»", "Закрыть"
 	case "en":

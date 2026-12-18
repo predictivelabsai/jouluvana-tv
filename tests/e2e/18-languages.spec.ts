@@ -1,15 +1,15 @@
 import { test, expect, ANON, hostInfo } from './helpers';
 
-// Six added languages (fi fr sv da lt lv): render, own footer links, nine-language menu, path switching on staging,
+// Added languages (fi fr sv da lt lv it es pt de): render, own footer links, thirteen-language menu, path switching on staging,
 // roots keep the host default, legal pages exist, no tehisaru.tv outside the footer.
-const NEW = ['fi', 'fr', 'sv', 'da', 'lt', 'lv'];
-const ALL = ['et', 'en', 'fi', 'sv', 'da', 'fr', 'lt', 'lv', 'ru'];
+const NEW = ['fi', 'fr', 'sv', 'da', 'lt', 'lv', 'it', 'es', 'pt', 'de'];
+const ALL = ['et', 'en', 'fi', 'sv', 'da', 'fr', 'lt', 'lv', 'it', 'es', 'pt', 'de', 'ru'];
 
 test.describe('[langs] six more languages', () => {
   test.use({ storageState: ANON });
 
   for (const l of NEW) {
-    test(`/${l}/ renders with its own copy, footer links and nine-language menu`, async ({ page }) => {
+    test(`/${l}/ renders with its own copy, footer links and thirteen-language menu`, async ({ page }) => {
       const res = await page.goto(`/${l}/`);
       expect(res!.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', l);
@@ -42,7 +42,7 @@ test.describe('[langs] six more languages', () => {
     for (const l of ['et', 'en', 'ru']) expect((await request.get(`/${l}/`)).status()).toBe(200);
   });
 
-  test('sitemap lists all nine languages', async ({ request }) => {
+  test('sitemap lists all thirteen languages', async ({ request }) => {
     const t = await (await request.get('/sitemap.xml')).text();
     for (const l of ALL) expect(t).toContain(`/${l}/`);
   });
