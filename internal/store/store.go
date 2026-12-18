@@ -62,6 +62,8 @@ type Call struct {
 	Notice          string
 	Day             string
 	Profile         string
+	EndReason       string
+	ClientTelemetry string
 }
 
 // Line is one transcript row.
@@ -177,8 +179,20 @@ func (s *Store) migrate() error {
 	if _, err := s.db.Exec(schema); err != nil {
 		return err
 	}
-	_, err := s.db.Exec(adminSchema)
-	return err
+	if _, err := s.db.Exec(adminSchema); err != nil {
+		return err
+	}
+	if _, err := s.db.Exec(traceSchema); err != nil {
+		return err
+	}
+	// Safe additive column migrations for existing databases (SQLite & Postgres).
+	for _, stmt := range []string{
+		"ALTER TABLE calls ADD COLUMN end_reason TEXT NOT NULL DEFAULT ''",
+		"ALTER TABLE calls ADD COLUMN client_telemetry TEXT NOT NULL DEFAULT ''",
+	} {
+		_, _ = s.db.Exec(stmt)
+	}
+	return nil
 }
 
 const schema = `
@@ -223,7 +237,9 @@ CREATE TABLE IF NOT EXISTS calls (
   provider_session TEXT NOT NULL DEFAULT '',
   notice TEXT NOT NULL DEFAULT '',
   day TEXT NOT NULL,
-  profile TEXT NOT NULL DEFAULT 'ee'
+  profile TEXT NOT NULL DEFAULT 'ee',
+  end_reason TEXT NOT NULL DEFAULT '',
+  client_telemetry TEXT NOT NULL DEFAULT ''
 );
 CREATE TABLE IF NOT EXISTS call_flags (
   id TEXT PRIMARY KEY,

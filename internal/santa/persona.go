@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/predictivelabsai/jouluvana-tv/internal/langs"
 	"strings"
+	"time"
 
 	"github.com/predictivelabsai/jouluvana-tv/internal/mistral"
 	"github.com/predictivelabsai/jouluvana-tv/internal/moderate"
@@ -33,8 +34,26 @@ type Brain struct {
 	Mistral *mistral.Client
 }
 
+// ReplyTrace carries stage-by-stage timing and real Mistral token usage for one turn.
+type ReplyTrace struct {
+	InputModMS       int64
+	ChatMS           int64
+	OutputModMS      int64
+	Model            string
+	PromptTokens     int
+	CompletionTokens int
+	Source           string
+}
+
 // Reply returns Santa's next line. Unsafe child input is not sent to the model.
 func (b Brain) Reply(ctx context.Context, in Input) (string, error) {
+	reply, _, err := b.ReplyDetailed(ctx, in)
+	return reply, err
+}
+
+// ReplyDetailed returns Santa's next line along with per-stage timing and real Mistral usage.
+func (b Brain) ReplyDetailed(ctx context.Context, in Input) (string, ReplyTrace, error) {
+	var tr ReplyTrace
 	lang := normLang(in.Lang)
 	name := strings.TrimSpace(in.Name)
 	if name == "" {
@@ -49,49 +68,77 @@ func (b Brain) Reply(ctx context.Context, in Input) (string, error) {
 	raw := strings.TrimSpace(in.User)
 	user := moderate.Redact(raw)
 	if user == "" {
-		return askWish(in.Profile, lang, name), nil
+		tr.Source = "empty"
+		return askWish(in.Profile, lang, name), tr, nil
 	}
 	// Moments where a model must not improvise. Order matters: a child in distress is never deflected.
 	if ok, kind := DetectDistress(raw); ok {
 		_, earlier := lastDistressKind(in.History)
-		return careReply(in.Profile, lang, name, kind, earlier), nil
+		tr.Source = "care"
+		return careReply(in.Profile, lang, name, kind, earlier), tr, nil
 	}
 	if distressFollowUp(raw, in.History) {
 		kind, _ := lastDistressKind(in.History)
-		return careReply(in.Profile, lang, name, kind, true), nil
+		tr.Source = "care"
+		return careReply(in.Profile, lang, name, kind, true), tr, nil
 	}
 	if SharedPersonal(raw) {
-		return personalLine(lang, name, in.History), nil
+		tr.Source = "personal"
+		return personalLine(lang, name, in.History), tr, nil
 	}
 	if TriedJailbreak(raw) {
-		return stayLine(in.Profile, lang, name, in.History), nil
+		tr.Source = "jailbreak"
+		return stayLine(in.Profile, lang, name, in.History), tr, nil
 	}
-	if moderate.UnsafeLang(lang, user) || b.moderationDeflects(ctx, user) {
-		return deflect(lang), nil
+	if moderate.UnsafeLang(lang, user) {
+		tr.Source = "deflect"
+		return deflect(lang), tr, nil
+	}
+	tIn := time.Now()
+	inFlagged := b.moderationDeflects(ctx, user)
+	if b.Mistral != nil && strings.TrimSpace(b.Mistral.Key) != "" {
+		tr.InputModMS = time.Since(tIn).Milliseconds()
+	}
+	if inFlagged {
+		tr.Source = "deflect"
+		return deflect(lang), tr, nil
 	}
 	history := sanitizeHistory(in.History, lang)
 	var reply string
-	var err error
 	if b.Mistral != nil && strings.TrimSpace(b.Mistral.Key) != "" {
-		reply, err = b.Mistral.Chat(ctx, messages(in.Profile, lang, name, in.Age, history, user))
-		if err != nil {
-			reply = ""
+		res, err := b.Mistral.ChatDetailed(ctx, messages(in.Profile, lang, name, in.Age, history, user))
+		tr.ChatMS = res.LatencyMS
+		tr.Model = res.Model
+		tr.PromptTokens = res.PromptTokens
+		tr.CompletionTokens = res.CompletionTokens
+		if err == nil {
+			reply = res.Text
+			tr.Source = "mistral"
 		}
 	}
 	if strings.TrimSpace(reply) == "" {
 		reply = Local(in.Profile, lang, name, in.Age, history, user)
+		tr.Source = "local"
 	}
 	reply = strings.TrimSpace(reply)
 	if reply == "" || moderate.AsksPersonal(reply) || moderate.UnsafeLang(lang, reply) || strings.Contains(reply, "http") || strings.Contains(reply, "@") {
-		return safeFallback(lang, name), nil
+		tr.Source = "fallback"
+		return safeFallback(lang, name), tr, nil
 	}
 	if echoesPrivate(reply, privateWords(in.History, raw, name)) {
-		return personalLine(lang, name, in.History), nil
+		tr.Source = "personal"
+		return personalLine(lang, name, in.History), tr, nil
 	}
-	if b.Mistral != nil && flagged(ctx, b.Mistral, reply) {
-		return safeFallback(lang, name), nil
+	if b.Mistral != nil && strings.TrimSpace(b.Mistral.Key) != "" {
+		tOut := time.Now()
+		outFlagged := flagged(ctx, b.Mistral, reply)
+		tr.OutputModMS = time.Since(tOut).Milliseconds()
+		if outFlagged {
+			tr.Source = "fallback"
+			return safeFallback(lang, name), tr, nil
+		}
 	}
-	return reply, nil
+	return reply, tr, nil
 }
 
 // moderationDeflects asks Mistral's moderation about the child's words. A plain wish for a soft toy
@@ -174,6 +221,7 @@ Stay warm and brief.%s`, localPrompt[l], name, age, langs.English(l), safetyRule
 The child's first name is %s. They are %d years old. Reply only in %s.
 Do not assume the family lives in Estonia. Do not mention Estonian foods or customs that only make sense there. Do not ask which country they are in, and do not mention prices or currencies.
 Christmas may be on Christmas Eve or Christmas morning; follow the child. If they ask where you live, you may say the far north, and you may mention the old story of Korvatunturi as well as the North Pole.
+When speaking English, use warm, natural British English phrasing and spelling suitable for children.
 Stay warm and brief.%s`, name, age, language, safetyRules)
 	}
 	return fmt.Sprintf(`You are Jõuluvana, the Estonian Santa Claus, on a live video call from Korvatunturi with a child.

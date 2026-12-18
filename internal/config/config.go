@@ -8,10 +8,12 @@ import (
 )
 
 const (
-	DefaultPort            = "5032"
-	DefaultAvatarID        = "1c690fe7-23e0-49f9-bfba-14344450285b" // Santa Fireplace Front
-	SandboxAvatarID        = "dd73ea75-1218-4ef3-92ce-606d5f7fbc0a" // LiveAvatar sandbox (Wayne)
-	DefaultJutustaVoice    = "tanel"
+	DefaultPort         = "5032"
+	DefaultAvatarID     = "1c690fe7-23e0-49f9-bfba-14344450285b" // Santa Fireplace Front
+	SandboxAvatarID     = "dd73ea75-1218-4ef3-92ce-606d5f7fbc0a" // LiveAvatar sandbox (Wayne)
+	DefaultJutustaVoice = "tanel"
+	// LiveAvatar preset "Daniel" (British English male voice, verified via GET /v1/voices).
+	DefaultEnglishVoiceID  = "4033082c-4549-459b-bde4-df8caceadbd6"
 	DefaultMistralModel    = "mistral-small-latest"
 	DefaultModerationModel = "mistral-moderation-2603"
 	DefaultGiftTemplate    = "https://www.google.com/search?q={query}&hl={lang}"
@@ -44,6 +46,7 @@ type Config struct {
 	AvatarID            string
 	SandboxAvatarID     string
 	LiveAvatarVoiceID   string
+	LiveAvatarVoiceEN   string
 	LiveAvatarLLMConfig string
 	LiveAvatarContextRU string
 	LiveAvatarContextEN string
@@ -104,6 +107,7 @@ func Load() Config {
 		AvatarID:            env("LIVEAVATAR_AVATAR_ID", DefaultAvatarID),
 		SandboxAvatarID:     env("LIVEAVATAR_SANDBOX_AVATAR_ID", SandboxAvatarID),
 		LiveAvatarVoiceID:   os.Getenv("LIVEAVATAR_VOICE_ID"),
+		LiveAvatarVoiceEN:   env("LIVEAVATAR_VOICE_ID_EN", DefaultEnglishVoiceID),
 		LiveAvatarLLMConfig: os.Getenv("LIVEAVATAR_LLM_CONFIGURATION_ID"),
 		LiveAvatarContextRU: os.Getenv("LIVEAVATAR_CONTEXT_ID_RU"),
 		LiveAvatarContextEN: os.Getenv("LIVEAVATAR_CONTEXT_ID_EN"),
@@ -178,6 +182,15 @@ func (c Config) PublicBase() bool {
 	return !strings.Contains(u, "://localhost") &&
 		!strings.Contains(u, "://127.0.0.1") &&
 		!strings.Contains(u, "://[::1]")
+}
+
+// VoiceFor returns the LiveAvatar FULL-mode voice ID for a language.
+// English uses a British English preset by default; other FULL-mode languages use LIVEAVATAR_VOICE_ID (or the avatar's stock Santa voice when empty).
+func (c Config) VoiceFor(lang string) string {
+	if lang == "en" && strings.TrimSpace(c.LiveAvatarVoiceEN) != "" {
+		return strings.TrimSpace(c.LiveAvatarVoiceEN)
+	}
+	return strings.TrimSpace(c.LiveAvatarVoiceID)
 }
 
 // AvatarFor returns the id to put on a session token.

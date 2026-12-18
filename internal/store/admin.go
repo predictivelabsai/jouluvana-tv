@@ -250,6 +250,8 @@ type Totals struct {
 	ActiveParents30, ActiveChildren30 int
 	Insights, Flagged                 int
 	ClassifierIn, ClassifierOut       int
+	RealMistralIn, RealMistralOut     int
+	RecordedTurns                     int
 }
 
 // AdminTotals counts everything. day7 and day30 are Tallinn days (YYYY-MM-DD).
@@ -266,6 +268,7 @@ func (s *Store) AdminTotals(day7, day30 string) (Totals, error) {
 		{`SELECT COUNT(DISTINCT parent_id), COUNT(DISTINCT child_id) FROM calls WHERE day >= ?`, []any{day7}, []any{&t.ActiveParents7, &t.ActiveChildren7}},
 		{`SELECT COUNT(DISTINCT parent_id), COUNT(DISTINCT child_id) FROM calls WHERE day >= ?`, []any{day30}, []any{&t.ActiveParents30, &t.ActiveChildren30}},
 		{`SELECT COUNT(*), COALESCE(SUM(CASE WHEN flag_personal = 1 OR flag_distress = 1 OR flag_unsafe = 1 THEN 1 ELSE 0 END),0), COALESCE(SUM(tokens_in),0), COALESCE(SUM(tokens_out),0) FROM call_insights`, nil, []any{&t.Insights, &t.Flagged, &t.ClassifierIn, &t.ClassifierOut}},
+		{`SELECT COALESCE(SUM(prompt_tokens),0), COALESCE(SUM(completion_tokens),0), COUNT(*) FROM call_turns`, nil, []any{&t.RealMistralIn, &t.RealMistralOut, &t.RecordedTurns}},
 	}
 	for _, x := range qs {
 		if err := s.db.QueryRow(s.q(x.q), x.args...).Scan(x.dst...); err != nil {
@@ -300,7 +303,7 @@ func (s *Store) AdminCalls(f CallFilter) ([]AdminCall, error) {
 	if f.Limit <= 0 || f.Limit > 500 {
 		f.Limit = 100
 	}
-	q := `SELECT c.id, c.child_id, c.parent_id, c.language, c.mode, c.sandbox, c.max_seconds, c.started_at, c.ended_at, c.duration_sec, c.provider_session, c.notice, c.day, c.profile,
+	q := `SELECT c.id, c.child_id, c.parent_id, c.language, c.mode, c.sandbox, c.max_seconds, c.started_at, c.ended_at, c.duration_sec, c.provider_session, c.notice, c.day, c.profile, c.end_reason, c.client_telemetry,
 		COALESCE(ch.first_name,''), COALESCE(ch.age,0), COALESCE(p.email,''), (SELECT COUNT(*) FROM lines l WHERE l.call_id = c.id),
 		CASE WHEN i.call_id IS NULL THEN 0 ELSE 1 END, COALESCE(i.topics,'[]'), COALESCE(i.wish_categories,'[]'),
 		COALESCE(i.flag_personal,0), COALESCE(i.flag_distress,0), COALESCE(i.flag_unsafe,0), COALESCE(i.flag_notes,''), COALESCE(i.summary,''), COALESCE(i.method,'')
@@ -330,7 +333,7 @@ func (s *Store) AdminCalls(f CallFilter) ([]AdminCall, error) {
 		var a AdminCall
 		var sb, cl, fp, fd, fu int
 		var topics, cats string
-		if err := rows.Scan(&a.ID, &a.ChildID, &a.ParentID, &a.Language, &a.Mode, &sb, &a.MaxSeconds, &a.StartedAt, &a.EndedAt, &a.DurationSec, &a.ProviderSession, &a.Notice, &a.Day, &a.Profile,
+		if err := rows.Scan(&a.ID, &a.ChildID, &a.ParentID, &a.Language, &a.Mode, &sb, &a.MaxSeconds, &a.StartedAt, &a.EndedAt, &a.DurationSec, &a.ProviderSession, &a.Notice, &a.Day, &a.Profile, &a.EndReason, &a.ClientTelemetry,
 			&a.ChildName, &a.ChildAge, &a.Email, &a.LineCount, &cl, &topics, &cats, &fp, &fd, &fu, &a.Insight.Notes, &a.Insight.Summary, &a.Insight.Method); err != nil {
 			rows.Close()
 			return nil, err

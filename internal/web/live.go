@@ -5,6 +5,7 @@ import (
 	"io"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/coder/websocket"
 
@@ -48,7 +49,25 @@ func (s *Server) apiEnd(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "auth", http.StatusUnauthorized)
 		return
 	}
-	if err := s.Calls.End(r.Context(), p.ID, r.PathValue("id")); err != nil {
+	var reason, telemetry string
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
+		var body struct {
+			Reason    string          `json:"reason"`
+			Telemetry json.RawMessage `json:"telemetry"`
+		}
+		_ = json.NewDecoder(io.LimitReader(r.Body, 4096)).Decode(&body)
+		reason = body.Reason
+		if len(body.Telemetry) > 0 {
+			telemetry = string(body.Telemetry)
+		}
+	} else {
+		reason = r.FormValue("reason")
+		telemetry = r.FormValue("telemetry")
+	}
+	if reason == "" {
+		reason = "user_hangup"
+	}
+	if err := s.Calls.EndWithReason(r.Context(), p.ID, r.PathValue("id"), reason, telemetry); err != nil {
 		http.Error(w, "end", http.StatusBadRequest)
 		return
 	}
@@ -176,14 +195,17 @@ func (s *Server) llm(w http.ResponseWriter, r *http.Request) {
 		in.Name = ch.FirstName
 		in.Age = ch.Age
 	}
-	reply, err := s.Calls.Brain.Reply(r.Context(), in)
+	t0 := time.Now()
+	reply, tr, err := s.Calls.Brain.ReplyDetailed(r.Context(), in)
 	if err != nil || strings.TrimSpace(reply) == "" {
 		reply = santa.Opening(in.Profile, in.Lang, in.Name)
 	}
 	if matched.ID != "" && child.ID != "" && strings.TrimSpace(user) != "" {
 		s.Calls.Observe(matched.ID, hist, user)
-		_ = s.Store.AddLine(matched.ID, "child", moderate.Redact(strings.TrimSpace(user)))
+		redacted := moderate.Redact(strings.TrimSpace(user))
+		_ = s.Store.AddLine(matched.ID, "child", redacted)
 		_ = s.Store.AddLine(matched.ID, "santa", reply)
+		s.Calls.RecordFullTurn(matched.ID, in.Lang, len([]rune(redacted)), tr, time.Since(t0).Milliseconds())
 	}
 	if req.Stream {
 		w.Header().Set("Content-Type", "text/event-stream")
