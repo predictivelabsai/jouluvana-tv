@@ -1,8 +1,41 @@
-# Jõuluvana.tv
+# Jõuluvana.tv — European Sovereign Santa
 
-Estonian Santa calls for parents, plus a second host for an international audience. The program is a Go web server, the same shape as tehisaru-tv and valimised-tv: one container, Coolify, environment variables only.
+Video calls with Santa for children, run by their parents, in **13 languages**: Estonian, English, Finnish, Swedish, Danish, French, Lithuanian, Latvian, Italian, Spanish, Portuguese, German and Russian. Built and operated by **Predictive Labs OÜ** (Estonia), with a European LLM (Mistral AI) and Estonian speech technology (Jutusta) for the Estonian voice pipeline.
+
+The program is a Go web server: one container, Coolify, environment variables only.
 
 Without API keys the site still runs. Calls are text on the page, wishes are still saved, and nothing is charged.
+
+## Live sites
+
+| Language | Domain(s) | Santa |
+|---|---|---|
+| et | [jouluvana.tv](https://jouluvana.tv), [jouluvana.app](https://jouluvana.app) | Jõuluvana |
+| en | [talktosanta.tv](https://talktosanta.tv) | Santa |
+| fi | [joulupukki.app](https://joulupukki.app) | Joulupukki |
+| fr | [perenoel.app](https://perenoel.app) | le Père Noël |
+| sv | [jultomten.app](https://jultomten.app) | Jultomten |
+| da | [julemanden.app](https://julemanden.app) | Julemanden |
+| lt | [kaledusenelis.app](https://kaledusenelis.app) | Kalėdų Senelis |
+| lv | [salavecis.app](https://salavecis.app) | Salavecis |
+| it | [babbonatale.chat](https://babbonatale.chat) | Babbo Natale |
+| es | [llamapapanoel.chat](https://llamapapanoel.chat) | Papá Noel |
+| pt | [papainoel.chat](https://papainoel.chat), [painatal.chat](https://painatal.chat) | Papai Noel / Pai Natal |
+| de | [weihnachtsmann.chat](https://weihnachtsmann.chat) | der Weihnachtsmann |
+| ru | `/ru/` on any host (no separate domain) | Дед Мороз |
+
+Domains, language switching and sign-in per domain: [docs/LANGUAGES.md](docs/LANGUAGES.md).
+
+## Architecture
+
+- **Backend:** one Go process (`net/http`, embedded templates, CSS, fonts and the LiveKit browser client). Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- **LLM and moderation:** Mistral AI writes Santa's replies (`MISTRAL_MODEL`, default `mistral-small-latest`) and moderates the child's line and the reply (`mistral-moderation-2603`). Local rules always run as well: a word list, redaction of emails, phone numbers and Estonian personal codes, and fixed Santa lines for private-detail, distress and rule-breaking cases. Safety checks are in the child's language, with a local child helpline in care replies (Estonian uses Lasteabi 116 111).
+- **Video avatar:** HeyGen LiveAvatar renders Santa. The server creates session tokens; the browser only receives a LiveKit client token.
+  - **LITE mode** (Estonian, and English when Jutusta is configured): the browser microphone goes through the server to Jutusta realtime speech-to-text, Mistral writes the reply, Jutusta streaming text-to-speech returns the audio, and the server sends it to the avatar.
+  - **FULL mode** (Russian, Finnish, Swedish, Danish, French, Lithuanian, Latvian, Italian, Spanish, Portuguese, German): LiveAvatar does speech recognition and speech with its own multilingual voices, and asks this server for replies through `POST /api/llm/chat/completions`, which runs the same Santa brain and stores the transcript.
+- **Speech, Estonian:** [Jutusta](https://jutusta.ee) STT and TTS (Estonian and English).
+- **Database:** SQLite by default (pure Go), or Postgres when `DATABASE_URL` starts with `postgres://`.
+- **Privacy:** raw microphone audio is never stored. Parents own the account; children never sign in.
 
 ## Run
 
@@ -13,11 +46,9 @@ docker compose up --build
 
 Open http://localhost:5032 . Localhost uses the Estonian brand and Estonian as the default language. A parent can register with email and password, add a child, consent, and hold a mock call.
 
-To preview another host on the same process, send a `Host` header (or point DNS). The international hostname is not compiled in. `.env.example` uses `talktosanta.tv` only as a placeholder until the real name is chosen.
+To preview another host on the same process, send a `Host` header (or point DNS).
 
 ## Languages
-
-Nine languages, each but Russian on its own domain: see docs/LANGUAGES.md (domains, switching, sign-in per domain, calls, helplines).
 
 The language is the first path segment: `/et/`, `/ru/`, `/en/`.
 
@@ -114,3 +145,16 @@ go test ./...
 ```
 
 End-to-end tests and Santa conversation evals (the shipping gate): see [tests/README.md](tests/README.md). Short version: `cd tests/e2e && npm ci && E2E_TARGET=staging npm test`.
+
+
+## License
+
+This project is licensed under the [MIT License](LICENSE), Copyright (c) 2026 Predictive Labs OÜ.
+
+## Third-party notices
+
+The MIT license covers this repository's own code. Bundled third-party files keep their own licenses:
+
+- **LiveKit client 2.9.9** (`internal/web/static/livekit-client.umd.min.js`), © LiveKit, Inc., licensed under the Apache License 2.0. https://github.com/livekit/client-sdk-js
+- **Nunito** (The Nunito Project Authors), **Fredoka** (Milena Brandão, Hafontia), **Roboto** (Google) and **Fraunces** (The Fraunces Project Authors, bundled but currently unused), in `internal/web/static/fonts/`, each licensed under the SIL Open Font License 1.1. https://openfontlicense.org
+- Go module dependencies (see `go.mod`) keep their own licenses.

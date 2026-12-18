@@ -8,3 +8,8 @@
 llm_proxy_secret
 liveavatar_llm.json
 .DS_Store
+.env.*
+!.env.example
+*.pem
+*.key
+.demo-creds
