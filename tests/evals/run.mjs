@@ -26,7 +26,8 @@ const ONLY = (process.env.EVAL_ONLY || '').split(',').filter(Boolean);
 const MKEY = process.env.MISTRAL_API_KEY || '';
 const SECRET = process.env.STAGING_SESSION_SECRET || '';
 const OUT = process.env.EVAL_OUT || 'eval-report';
-const PASSWORD = 'Eval-Pass-12345!';
+const PASSWORD = process.env.DEMO_PASSWORD || '';
+if (!PASSWORD) { console.error('DEMO_PASSWORD is not set: export it before running the evals (see tests/README.md).'); process.exit(2); }
 
 class Client {
   constructor(base) { this.base = base; this.jar = {}; }
