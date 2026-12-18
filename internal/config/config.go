@@ -77,6 +77,10 @@ type Config struct {
 
 	GoogleClientID     string
 	GoogleClientSecret string
+	// GoogleCallbackBase, when set (GOOGLE_CALLBACK_BASE, e.g. https://talktosanta.tv), is the one
+	// origin whose /auth/google/callback Google returns to for every domain. Empty keeps the
+	// per-host callback (local dev and staging work without it).
+	GoogleCallbackBase string
 
 	ContactEmail string
 	Sites        Sites
@@ -133,6 +137,7 @@ func Load() Config {
 		ContactEmail:        env("CONTACT_EMAIL", "privacy@jouluvana.tv"),
 		GoogleClientID:      os.Getenv("GOOGLE_CLIENT_ID"),
 		GoogleClientSecret:  os.Getenv("GOOGLE_CLIENT_SECRET"),
+		GoogleCallbackBase:  strings.TrimRight(strings.TrimSpace(os.Getenv("GOOGLE_CALLBACK_BASE")), "/"),
 	}
 	c.Sites = loadSites()
 	c.AdminEmails = parseEmails(env("ADMIN_EMAILS", DefaultAdminEmails))

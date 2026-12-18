@@ -185,6 +185,9 @@ func (s *Store) migrate() error {
 	if _, err := s.db.Exec(traceSchema); err != nil {
 		return err
 	}
+	if _, err := s.db.Exec(googleSchema); err != nil {
+		return err
+	}
 	// Safe additive column migrations for existing databases (SQLite & Postgres).
 	for _, stmt := range []string{
 		"ALTER TABLE calls ADD COLUMN end_reason TEXT NOT NULL DEFAULT ''",
@@ -296,6 +299,32 @@ CREATE INDEX IF NOT EXISTS idx_calls_open ON calls(ended_at);
 CREATE INDEX IF NOT EXISTS idx_lines_call ON lines(call_id);
 CREATE INDEX IF NOT EXISTS idx_wishes_child ON wishes(child_id);
 CREATE INDEX IF NOT EXISTS idx_letters_parent ON letters(parent_id);
+`
+
+// googleSchema holds the short-lived, single-use Google sign-in state and cross-domain
+// handoff records. They live in the shared database so every domain (and every replica)
+// sees them. Only hashes of the state, handoff and browser-binding tokens are stored.
+const googleSchema = `
+CREATE TABLE IF NOT EXISTS google_oauth_states (
+  state_hash TEXT PRIMARY KEY,
+  nonce TEXT NOT NULL,
+  verifier TEXT NOT NULL,
+  lang TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  return_origin TEXT NOT NULL,
+  bind_hash TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS google_handoffs (
+  handoff_hash TEXT PRIMARY KEY,
+  sub TEXT NOT NULL,
+  email TEXT NOT NULL,
+  lang TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  return_origin TEXT NOT NULL,
+  bind_hash TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
 `
 
 func now() string { return time.Now().UTC().Format(time.RFC3339) }

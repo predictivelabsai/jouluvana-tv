@@ -173,6 +173,7 @@ func (s *Server) Handler() http.Handler {
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.FS(sub))))
 	mux.HandleFunc("GET /auth/google/start", s.googleStart)
 	mux.HandleFunc("GET /auth/google/callback", s.googleCallback)
+	mux.HandleFunc("GET /auth/google/finish", s.googleFinish)
 	mux.HandleFunc("POST /api/llm/chat/completions", s.llm)
 	mux.HandleFunc("POST /api/calls/{id}/turn", s.apiTurn)
 	mux.HandleFunc("POST /api/calls/{id}/end", s.apiEnd)
