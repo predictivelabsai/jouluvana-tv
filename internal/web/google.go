@@ -42,8 +42,43 @@ func (s *Server) googleBase(r *http.Request) string {
 	return s.Cfg.BaseURL
 }
 
+// googleRedirectURI is the redirect_uri sent to Google, both when the browser is sent
+// there and when the code is exchanged. With GOOGLE_CALLBACK_BASE set it is always that
+// one origin's callback, so Google only needs a single registered redirect URI.
 func (s *Server) googleRedirectURI(r *http.Request) string {
+	if s.Cfg.GoogleCallbackBase != "" {
+		return s.Cfg.GoogleCallbackBase + "/auth/google/callback"
+	}
 	return s.googleBase(r) + "/auth/google/callback"
+}
+
+// googleCentral reports whether Google sign-in goes through the central callback.
+func (s *Server) googleCentral() bool { return s.Cfg.GoogleCallbackBase != "" }
+
+// requestOrigin is the origin of the current request, built like googleBase.
+func (s *Server) requestOrigin(r *http.Request) string {
+	host := hostOf(r)
+	if s.secure() && s.Cfg.Sites.Public[host] {
+		return "https://" + host
+	}
+	return s.Cfg.BaseURL
+}
+
+// googleReturnTrusted reports whether a sign-in may start on, or return to, host.
+func (s *Server) googleReturnTrusted(host string) bool {
+	if s.secure() {
+		return s.Cfg.Sites.Public[host]
+	}
+	u, err := url.Parse(s.Cfg.BaseURL)
+	return err == nil && configHost(u.Host) == host
+}
+
+func originHost(origin string) string {
+	u, err := url.Parse(origin)
+	if err != nil || u.Scheme == "" || u.Host == "" || u.Path != "" || u.RawQuery != "" {
+		return ""
+	}
+	return configHost(u.Host)
 }
 
 func b64(b []byte) string { return base64.RawURLEncoding.EncodeToString(b) }
@@ -69,6 +104,10 @@ func (s *Server) googleStart(w http.ResponseWriter, r *http.Request) {
 		}
 	default:
 		mode = "signin"
+	}
+	if s.googleCentral() {
+		s.googleStartCentral(w, r, lang, mode)
+		return
 	}
 	state, _, err1 := auth.NewToken()
 	nonce, _, err2 := auth.NewToken()
@@ -208,6 +247,10 @@ func (s *Server) googleCallback(w http.ResponseWriter, r *http.Request) {
 		s.flash(w, code)
 		http.Redirect(w, r, langPath(lang, to), http.StatusFound)
 	}
+	if s.googleCentral() {
+		s.googleCallbackCentral(w, r)
+		return
+	}
 	q := r.URL.Query()
 	if state == "" || !auth.Equal(state, q.Get("state")) {
 		fail("gfail", "/account/login")
@@ -217,16 +260,24 @@ func (s *Server) googleCallback(w http.ResponseWriter, r *http.Request) {
 		fail("gfail", "/parents")
 		return
 	}
+	code := q.Get("code")
+	s.googleComplete(w, r, lang, mode, func() (googleClaims, error) { return s.googleExchange(r, code, verifier, nonce) })
+}
+
+// googleComplete finishes sign-in on the host whose cookies the browser holds: the
+// callback host in the legacy and same-origin flows, or the return host in finish.
+// exchange returns the verified Google claims (or the claims carried by a handoff).
+func (s *Server) googleComplete(w http.ResponseWriter, r *http.Request, lang, mode string, exchange func() (googleClaims, error)) {
+	fail := func(code, to string) {
+		s.flash(w, code)
+		http.Redirect(w, r, langPath(lang, to), http.StatusFound)
+	}
 	if mode == "admin" {
-		if q.Get("error") != "" || q.Get("code") == "" {
-			s.adminRefuse(w, r, "Google sign-in was cancelled.")
-			return
-		}
-		claims, err := s.googleExchange(r, q.Get("code"), verifier, nonce)
+		claims, err := exchange()
 		s.adminGoogleDone(w, r, claims, err)
 		return
 	}
-	claims, err := s.googleExchange(r, q.Get("code"), verifier, nonce)
+	claims, err := exchange()
 	if err != nil {
 		fail("gfail", "/account/login")
 		return
