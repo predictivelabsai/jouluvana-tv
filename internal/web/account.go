@@ -135,7 +135,12 @@ func (s *Server) endCall(w http.ResponseWriter, r *http.Request, v *view, p *sto
 		http.Redirect(w, r, langPath(v.Lang, "/"), http.StatusFound)
 		return
 	}
-	_ = s.Calls.End(r.Context(), p.ID, active.ID)
+	reason := strings.TrimSpace(r.FormValue("reason"))
+	if reason == "" {
+		reason = "user_hangup"
+	}
+	telemetry := strings.TrimSpace(r.FormValue("telemetry"))
+	_ = s.Calls.EndWithReason(r.Context(), p.ID, active.ID, reason, telemetry)
 	http.Redirect(w, r, langPath(v.Lang, "/"), http.StatusFound)
 }
 

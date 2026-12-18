@@ -54,10 +54,20 @@ func (c Client) base() string {
 	return b
 }
 
-// Chat returns the assistant text. A 403 from guardrails becomes ErrBlocked.
-func (c Client) Chat(ctx context.Context, messages []Message) (string, error) {
+// ChatResult holds the assistant text plus real model and token usage returned by Mistral.
+type ChatResult struct {
+	Text             string
+	Model            string
+	PromptTokens     int
+	CompletionTokens int
+	LatencyMS        int64
+}
+
+// ChatDetailed returns the assistant text, actual model name, token usage, and latency.
+// A 403 from guardrails becomes ErrBlocked.
+func (c Client) ChatDetailed(ctx context.Context, messages []Message) (ChatResult, error) {
 	if !c.enabled() {
-		return "", ErrNoKey
+		return ChatResult{}, ErrNoKey
 	}
 	model := c.Model
 	if model == "" {
@@ -71,36 +81,59 @@ func (c Client) Chat(ctx context.Context, messages []Message) (string, error) {
 	})
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.base()+"/chat/completions", bytes.NewReader(body))
 	if err != nil {
-		return "", err
+		return ChatResult{}, err
 	}
 	req.Header.Set("Authorization", "Bearer "+c.Key)
 	req.Header.Set("Content-Type", "application/json")
+	t0 := time.Now()
 	resp, err := c.http().Do(req)
+	elapsed := time.Since(t0).Milliseconds()
 	if err != nil {
-		return "", err
+		return ChatResult{Model: model, LatencyMS: elapsed}, err
 	}
 	defer resp.Body.Close()
 	raw, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 	if resp.StatusCode == http.StatusForbidden {
-		return "", ErrBlocked
+		return ChatResult{Model: model, LatencyMS: elapsed}, ErrBlocked
 	}
 	if resp.StatusCode != http.StatusOK {
-		return "", fmt.Errorf("mistral: status %d", resp.StatusCode)
+		return ChatResult{Model: model, LatencyMS: elapsed}, fmt.Errorf("mistral: status %d", resp.StatusCode)
 	}
 	var parsed struct {
+		Model   string `json:"model"`
 		Choices []struct {
 			Message struct {
 				Content string `json:"content"`
 			} `json:"message"`
 		} `json:"choices"`
+		Usage struct {
+			PromptTokens     int `json:"prompt_tokens"`
+			CompletionTokens int `json:"completion_tokens"`
+		} `json:"usage"`
 	}
 	if err := json.Unmarshal(raw, &parsed); err != nil {
-		return "", err
+		return ChatResult{Model: model, LatencyMS: elapsed}, err
 	}
 	if len(parsed.Choices) == 0 {
-		return "", errors.New("mistral: empty choices")
+		return ChatResult{Model: model, LatencyMS: elapsed}, errors.New("mistral: empty choices")
 	}
-	return strings.TrimSpace(parsed.Choices[0].Message.Content), nil
+	usedModel := strings.TrimSpace(parsed.Model)
+	if usedModel == "" {
+		usedModel = model
+	}
+	return ChatResult{
+		Text:             strings.TrimSpace(parsed.Choices[0].Message.Content),
+		Model:            usedModel,
+		PromptTokens:     parsed.Usage.PromptTokens,
+		CompletionTokens: parsed.Usage.CompletionTokens,
+		LatencyMS:        elapsed,
+	}, nil
+}
+
+// Chat returns the assistant text. A 403 from guardrails becomes ErrBlocked.
+func (c Client) Chat(ctx context.Context, messages []Message) (string, error) {
+	res, err := c.ChatDetailed(ctx, messages)
+	return res.Text, err
 }
 
 // Verdict is what Mistral's moderation says about one text.

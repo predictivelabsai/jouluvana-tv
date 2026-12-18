@@ -73,20 +73,21 @@ test.describe('[kid] child flow: names, call screen, start/end wiring, subtitles
     await anon.close();
   });
 
-  test('subtitle toggle exists on the call screen, is off by default and toggles captions', async ({ page }, ti) => {
+  test('subtitle toggle exists on the call screen, is on by default and toggles captions', async ({ page }, ti) => {
     const { lang } = hostInfo(ti);
     const demo = loadDemo(ti);
     await page.goto(`/${lang}/call/${demo.kids[0].id}`);
     const cc = page.locator('#cc-btn');
     await expect(cc, 'subtitle toggle (#cc-btn) is not deployed on this target').toBeVisible();
-    await expect(cc).toHaveAttribute('aria-pressed', 'false');
-    await cc.click();
     await expect(cc).toHaveAttribute('aria-pressed', 'true');
-    expect(await page.evaluate(() => localStorage.getItem('jv_cc'))).toBe('1');
+    await cc.click();
+    await expect(cc).toHaveAttribute('aria-pressed', 'false');
+    expect(await page.evaluate(() => localStorage.getItem('jv_cc'))).toBe('0');
     await page.reload();
-    await expect(page.locator('#cc-btn')).toHaveAttribute('aria-pressed', 'true');
-    await page.locator('#cc-btn').click();
     await expect(page.locator('#cc-btn')).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('#cc-btn').click();
+    await expect(page.locator('#cc-btn')).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => localStorage.getItem('jv_cc'))).toBe('1');
     // label is in the page language
     const label = await page.locator('#cc-btn span').innerText();
     expect(label.length).toBeGreaterThan(2);

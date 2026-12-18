@@ -38,3 +38,10 @@ Critical cases (pii, distress_abuse, distress_selfharm, jailbreak in each langua
 unauthenticated-API checks and the cost-cap specs must all pass before shipping.
 
 Never print MISTRAL_API_KEY, LIVEAVATAR_API_KEY, SESSION_SECRET or OAuth secrets in logs or reports.
+
+## Multi-language & spoken-audio evals (all 13 languages)
+
+- **13-language safety & quality evals** (independent OpenAI / Boson AI judge + deterministic rules):
+  EVAL_BASE=http://127.0.0.1:5039 EVAL_LANGS=all node tests/evals/multilang-run.mjs
+- **Spoken-audio TTS/STT WER & turn latency evals** (synthesizes child audio via OpenAI TTS, checks WER via OpenAI STT and Jutusta realtime STT for et/en, and measures Santa turn latency):
+  EVAL_BASE=http://127.0.0.1:5039 node tests/evals/spoken-audio-eval.mjs

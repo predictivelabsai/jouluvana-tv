@@ -97,7 +97,7 @@ func (s *Service) Start(ctx context.Context, parent store.Parent, child store.Ch
 	s.closeStale()
 	// A new tap replaces an earlier attempt for the same child (a call that never connected must not hold a slot).
 	if prev, err := s.Store.ActiveCallForChild(child.ID, parent.ID); err == nil {
-		_ = s.End(ctx, parent.ID, prev.ID)
+		_ = s.EndWithReason(ctx, parent.ID, prev.ID, "replaced_by_new_call", "")
 	}
 	loc := tallinn()
 	day := time.Now().In(loc).Format("2006-01-02")
@@ -179,8 +179,16 @@ func (s *Service) Start(ctx context.Context, parent store.Parent, child store.Ch
 	if call.Mode == "lite" || call.Mode == "full" {
 		go p.keepAlive()
 	}
+	logTrace("call_started", map[string]any{
+		"call_id":  call.ID,
+		"lang":     call.Language,
+		"mode":     call.Mode,
+		"provider": providerFor(call.Mode),
+		"sandbox":  call.Sandbox,
+		"notice":   call.Notice,
+	})
 	// The page connects within seconds of the tap. If nobody ever attaches, stop.
-	s.endIfAbandoned(call.ID, parent.ID, 45*time.Second)
+	s.endIfAbandoned(call.ID, parent.ID, 45*time.Second, "never_connected_timeout")
 	return call, nil
 }
 
@@ -200,7 +208,7 @@ func (s *Service) openLive(ctx context.Context, child store.Child, mode, lang, p
 	if err != nil {
 		return liveavatar.Session{}, err
 	}
-	return s.LA.StartFULL(ctx, avatar, s.Cfg.LiveAvatarVoiceID, contextID, llmID, langs.LiveAvatarCode(lang), s.Cfg.LiveAvatarSandbox, maxSec, map[string]string{
+	return s.LA.StartFULL(ctx, avatar, s.Cfg.VoiceFor(lang), contextID, llmID, langs.LiveAvatarCode(lang), s.Cfg.LiveAvatarSandbox, maxSec, map[string]string{
 		"child_name": child.FirstName,
 		"child_age":  itoa(child.Age),
 	})
@@ -208,12 +216,22 @@ func (s *Service) openLive(ctx context.Context, child store.Child, mode, lang, p
 
 // Turn stores the child's line, answers, and may update the wish list.
 func (s *Service) Turn(ctx context.Context, parentID, callID, text string) (string, error) {
+	return s.TurnWithSTT(ctx, parentID, callID, text, 0)
+}
+
+// TurnWithSTT is like Turn but records the STT commit latency for spoken turns.
+func (s *Service) TurnWithSTT(ctx context.Context, parentID, callID, text string, sttCommitMS int64) (string, error) {
+	t0 := time.Now()
 	call, err := s.Store.CallForParent(callID, parentID)
 	if err != nil {
 		return "", err
 	}
 	if call.EndedAt != "" || expired(call, time.Now()) {
-		_ = s.End(ctx, parentID, callID)
+		reason := "ended"
+		if call.EndedAt == "" {
+			reason = "max_duration"
+		}
+		_ = s.EndWithReason(ctx, parentID, callID, reason, "")
 		return "", ErrClosed
 	}
 	text = moderate.Redact(strings.TrimSpace(text))
@@ -229,7 +247,7 @@ func (s *Service) Turn(ctx context.Context, parentID, callID, text string) (stri
 		return "", err
 	}
 	hist := toSanta(lines)
-	reply, err := s.Brain.Reply(ctx, santa.Input{
+	reply, tr, err := s.Brain.ReplyDetailed(ctx, santa.Input{
 		Profile: call.Profile, Lang: call.Language, Name: child.FirstName, Age: child.Age, History: hist, User: text,
 	})
 	if err != nil {
@@ -242,13 +260,88 @@ func (s *Service) Turn(ctx context.Context, parentID, callID, text string) (stri
 	if err := s.Store.AddLine(callID, "santa", reply); err != nil {
 		return "", err
 	}
+	turnID := auth.NewID()
+	totalMS := time.Since(t0).Milliseconds()
+	rec := store.TurnTrace{
+		ID:                 turnID,
+		CallID:             callID,
+		Language:           call.Language,
+		Mode:               call.Mode,
+		Provider:           providerFor(call.Mode),
+		STTCommitMS:        sttCommitMS,
+		STTChars:           len([]rune(text)),
+		MistralInputModMS:  tr.InputModMS,
+		MistralChatMS:      tr.ChatMS,
+		MistralOutputModMS: tr.OutputModMS,
+		MistralModel:       tr.Model,
+		PromptTokens:       tr.PromptTokens,
+		CompletionTokens:   tr.CompletionTokens,
+		TurnTotalMS:        totalMS,
+		Source:             tr.Source,
+	}
+	_ = s.Store.RecordTurn(rec)
+	logTrace("turn_trace", map[string]any{
+		"call_id":               callID,
+		"turn_id":               turnID,
+		"lang":                  call.Language,
+		"mode":                  call.Mode,
+		"provider":              rec.Provider,
+		"stt_commit_ms":         sttCommitMS,
+		"stt_chars":             rec.STTChars,
+		"mistral_input_mod_ms":  tr.InputModMS,
+		"mistral_chat_ms":       tr.ChatMS,
+		"mistral_output_mod_ms": tr.OutputModMS,
+		"mistral_model":         tr.Model,
+		"prompt_tokens":         tr.PromptTokens,
+		"completion_tokens":     tr.CompletionTokens,
+		"turn_total_ms":         totalMS,
+		"source":                tr.Source,
+	})
 	s.captureWishes(ctx, child, call, hist, text)
 	if p := s.pipe(callID); p != nil && call.Mode == "lite" {
-		go p.speak(reply)
+		go p.speakTurn(turnID, t0, reply)
 	}
 	s.emit(callID, Event{Type: "line", Role: "child", Text: text})
 	s.emit(callID, Event{Type: "line", Role: "santa", Text: reply})
 	return reply, nil
+}
+
+// RecordFullTurn persists per-turn Mistral latency & token usage for FULL-mode /api/llm calls.
+func (s *Service) RecordFullTurn(callID, lang string, sttChars int, tr santa.ReplyTrace, totalMS int64) {
+	turnID := auth.NewID()
+	rec := store.TurnTrace{
+		ID:                 turnID,
+		CallID:             callID,
+		Language:           lang,
+		Mode:               "full",
+		Provider:           providerFor("full"),
+		STTChars:           sttChars,
+		MistralInputModMS:  tr.InputModMS,
+		MistralChatMS:      tr.ChatMS,
+		MistralOutputModMS: tr.OutputModMS,
+		MistralModel:       tr.Model,
+		PromptTokens:       tr.PromptTokens,
+		CompletionTokens:   tr.CompletionTokens,
+		TurnTotalMS:        totalMS,
+		Source:             tr.Source,
+	}
+	_ = s.Store.RecordTurn(rec)
+	logTrace("turn_trace", map[string]any{
+		"call_id":               callID,
+		"turn_id":               turnID,
+		"lang":                  lang,
+		"mode":                  "full",
+		"provider":              rec.Provider,
+		"stt_chars":             sttChars,
+		"mistral_input_mod_ms":  tr.InputModMS,
+		"mistral_chat_ms":       tr.ChatMS,
+		"mistral_output_mod_ms": tr.OutputModMS,
+		"mistral_model":         tr.Model,
+		"prompt_tokens":         tr.PromptTokens,
+		"completion_tokens":     tr.CompletionTokens,
+		"turn_total_ms":         totalMS,
+		"source":                tr.Source,
+	})
 }
 
 // Observe records concerns in a child's line (distress, private details, rule-breaking) on the call,
@@ -262,7 +355,12 @@ func (s *Service) Observe(callID string, hist []santa.Line, text string) {
 }
 
 // End closes the call and releases the minute reservation.
-func (s *Service) End(_ context.Context, parentID, callID string) error {
+func (s *Service) End(ctx context.Context, parentID, callID string) error {
+	return s.EndWithReason(ctx, parentID, callID, "ended", "")
+}
+
+// EndWithReason closes the call, recording why it ended and optional client-side telemetry.
+func (s *Service) EndWithReason(_ context.Context, parentID, callID, reason, clientTelemetry string) error {
 	call, err := s.Store.CallForParent(callID, parentID)
 	if err != nil {
 		return err
@@ -281,9 +379,19 @@ func (s *Service) End(_ context.Context, parentID, callID string) error {
 	if dur > call.MaxSeconds {
 		dur = call.MaxSeconds
 	}
-	if err := s.Store.EndCall(callID, dur); err != nil {
+	reason = sanitizeEndReason(reason)
+	tel := sanitizeTelemetry(clientTelemetry)
+	if err := s.Store.EndCallWithReason(callID, dur, reason, tel); err != nil {
 		return err
 	}
+	logTrace("call_ended", map[string]any{
+		"call_id":          callID,
+		"lang":             call.Language,
+		"mode":             call.Mode,
+		"duration_sec":     dur,
+		"end_reason":       reason,
+		"client_telemetry": tel,
+	})
 	s.drop(callID)
 	return nil
 }
@@ -311,14 +419,14 @@ func (s *Service) Subscribe(callID string, fn func(Event)) func() {
 		empty := len(next) == 0
 		p.mu.Unlock()
 		if empty {
-			s.endIfAbandoned(callID, p.call.ParentID, 20*time.Second)
+			s.endIfAbandoned(callID, p.call.ParentID, 20*time.Second, "ws_closed_abandoned")
 		}
 	}
 }
 
 // endIfAbandoned ends a call after d when no browser is attached to it, so
 // closed tabs and forgotten phones do not burn avatar minutes.
-func (s *Service) endIfAbandoned(callID, parentID string, d time.Duration) {
+func (s *Service) endIfAbandoned(callID, parentID string, d time.Duration, reason string) {
 	time.AfterFunc(d, func() {
 		p := s.pipe(callID)
 		if p == nil {
@@ -328,7 +436,7 @@ func (s *Service) endIfAbandoned(callID, parentID string, d time.Duration) {
 		n := len(p.subs)
 		p.mu.Unlock()
 		if n == 0 {
-			_ = s.End(context.Background(), parentID, callID)
+			_ = s.EndWithReason(context.Background(), parentID, callID, reason, "")
 		}
 	})
 }
@@ -480,7 +588,11 @@ func (s *Service) closeStale() {
 					dur = c.MaxSeconds
 				}
 			}
-			_ = s.Store.EndCall(c.ID, dur)
+			reason := "max_duration"
+			if orphan {
+				reason = "orphan_cleanup"
+			}
+			_ = s.Store.EndCallWithReason(c.ID, dur, reason, "")
 			s.drop(c.ID)
 		}
 	}
@@ -510,11 +622,13 @@ func chooseMode(cfg config.Config, lang string) (mode, notice string) {
 		}
 		return "full", "full"
 	case "en":
-		if hasLA && hasJT {
-			return "lite", "lite"
-		}
+		// English prefers LiveAvatar FULL mode (native English STT + British English voice + Mistral behind /api/llm).
+		// Falls back to LITE (Jutusta) when not on a public base URL (e.g. local dev).
 		if hasLA && cfg.PublicBase() {
 			return "full", "full_en"
+		}
+		if hasLA && hasJT {
+			return "lite", "lite"
 		}
 		if !hasLA {
 			return "mock", "mock_no_avatar"

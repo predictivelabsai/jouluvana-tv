@@ -49,12 +49,30 @@ mark{background:#fef08a}
 {{template "admincalls" .}}
 {{else if eq .Page "call"}}
 {{with .Call}}<h2>Call with {{.ChildName}} ({{.ChildAge}}) · {{.Day}}</h2>
-<p class="muted">{{.StartedAt}} · {{.DurationSec}} s · {{.Language}} · {{.Mode}}{{if .Sandbox}} (sandbox){{end}} · parent {{.Email}} · id {{.ID}}</p>
+<p class="muted">{{.StartedAt}} · {{.DurationSec}} s · {{.Language}} · {{.Mode}}{{if .Sandbox}} (sandbox){{end}}{{if .EndReason}} · end: <span class="tag">{{.EndReason}}</span>{{end}} · parent {{.Email}} · id {{.ID}}</p>{{if .ClientTelemetry}}<p class="muted">Client telemetry: <code>{{.ClientTelemetry}}</code></p>{{end}}
 {{if .Classified}}<div class="note"><b>Topics:</b> {{range .Insight.Topics}}<span class="tag">{{.}}</span>{{end}} <b>Wishes:</b> {{range .Insight.WishCategories}}<span class="tag ok">{{.}}</span>{{end}}<br>
 <b>Flags:</b> {{if .Insight.PersonalInfo}}<span class="tag flag">personal info</span>{{end}}{{if .Insight.Distress}}<span class="tag flag">distress</span>{{end}}{{if .Insight.Unsafe}}<span class="tag flag">unsafe</span>{{end}}{{if not (or .Insight.PersonalInfo .Insight.Distress .Insight.Unsafe)}}<span class="tag ok">none</span>{{end}} {{.Insight.Notes}}<br>
 <b>Summary:</b> {{.Insight.Summary}} <span class="muted">({{.Insight.Method}})</span></div>{{else}}<div class="note">Not classified yet.</div>{{end}}{{end}}
+{{if .Traces}}<h3>Turn latency timeline</h3>
+<table><tr><th>Turn</th><th>Mode</th><th>STT ms</th><th>Mod ms</th><th>Mistral ms</th><th>Tokens (in/out)</th><th>TTS 1st / tot ms</th><th>Avatar ms</th><th>Total ms</th><th>Source</th></tr>
+{{range .Traces}}<tr><td class="muted">{{.CreatedAt}}</td><td>{{.Mode}}</td><td>{{.STTCommitMS}}</td><td>{{.MistralInputModMS}}+{{.MistralOutputModMS}}</td><td>{{.MistralChatMS}}</td><td>{{.PromptTokens}} / {{.CompletionTokens}}</td><td>{{.TTSFirstByteMS}} / {{.TTSTotalMS}}</td><td>{{.AvatarSendMS}}</td><td><b>{{.TurnTotalMS}}</b></td><td><span class="tag">{{.Source}}</span></td></tr>{{end}}</table>{{end}}
 <h3>Transcript</h3>
 <div class="tr">{{range .Lines}}<div class="ln {{.Role}}"><span class="t">{{.CreatedAt}}</span><span class="r">{{if eq .Role "santa"}}Santa{{else}}Child{{end}}</span><span>{{.Body}}</span></div>{{else}}<p class="muted" style="padding:0 14px">No lines.</p>{{end}}</div>
+{{else if eq .Page "latency"}}
+<h2>Latency &amp; traceability</h2>
+<div class="kpis">{{range .KPIs}}<div class="kpi"><span>{{.Label}}</span><b>{{.Value}}</b><small>{{.Note}}</small></div>{{end}}</div>
+<h3>Stage latency by language &amp; provider (p50 / p95 ms, last 30 days)</h3>
+<table><tr><th>Lang</th><th>Mode · provider</th><th>Turns</th><th>STT p50/p95</th><th>Mod p50/p95</th><th>Mistral p50/p95</th><th>TTS 1st p50/p95</th><th>TTS tot p50/p95</th><th>Total p50/p95</th><th>Mistral tokens</th></tr>
+{{range .Latency.Rows}}<tr><td><b>{{.Language}}</b></td><td class="muted">{{.Mode}} · {{.Provider}}</td><td>{{.Turns}}</td><td>{{.STTP50}} / {{.STTP95}}</td><td>{{.ModP50}} / {{.ModP95}}</td><td>{{.MistralP50}} / {{.MistralP95}}</td><td>{{.TTS1stP50}} / {{.TTS1stP95}}</td><td>{{.TTSTotP50}} / {{.TTSTotP95}}</td><td><b>{{.TotalP50}} / {{.TotalP95}}</b></td><td>{{.PromptTokens}} / {{.CompletionTokens}}</td></tr>
+{{else}}<tr><td colspan="10" class="muted">No traced turns yet.</td></tr>{{end}}</table>
+<h3>Call end reasons (last 30 days)</h3>
+<table><tr><th>End reason</th><th>Calls</th></tr>
+{{range .Latency.EndReasons}}<tr><td><span class="tag">{{.Reason}}</span></td><td>{{.Count}}</td></tr>
+{{else}}<tr><td colspan="2" class="muted">No ended calls yet.</td></tr>{{end}}</table>
+<h3>Recent calls &amp; telemetry</h3>
+<table><tr><th>When</th><th>Lang · mode</th><th>Length</th><th>End reason</th><th>Client telemetry</th></tr>
+{{range .Calls}}<tr><td><a href="/admin/calls/{{.ID}}">{{.Day}}</a> <span class="muted">({{.ChildName}})</span></td><td>{{.Language}} · {{.Mode}}</td><td>{{.DurationSec}} s</td><td>{{if .EndReason}}<span class="tag">{{.EndReason}}</span>{{else}}<span class="muted">-</span>{{end}}</td><td class="muted">{{if .ClientTelemetry}}<code>{{.ClientTelemetry}}</code>{{else}}-{{end}}</td></tr>
+{{else}}<tr><td colspan="5" class="muted">No calls.</td></tr>{{end}}</table>
 {{else if eq .Page "topics"}}
 <h2>Topics &amp; safety</h2>
 <div class="note">{{.Notice}} Each finished call is classified once (Mistral, one request per transcript; keyword rules when no key). <form method="post" action="/admin/classify" style="display:inline"><input type="hidden" name="csrf" value="{{.CSRF}}"><button>Classify waiting calls now</button></form></div>

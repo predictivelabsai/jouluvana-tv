@@ -129,10 +129,10 @@
   }
   var partial = document.createElement("p"); partial.id = "partial"; lines.parentNode.insertBefore(partial, lines.nextSibling);
 
-  // ---- subtitles: off unless the child (or parent) switched them on; remembered on this device
+  // ---- subtitles: on by default; the child (or parent) can switch them off; remembered on this device
   var capsEl = document.getElementById("caps"), capYou = document.getElementById("cap-you"), capSanta = document.getElementById("cap-santa"), ccBtn = document.getElementById("cc-btn");
-  var ccOn = false, santaTimer = null, hideTimer = null, youText = "", santaText = "";
-  try { ccOn = localStorage.getItem("jv_cc") === "1"; } catch (e) {}
+  var ccOn = true, santaTimer = null, hideTimer = null, youText = "", santaText = "";
+  try { ccOn = localStorage.getItem("jv_cc") !== "0"; } catch (e) {}
   function ccRender() {
     stage.classList.toggle("cc-on", ccOn);
     ccBtn.setAttribute("aria-pressed", ccOn ? "true" : "false");
@@ -186,6 +186,15 @@
     ws.send(JSON.stringify({ type: "text", text: v })); inp.value = "";
   });
 
+  var chunksSent = 0, echoDroppedChunks = 0, micSampleRate = 0;
+  function buildTelemetry(reason) {
+    return JSON.stringify({
+      echo_dropped_chunks: echoDroppedChunks,
+      chunks_sent: chunksSent,
+      sample_rate: micSampleRate,
+      disconnect_reason: reason || ""
+    });
+  }
   function cleanup() {
     try { if (proc) proc.disconnect(); } catch (e) {}
     try { if (micStream) micStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
@@ -193,9 +202,24 @@
     try { if (ws) ws.close(); } catch (e) {}
     if (stopRing) { stopRing(); stopRing = null; }
   }
-  window.addEventListener("pagehide", cleanup);
-  function hangUp() { over = true; cleanup(); document.getElementById("end-form").submit(); }
-  document.getElementById("hang-btn").addEventListener("click", hangUp);
+  window.addEventListener("pagehide", function () {
+    if (callId && !over) {
+      over = true;
+      var body = "csrf=" + encodeURIComponent(D.csrf) + "&reason=pagehide&telemetry=" + encodeURIComponent(buildTelemetry("pagehide"));
+      try { fetch("/api/calls/" + callId + "/end", { method: "POST", credentials: "same-origin", keepalive: true, headers: { "X-CSRF": D.csrf, "Content-Type": "application/x-www-form-urlencoded" }, body: body }); } catch (e) {}
+    }
+    cleanup();
+  });
+  function hangUp(reason) {
+    var why = (typeof reason === "string" && reason) ? reason : "user_hangup";
+    over = true;
+    cleanup();
+    var rEl = document.getElementById("end-reason"), tEl = document.getElementById("end-telemetry");
+    if (rEl) rEl.value = why;
+    if (tEl) tEl.value = buildTelemetry(why);
+    document.getElementById("end-form").submit();
+  }
+  document.getElementById("hang-btn").addEventListener("click", function () { hangUp("user_hangup"); });
 
   function post(url, extra) {
     return fetch(url, { method: "POST", credentials: "same-origin", headers: { "Accept": "application/json", "X-CSRF": D.csrf, "Content-Type": "application/x-www-form-urlencoded" }, body: "csrf=" + encodeURIComponent(D.csrf) + (extra || "") });
@@ -205,7 +229,7 @@
   function note(msg) { if (!cn) return; cnText.textContent = msg; cn.hidden = false; try { cnOk.focus(); } catch (e) {} }
   if (cnOk) cnOk.addEventListener("click", function () { cn.hidden = true; });
   var attempt = 0, micDone = true;
-  function fail(msg) {
+  function fail(msg, reason) {
     msg = msg || D.trouble;
     attempt++;
     if (stopRing) { stopRing(); stopRing = null; }
@@ -213,7 +237,7 @@
     say("😴 " + msg);
     note(msg);
     btn.disabled = false;
-    if (callId) { post(D.start.replace(/start$/, "end")).catch(function () {}); callId = null; }
+    if (callId) { var why = reason || "error"; post(D.start.replace(/start$/, "end"), "&reason=" + encodeURIComponent(why) + "&telemetry=" + encodeURIComponent(buildTelemetry(why))).catch(function () {}); callId = null; }
     cleanup();
     incall.hidden = true; btn.hidden = false;
   }
@@ -237,11 +261,14 @@
   }
   function pump(stream) {
     var c = ctx(); if (!c || !stream) return;
+    micSampleRate = c.sampleRate || 0;
     var src = c.createMediaStreamSource(stream);
     proc = c.createScriptProcessor(4096, 1, 1);
     var sink = c.createGain(); sink.gain.value = 0;
     proc.onaudioprocess = function (e) {
-      if (!ws || ws.readyState !== 1 || santaSpeaking()) return;
+      if (!ws || ws.readyState !== 1) return;
+      if (santaSpeaking()) { echoDroppedChunks++; return; }
+      chunksSent++;
       var f = e.inputBuffer.getChannelData(0), rate = c.sampleRate, out = f;
       if (rate !== 16000) {
         var ratio = rate / 16000, n = Math.floor(f.length / ratio); out = new Float32Array(n);
@@ -263,7 +290,7 @@
 
   btn.addEventListener("click", function () {
     if (btn.disabled) return;
-    btn.disabled = true; over = false;
+    btn.disabled = true; over = false; chunksSent = 0; echoDroppedChunks = 0; micSampleRate = 0;
     // Everything that needs a user gesture happens right here, in the tap.
     hoho(); stopRing = null;
     setTimeout(function () { if (!over && !stage.classList.contains("live")) stopRing = ringing(); }, 1500);
@@ -292,7 +319,7 @@
     });
     setTimeout(function () { if (my === attempt && !micDone && !stage.classList.contains("live")) say("🎤 " + D.micask); }, 1200);
     // Never leave the child waiting for ever.
-    setTimeout(function () { if (my === attempt && !over && !stage.classList.contains("live")) fail(D.trouble); }, 30000);
+    setTimeout(function () { if (my === attempt && !over && !stage.classList.contains("live")) fail(D.trouble, "connect_timeout"); }, 30000);
     var startP = post(D.start).then(function (r) {
       return r.text().then(function (t) {
         var j = null; try { j = JSON.parse(t); } catch (e) {}
@@ -321,7 +348,7 @@
           else if (type === "avatar.transcription" && text) { ccSanta(text); addLine("santa", text); }
           else if (type === "user.speak_started") { clearTimeout(santaTimer); santaText = ""; ccRender(); }
         });
-        room.on(L.RoomEvent.Disconnected, function () { if (!over && callId) hangUp(); });
+        room.on(L.RoomEvent.Disconnected, function () { if (!over && callId) hangUp("livekit_disconnected"); });
         return room.connect(info.livekit_url, info.token).then(function () {
           if (room.startAudio) room.startAudio();
           if (info.mode === "full") { if (micStream) micStream.getTracks().forEach(function (t) { t.stop(); }); return room.localParticipant.setMicrophoneEnabled(true).catch(function () { say(D.micfail); showTyping(); }); }

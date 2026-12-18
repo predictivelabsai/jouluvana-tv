@@ -33,19 +33,19 @@ func (s *Store) CreateCall(c Call) (Call, error) {
 
 // CallForParent loads a call the parent owns.
 func (s *Store) CallForParent(id, parentID string) (Call, error) {
-	row := s.db.QueryRow(s.q(`SELECT id, child_id, parent_id, language, mode, sandbox, max_seconds, started_at, ended_at, duration_sec, provider_session, notice, day, profile FROM calls WHERE id = ? AND parent_id = ?`), id, parentID)
+	row := s.db.QueryRow(s.q(`SELECT id, child_id, parent_id, language, mode, sandbox, max_seconds, started_at, ended_at, duration_sec, provider_session, notice, day, profile, end_reason, client_telemetry FROM calls WHERE id = ? AND parent_id = ?`), id, parentID)
 	return scanCall(row)
 }
 
 // ActiveCallForChild returns the open call, if any.
 func (s *Store) ActiveCallForChild(childID, parentID string) (Call, error) {
-	row := s.db.QueryRow(s.q(`SELECT id, child_id, parent_id, language, mode, sandbox, max_seconds, started_at, ended_at, duration_sec, provider_session, notice, day, profile FROM calls WHERE child_id = ? AND parent_id = ? AND ended_at = '' ORDER BY started_at DESC LIMIT 1`), childID, parentID)
+	row := s.db.QueryRow(s.q(`SELECT id, child_id, parent_id, language, mode, sandbox, max_seconds, started_at, ended_at, duration_sec, provider_session, notice, day, profile, end_reason, client_telemetry FROM calls WHERE child_id = ? AND parent_id = ? AND ended_at = '' ORDER BY started_at DESC LIMIT 1`), childID, parentID)
 	return scanCall(row)
 }
 
 // CallsByChild lists calls newest first.
 func (s *Store) CallsByChild(childID string) ([]Call, error) {
-	rows, err := s.db.Query(s.q(`SELECT id, child_id, parent_id, language, mode, sandbox, max_seconds, started_at, ended_at, duration_sec, provider_session, notice, day, profile FROM calls WHERE child_id = ? ORDER BY started_at DESC`), childID)
+	rows, err := s.db.Query(s.q(`SELECT id, child_id, parent_id, language, mode, sandbox, max_seconds, started_at, ended_at, duration_sec, provider_session, notice, day, profile, end_reason, client_telemetry FROM calls WHERE child_id = ? ORDER BY started_at DESC`), childID)
 	if err != nil {
 		return nil, err
 	}
@@ -55,7 +55,7 @@ func (s *Store) CallsByChild(childID string) ([]Call, error) {
 
 // ActiveCalls returns open calls.
 func (s *Store) ActiveCalls() ([]Call, error) {
-	rows, err := s.db.Query(s.q(`SELECT id, child_id, parent_id, language, mode, sandbox, max_seconds, started_at, ended_at, duration_sec, provider_session, notice, day, profile FROM calls WHERE ended_at = ''`))
+	rows, err := s.db.Query(s.q(`SELECT id, child_id, parent_id, language, mode, sandbox, max_seconds, started_at, ended_at, duration_sec, provider_session, notice, day, profile, end_reason, client_telemetry FROM calls WHERE ended_at = ''`))
 	if err != nil {
 		return nil, err
 	}
@@ -88,7 +88,12 @@ func (s *Store) UsageOn(childID, day string) (Usage, error) {
 
 // EndCall closes a call and stores the real duration.
 func (s *Store) EndCall(id string, duration int) error {
-	_, err := s.db.Exec(s.q(`UPDATE calls SET ended_at = ?, duration_sec = ? WHERE id = ? AND ended_at = ''`), now(), duration, id)
+	return s.EndCallWithReason(id, duration, "", "")
+}
+
+// EndCallWithReason closes a call and stores duration, end reason, and optional client telemetry JSON.
+func (s *Store) EndCallWithReason(id string, duration int, reason, clientTelemetry string) error {
+	_, err := s.db.Exec(s.q(`UPDATE calls SET ended_at = ?, duration_sec = ?, end_reason = ?, client_telemetry = ? WHERE id = ? AND ended_at = ''`), now(), duration, reason, clientTelemetry, id)
 	return err
 }
 
@@ -101,7 +106,7 @@ func (s *Store) SetProviderSession(id, sessionID, mode, notice string) error {
 func scanCall(row *sql.Row) (Call, error) {
 	var c Call
 	var sb int
-	err := row.Scan(&c.ID, &c.ChildID, &c.ParentID, &c.Language, &c.Mode, &sb, &c.MaxSeconds, &c.StartedAt, &c.EndedAt, &c.DurationSec, &c.ProviderSession, &c.Notice, &c.Day, &c.Profile)
+	err := row.Scan(&c.ID, &c.ChildID, &c.ParentID, &c.Language, &c.Mode, &sb, &c.MaxSeconds, &c.StartedAt, &c.EndedAt, &c.DurationSec, &c.ProviderSession, &c.Notice, &c.Day, &c.Profile, &c.EndReason, &c.ClientTelemetry)
 	if errors.Is(err, sql.ErrNoRows) {
 		return Call{}, ErrNotFound
 	}
@@ -114,7 +119,7 @@ func scanCalls(rows *sql.Rows) ([]Call, error) {
 	for rows.Next() {
 		var c Call
 		var sb int
-		if err := rows.Scan(&c.ID, &c.ChildID, &c.ParentID, &c.Language, &c.Mode, &sb, &c.MaxSeconds, &c.StartedAt, &c.EndedAt, &c.DurationSec, &c.ProviderSession, &c.Notice, &c.Day, &c.Profile); err != nil {
+		if err := rows.Scan(&c.ID, &c.ChildID, &c.ParentID, &c.Language, &c.Mode, &sb, &c.MaxSeconds, &c.StartedAt, &c.EndedAt, &c.DurationSec, &c.ProviderSession, &c.Notice, &c.Day, &c.Profile, &c.EndReason, &c.ClientTelemetry); err != nil {
 			return nil, err
 		}
 		c.Sandbox = sb != 0

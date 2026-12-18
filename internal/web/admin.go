@@ -174,6 +174,8 @@ type adminView struct {
 	Pending                    int
 	FlagCounts                 []kpi
 	Notice                     string
+	Traces                     []store.TurnTrace
+	Latency                    *latencyReport
 }
 
 func (s *Server) adminRoute(w http.ResponseWriter, r *http.Request) {
@@ -191,6 +193,8 @@ func (s *Server) adminRoute(w http.ResponseWriter, r *http.Request) {
 		s.adminCall(w, r, email, strings.TrimPrefix(path, "/admin/calls/"))
 	case path == "/admin/topics" && r.Method == http.MethodGet:
 		s.adminTopics(w, r, email)
+	case path == "/admin/latency" && r.Method == http.MethodGet:
+		s.adminLatency(w, r, email)
 	case (path == "/admin/classify" || path == "/admin/api/classify") && r.Method == http.MethodPost:
 		if !s.checkCSRF(r) {
 			http.Error(w, "forbidden", http.StatusForbidden)
@@ -244,7 +248,9 @@ func (s *Server) adminRoute(w http.ResponseWriter, r *http.Request) {
 		for _, l := range lines {
 			ls = append(ls, map[string]string{"role": l.Role, "text": l.Body, "at": l.CreatedAt})
 		}
+		traces, _ := s.Store.TurnTraces(id)
 		m["lines"] = ls
+		m["traces"] = traces
 		writeJSON(w, http.StatusOK, m)
 	case path == "/admin/api/topics" && r.Method == http.MethodGet:
 		agg, err := s.topicAggregate()
@@ -253,6 +259,13 @@ func (s *Server) adminRoute(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		writeJSON(w, http.StatusOK, agg)
+	case path == "/admin/api/latency" && r.Method == http.MethodGet:
+		rep, err := s.latencyAggregate()
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "latency failed"})
+			return
+		}
+		writeJSON(w, http.StatusOK, rep)
 	default:
 		if isAdminAPI(r) {
 			writeJSON(w, http.StatusNotFound, map[string]string{"error": "not found"})
@@ -267,7 +280,7 @@ func apiCall(c store.AdminCall) map[string]any {
 		"id": c.ID, "day": c.Day, "started_at": c.StartedAt, "ended_at": c.EndedAt, "duration_sec": c.DurationSec,
 		"language": c.Language, "mode": c.Mode, "sandbox": c.Sandbox, "profile": c.Profile,
 		"child_name": c.ChildName, "child_age": c.ChildAge, "parent_email": c.Email, "line_count": c.LineCount,
-		"classified": c.Classified,
+		"classified": c.Classified, "end_reason": c.EndReason, "client_telemetry": c.ClientTelemetry,
 	}
 	if c.Classified {
 		m["insight"] = map[string]any{
@@ -281,8 +294,8 @@ func apiCall(c store.AdminCall) map[string]any {
 
 func (s *Server) adminBase(w http.ResponseWriter, r *http.Request, email, page string) adminView {
 	av := adminView{Page: page, Email: email, CSRF: s.csrf(w, r)}
-	for _, n := range []adminNav{{"/admin", "Dashboard", false}, {"/admin/calls", "Calls & transcripts", false}, {"/admin/topics", "Topics & safety", false}} {
-		n.Current = (page == "dashboard" && n.Href == "/admin") || (page == "calls" && n.Href == "/admin/calls") || (page == "call" && n.Href == "/admin/calls") || (page == "topics" && n.Href == "/admin/topics")
+	for _, n := range []adminNav{{"/admin", "Dashboard", false}, {"/admin/calls", "Calls & transcripts", false}, {"/admin/latency", "Latency & traces", false}, {"/admin/topics", "Topics & safety", false}} {
+		n.Current = (page == "dashboard" && n.Href == "/admin") || (page == "calls" && n.Href == "/admin/calls") || (page == "call" && n.Href == "/admin/calls") || (page == "latency" && n.Href == "/admin/latency") || (page == "topics" && n.Href == "/admin/topics")
 		av.Nav = append(av.Nav, n)
 	}
 	return av
@@ -350,6 +363,7 @@ func (s *Server) adminStats() (adminStatsOut, error) {
 	if err != nil {
 		return out, err
 	}
+	realTok, _ := s.Store.RealMistralTokensByDay(since)
 	sm, km, cm := map[string]int{}, map[string]int{}, map[string]store.CallDay{}
 	for _, d := range sign {
 		sm[d.Day] = d.N
@@ -365,8 +379,13 @@ func (s *Server) adminStats() (adminStatsOut, error) {
 		c := cm[d]
 		sd := statDay{Day: d, Signups: sm[d], Children: km[d], Calls: c.Calls, Minutes: round1(float64(c.Seconds) / 60)}
 		sd.Credits = round1(float64(c.FullSeconds)/60*2 + float64(c.LiteSeconds)/60)
-		sd.MistralIn = c.SantaTurns*estPromptTokens + c.ChildChars/4
-		sd.MistralOut = c.SantaChars / 4
+		if rt, ok := realTok[d]; ok && (rt.Prompt > 0 || rt.Completion > 0) {
+			sd.MistralIn = rt.Prompt
+			sd.MistralOut = rt.Completion
+		} else {
+			sd.MistralIn = c.SantaTurns*estPromptTokens + c.ChildChars/4
+			sd.MistralOut = c.SantaChars / 4
+		}
 		sd.CostUSD = round2(sd.Credits*s.Cfg.CostCreditUSD + float64(sd.MistralIn)/1e6*s.Cfg.CostMistralInUSD + float64(sd.MistralOut)/1e6*s.Cfg.CostMistralOutUSD)
 		out.Cost30USD += sd.CostUSD
 		out.Days = append(out.Days, sd)
@@ -384,7 +403,7 @@ func (s *Server) adminStats() (adminStatsOut, error) {
 	}
 	out.Assumptions = []string{
 		fmt.Sprintf("LiveAvatar: FULL mode 2 credits/min, LITE 1 credit/min, $%.3f per credit (COST_LIVEAVATAR_USD_PER_CREDIT). Sandbox and mock calls count as 0.", s.Cfg.CostCreditUSD),
-		fmt.Sprintf("Mistral (%s): about %d input tokens per Santa reply plus the child's words, output from Santa's text at 4 characters per token; $%.2f / $%.2f per million in/out.", s.Cfg.MistralModel, estPromptTokens, s.Cfg.CostMistralInUSD, s.Cfg.CostMistralOutUSD),
+		fmt.Sprintf("Mistral (%s): real prompt & completion token counts from Mistral API usage on traced turns (fallback to ~%d in + 4 chars/tok for legacy untraced calls); $%.2f / $%.2f per million in/out.", s.Cfg.MistralModel, estPromptTokens, s.Cfg.CostMistralInUSD, s.Cfg.CostMistralOutUSD),
 		"The after-call classifier uses the token counts Mistral returns (one request per call). Jutusta speech, moderation calls and hosting are not included.",
 		"All costs are estimates from call minutes and transcript size, not invoices.",
 	}
@@ -427,6 +446,7 @@ func (s *Server) adminDashboard(w http.ResponseWriter, r *http.Request, email st
 		{"Minutes (30 days)", fmt.Sprintf("%.0f", min30), fmt.Sprintf("%.0f all time", float64(t.Seconds)/60)},
 		{"Est. cost (30 days)", fmt.Sprintf("$%.2f", st.Cost30USD), "estimate"},
 		{"Flagged calls", strconv.Itoa(t.Flagged), fmt.Sprintf("of %d classified", t.Insights)},
+		{"Mistral tokens (real)", fmt.Sprintf("%d / %d", t.RealMistralIn, t.RealMistralOut), fmt.Sprintf("in / out · %d traced turns", t.RecordedTurns)},
 	}
 	labels := make([]string, len(st.Days))
 	sv, cv, mv, kv := make([]float64, len(st.Days)), make([]float64, len(st.Days)), make([]float64, len(st.Days)), make([]float64, len(st.Days))
@@ -537,6 +557,7 @@ func (s *Server) adminCall(w http.ResponseWriter, r *http.Request, email, id str
 	av.Call = &calls[0]
 	av.Query = strings.TrimSpace(r.URL.Query().Get("q"))
 	av.Lines, _ = s.Store.Lines(id)
+	av.Traces, _ = s.Store.TurnTraces(id)
 	s.adminRender(w, av)
 }
 

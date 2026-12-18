@@ -190,7 +190,7 @@
       <img class="santa-poster santa-img" id="santa-poster" src="/static/santa.webp" alt="{{.D.HeroAlt}}">
       <video id="santa-video" muted autoplay playsinline webkit-playsinline></video>
       <span class="bubble" aria-hidden="true">{{.D.HoHoHo}}</span>
-      <button class="ccbtn" type="button" id="cc-btn" aria-pressed="false"><b aria-hidden="true">CC</b><span>{{.D.CCLabel}}</span></button>
+      <button class="ccbtn" type="button" id="cc-btn" aria-pressed="true"><b aria-hidden="true">CC</b><span>{{.D.CCLabel}}</span></button>
       <div class="caps" id="caps" hidden aria-live="polite"><p class="cap-you" id="cap-you" hidden></p><p class="cap-santa" id="cap-santa" hidden></p></div>
       {{range .Kids}}<span class="whochip" style="--h:{{.Hue}}"><span class="face sm">{{.Emoji}}</span> {{.Name}}</span>{{end}}
     </div>
@@ -222,7 +222,7 @@
       <button class="seal" type="submit">{{.D.Say}}</button>
     </form>
   </aside>
-  <form id="end-form" method="post" action="/{{.Lang}}/call/{{.Call.Child.ID}}/end" hidden><input type="hidden" name="csrf" value="{{.CSRF}}"></form>
+  <form id="end-form" method="post" action="/{{.Lang}}/call/{{.Call.Child.ID}}/end" hidden><input type="hidden" name="csrf" value="{{.CSRF}}"><input type="hidden" name="reason" id="end-reason" value="user_hangup"><input type="hidden" name="telemetry" id="end-telemetry" value=""></form>
 </section>
 {{template "foot" .}}{{end}}
 

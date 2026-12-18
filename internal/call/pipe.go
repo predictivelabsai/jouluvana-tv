@@ -36,6 +36,7 @@ type pipe struct {
 	lkToken     string
 	greet       string
 	greeted     bool
+	partialAt   time.Time
 }
 
 func (p *pipe) connectAgent(wsURL, greet string) {
@@ -44,8 +45,10 @@ func (p *pipe) connectAgent(wsURL, greet string) {
 	agent, err := liveavatar.DialAgent(ctx, wsURL)
 	if err != nil {
 		log.Printf("avatar socket: %v", err)
+		logTrace("liveavatar_agent_error", map[string]any{"call_id": p.call.ID, "lang": p.call.Language, "error": err.Error()})
 		return
 	}
+	logTrace("liveavatar_agent_connected", map[string]any{"call_id": p.call.ID, "lang": p.call.Language})
 	p.mu.Lock()
 	if p.closed {
 		p.mu.Unlock()
@@ -84,7 +87,11 @@ func (p *pipe) sayHello() {
 	}
 }
 
-func (p *pipe) speak(text string) { p.speakOnce(text, true) }
+func (p *pipe) speak(text string) { p.speakOnce("", time.Now(), text, true) }
+
+func (p *pipe) speakTurn(turnID string, turnStart time.Time, text string) {
+	p.speakOnce(turnID, turnStart, text, true)
+}
 
 func (p *pipe) dropTTS(t *jutusta.TTS) {
 	p.mu.Lock()
@@ -97,7 +104,7 @@ func (p *pipe) dropTTS(t *jutusta.TTS) {
 	}
 }
 
-func (p *pipe) speakOnce(text string, retry bool) {
+func (p *pipe) speakOnce(turnID string, turnStart time.Time, text string, retry bool) {
 	if p.client.JT == nil || strings.TrimSpace(p.client.Cfg.JutustaKey) == "" {
 		return
 	}
@@ -118,6 +125,7 @@ func (p *pipe) speakOnce(text string, retry bool) {
 		cancel()
 		return
 	}
+	tTTS := time.Now()
 	var err error
 	if tts == nil {
 		tts, err = p.client.JT.OpenTTS(ctx, p.client.Cfg.JutustaVoice, p.call.Language)
@@ -142,7 +150,12 @@ func (p *pipe) speakOnce(text string, retry bool) {
 	id := auth.NewID()
 	buf := make([]byte, 0, 48000)
 	got := 0
+	var firstByteMS int64
+	var avatarSendDur time.Duration
 	err = tts.Speak(ctx, text, func(pcm []byte) error {
+		if got == 0 && len(pcm) > 0 {
+			firstByteMS = time.Since(tTTS).Milliseconds()
+		}
 		got += len(pcm)
 		buf = append(buf, pcm...)
 		if len(buf) < 24000*2 {
@@ -150,14 +163,17 @@ func (p *pipe) speakOnce(text string, retry bool) {
 		}
 		chunk := append([]byte(nil), buf...)
 		buf = buf[:0]
-		return agent.WritePCM(ctx, id, chunk, false)
+		ts := time.Now()
+		werr := agent.WritePCM(ctx, id, chunk, false)
+		avatarSendDur += time.Since(ts)
+		return werr
 	})
 	if err != nil && ctx.Err() == nil && got == 0 && retry {
 		// The socket is broken (or out of step): drop it and say the line once more on a fresh one.
 		log.Printf("speak: %v (call %s); retrying on a new tts socket", err, p.call.ID)
 		p.dropTTS(tts)
 		cancel()
-		p.speakOnce(text, false)
+		p.speakOnce(turnID, turnStart, text, false)
 		return
 	}
 	if err != nil {
@@ -168,9 +184,28 @@ func (p *pipe) speakOnce(text string, retry bool) {
 		log.Printf("speak: %v", err)
 	}
 	if ctx.Err() == nil {
+		ts := time.Now()
 		_ = agent.WritePCM(context.Background(), id, buf, true)
+		avatarSendDur += time.Since(ts)
+		ttsTotalMS := time.Since(tTTS).Milliseconds()
+		ttsAudioMS := int64(got / 48)
+		avatarMS := avatarSendDur.Milliseconds()
 		if err == nil {
-			log.Printf("santa spoke (call %s): %d ms of audio", p.call.ID, got/48)
+			log.Printf("santa spoke (call %s): %d ms of audio", p.call.ID, ttsAudioMS)
+		}
+		if turnID != "" {
+			totalMS := time.Since(turnStart).Milliseconds()
+			_ = p.client.Store.UpdateTurnTTS(turnID, firstByteMS, ttsTotalMS, ttsAudioMS, avatarMS, totalMS)
+			logTrace("turn_tts_trace", map[string]any{
+				"call_id":           p.call.ID,
+				"turn_id":           turnID,
+				"lang":              p.call.Language,
+				"tts_first_byte_ms": firstByteMS,
+				"tts_total_ms":      ttsTotalMS,
+				"tts_audio_ms":      ttsAudioMS,
+				"avatar_send_ms":    avatarMS,
+				"turn_total_ms":     totalMS,
+			})
 		}
 	}
 }
@@ -220,6 +255,11 @@ func (p *pipe) readSTT(ctx context.Context) {
 		switch ev.Type {
 		case "partial_transcript":
 			if strings.TrimSpace(ev.Text) != "" {
+				p.mu.Lock()
+				if p.partialAt.IsZero() {
+					p.partialAt = time.Now()
+				}
+				p.mu.Unlock()
 				p.client.emit(p.call.ID, Event{Type: "partial", Text: ev.Text})
 			}
 		case "committed_transcript":
@@ -227,10 +267,17 @@ func (p *pipe) readSTT(ctx context.Context) {
 			if text == "" {
 				continue
 			}
+			var sttMS int64
+			p.mu.Lock()
+			if !p.partialAt.IsZero() {
+				sttMS = time.Since(p.partialAt).Milliseconds()
+				p.partialAt = time.Time{}
+			}
+			p.mu.Unlock()
 			p.client.emit(p.call.ID, Event{Type: "heard", Text: text})
 			p.logHeard(text)
 			p.interrupt()
-			if _, err := p.client.Turn(ctx, p.call.ParentID, p.call.ID, text); err != nil {
+			if _, err := p.client.TurnWithSTT(ctx, p.call.ParentID, p.call.ID, text, sttMS); err != nil {
 				log.Printf("stt turn: %v", err)
 			}
 		}
