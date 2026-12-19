@@ -13,8 +13,10 @@ const (
 	SandboxAvatarID     = "dd73ea75-1218-4ef3-92ce-606d5f7fbc0a" // LiveAvatar sandbox (Wayne)
 	DefaultJutustaVoice = "tanel"
 	// LiveAvatar preset "Daniel" (British English male voice, verified via GET /v1/voices).
-	DefaultEnglishVoiceID  = "4033082c-4549-459b-bde4-df8caceadbd6"
-	DefaultMistralModel    = "mistral-small-latest"
+	DefaultEnglishVoiceID = "4033082c-4549-459b-bde4-df8caceadbd6"
+	// Pin mistral-large-2512 (Mistral Large 3) rather than mistral-large-latest:
+	// Large 4 emits thinking blocks incompatible with the 180-token voice cap as-is.
+	DefaultMistralModel    = "mistral-large-2512"
 	DefaultModerationModel = "mistral-moderation-2603"
 	DefaultGiftTemplate    = "https://www.google.com/search?q={query}&hl={lang}"
 	DefaultMaxCallSeconds  = 300

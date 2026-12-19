@@ -2,6 +2,18 @@ package config
 
 import "testing"
 
+func TestDefaultMistralModelIsLarge3(t *testing.T) {
+	t.Setenv("MISTRAL_MODEL", "")
+	t.Setenv("MISTRAL_MODERATION_MODEL", "")
+	c := Load()
+	if c.MistralModel != "mistral-large-2512" {
+		t.Fatalf("MistralModel=%q, want mistral-large-2512", c.MistralModel)
+	}
+	if c.ModerationModel != "mistral-moderation-2603" {
+		t.Fatalf("ModerationModel=%q, want mistral-moderation-2603", c.ModerationModel)
+	}
+}
+
 func TestAdminAllowlistDefault(t *testing.T) {
 	t.Setenv("ADMIN_EMAILS", "")
 	c := Load()

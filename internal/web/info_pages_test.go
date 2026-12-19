@@ -41,6 +41,9 @@ func TestInfoPagesAllLanguagesAndRedirects(t *testing.T) {
 			"https://github.com/predictivelabsai/jouluvana-tv",
 			"href=\"/" + lang + "/evals\"",
 			"href=\"/" + lang + "/methodology\"",
+			"mistral-large-2512",
+			"Large 3",
+			"mistral-moderation-2603",
 			d.NavAbout, d.NavEvals, d.NavMethodology,
 		} {
 			if !strings.Contains(about, want) {
@@ -73,6 +76,9 @@ func TestInfoPagesAllLanguagesAndRedirects(t *testing.T) {
 			"Jutusta",
 			"HeyGen LiveAvatar",
 			"Mistral AI",
+			"mistral-large-2512",
+			"Large 3",
+			"mistral-moderation-2603",
 			"https://github.com/predictivelabsai/jouluvana-tv",
 			"Safety, always:",
 		} {

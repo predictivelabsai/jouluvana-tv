@@ -3,7 +3,9 @@ package web
 import (
 	"encoding/json"
 	"net/http"
+	"strings"
 
+	"github.com/predictivelabsai/jouluvana-tv/internal/config"
 	"github.com/predictivelabsai/jouluvana-tv/internal/santa"
 )
 
@@ -94,7 +96,30 @@ func latestEvalReport() evalReportView {
 	}
 }
 
-const architectureMermaid = `flowchart TD
+func liveChatModel(cfg config.Config) (model, resolved string) {
+	model = strings.TrimSpace(cfg.MistralModel)
+	if model == "" {
+		model = config.DefaultMistralModel
+	}
+	resolved = model
+	if model == "mistral-large-2512" {
+		resolved = "Large 3"
+	}
+	return model, resolved
+}
+
+func liveChatLabel(model, resolved string) string {
+	if resolved == "" || resolved == model {
+		return model
+	}
+	if strings.HasPrefix(resolved, model) {
+		return resolved
+	}
+	return model + " (" + resolved + ")"
+}
+
+func architectureMermaid(liveModel, liveResolved, moderation string) string {
+	return `flowchart TD
     U["Child / Family Browser<br/>Hands-free WebRTC + Live Subtitles (13 Languages)"] -->|"HTTPS / WebSocket"| GO["Go Backend (jouluvana-tv)<br/>Auth, Parent Consent, Cost Caps & Routing"]
 
     GO -->|"Estonian (et) — LITE Mode"| JST["Jutusta STT (jutusta.ee)<br/>Estonian Speech-to-Text"]
@@ -103,7 +128,7 @@ const architectureMermaid = `flowchart TD
     JST --> GUARD["Deterministic Safety & PII Layer<br/>Distress / Helpline · Jailbreak · PII Redaction"]
     LA_IN -->|"/api/llm/chat/completions"| GUARD
 
-    GUARD -->|"Safe Turns Only"| MIS["Mistral AI (Live LLM Only)<br/>mistral-small-latest (mistral-small-2603)<br/>+ mistral-moderation-2603"]
+    GUARD -->|"Safe Turns Only"| MIS["Mistral AI (Live LLM Only)<br/>` + liveChatLabel(liveModel, liveResolved) + `<br/>+ ` + moderation + `"]
 
     MIS -->|"Estonian Reply"| JTTS["Jutusta TTS (tanel)<br/>Estonian Voice Synthesis"]
     JTTS --> LA_VID["HeyGen LiveAvatar<br/>Santa Fireplace Front WebRTC Video"]
@@ -116,14 +141,17 @@ const architectureMermaid = `flowchart TD
     GO --> PG["PostgreSQL<br/>Transcripts, Wishes, Latency & Token Telemetry"]
     PG -.-> EVAL["13-Language Safety & Accuracy Evals<br/>Deterministic Rules + Independent Judge"]
 `
+}
 
 func (s *Server) about(w http.ResponseWriter, r *http.Request, v *view) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "method", http.StatusMethodNotAllowed)
 		return
 	}
+	rep := latestEvalReport()
+	rep.ProdModel, rep.ProdModelResolved = liveChatModel(s.Cfg)
 	v.Info = infoView{
-		Eval:    latestEvalReport(),
+		Eval:    rep,
 		RepoURL: "https://github.com/predictivelabsai/jouluvana-tv",
 	}
 	v.OGTitle = v.Wordmark + " — " + v.D.NavAbout
@@ -155,13 +183,15 @@ func (s *Server) methodology(w http.ResponseWriter, r *http.Request, v *view) {
 	}
 	demoName := "Mia"
 	demoAge := 7
+	rep := latestEvalReport()
+	rep.ProdModel, rep.ProdModelResolved = liveChatModel(s.Cfg)
 	v.Info = infoView{
-		Eval:            latestEvalReport(),
+		Eval:            rep,
 		SystemPrompt:    santa.SystemPrompt(v.Profile, v.Lang, demoName, demoAge),
 		PromptChildName: demoName,
 		PromptChildAge:  demoAge,
 		RepoURL:         "https://github.com/predictivelabsai/jouluvana-tv",
-		MermaidDiagram:  architectureMermaid,
+		MermaidDiagram:  architectureMermaid(rep.ProdModel, rep.ProdModelResolved, rep.ModerationModel),
 	}
 	v.PageScripts = []string{"/static/vendor/mermaid.min.js", "/static/methodology-mermaid.js"}
 	v.PageScripts = []string{"/static/vendor/mermaid.min.js", "/static/methodology-mermaid.js"}

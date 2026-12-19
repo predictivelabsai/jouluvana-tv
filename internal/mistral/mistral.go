@@ -16,6 +16,11 @@ import (
 
 const defaultBase = "https://api.mistral.ai/v1"
 
+// defaultChatModel is Mistral Large 3. Pin this snapshot rather than
+// mistral-large-latest: Large 4 emits thinking blocks incompatible with
+// the 180-token voice cap as-is.
+const defaultChatModel = "mistral-large-2512"
+
 // ErrBlocked means moderation refused the text.
 var ErrBlocked = errors.New("mistral: blocked")
 
@@ -71,7 +76,7 @@ func (c Client) ChatDetailed(ctx context.Context, messages []Message) (ChatResul
 	}
 	model := c.Model
 	if model == "" {
-		model = "mistral-small-latest"
+		model = defaultChatModel
 	}
 	body, _ := json.Marshal(map[string]any{
 		"model":       model,
@@ -224,7 +229,7 @@ func (c Client) ChatJSON(ctx context.Context, messages []Message, maxTokens int)
 	}
 	model := c.Model
 	if model == "" {
-		model = "mistral-small-latest"
+		model = defaultChatModel
 	}
 	body, _ := json.Marshal(map[string]any{
 		"model":           model,

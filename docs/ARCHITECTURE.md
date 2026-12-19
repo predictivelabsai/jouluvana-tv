@@ -28,7 +28,7 @@ browser mic (PCM 16 kHz)
     → server WebSocket
     → Jutusta wss …/speech-to-text/realtime?language_code=et|en  (VAD commit)
     → local redaction + Mistral moderation (mistral-moderation-2603)
-    → Mistral chat (or the local Santa lines if the key is missing)
+    → Mistral chat (`MISTRAL_MODEL`, default `mistral-large-2512` / Mistral Large 3; or the local Santa lines if the key is missing)
     → output check (personal-data questions, moderation, links)
     → Jutusta wss …/text-to-speech/{voice}/stream-input?language=…
     → PCM s16le 24 kHz mono, ~1 s chunks
@@ -46,7 +46,7 @@ If a provider errors, or a key is empty, the call mode becomes `mock`: the greet
 
 ## Santa
 
-The system prompt forbids asking for a surname, address, phone, school or exact place, forbids promises of a specific gift, and tells Santa to invite a wish. Mistral moderation runs on the child line and on the reply when a key exists. A local word list and a redactor (email, phone, Estonian personal code) always run. Wishes are extracted from the child line and turned into parent-only gift ideas. The URL is produced by `GIFT_AFFILIATE_URL_TEMPLATE` and must be `https`.
+The system prompt forbids asking for a surname, address, phone, school or exact place, forbids promises of a specific gift, and tells Santa to invite a wish. Live replies use `mistral-large-2512` (Mistral Large 3) by default. We pin that snapshot rather than `mistral-large-latest`, because Large 4 emits thinking blocks incompatible with the 180-token voice cap as-is. Mistral moderation runs on the child line and on the reply when a key exists. A local word list and a redactor (email, phone, Estonian personal code) always run. Wishes are extracted from the child line and turned into parent-only gift ideas. The URL is produced by `GIFT_AFFILIATE_URL_TEMPLATE` and must be `https`.
 
 ## Limits and storage
 

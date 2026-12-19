@@ -29,7 +29,7 @@ Domains, language switching and sign-in per domain: [docs/LANGUAGES.md](docs/LAN
 ## Architecture
 
 - **Backend:** one Go process (`net/http`, embedded templates, CSS, fonts and the LiveKit browser client). Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-- **LLM and moderation:** Mistral AI writes Santa's replies (`MISTRAL_MODEL`, default `mistral-small-latest`) and moderates the child's line and the reply (`mistral-moderation-2603`). Local rules always run as well: a word list, redaction of emails, phone numbers and Estonian personal codes, and fixed Santa lines for private-detail, distress and rule-breaking cases. Safety checks are in the child's language, with a local child helpline in care replies (Estonian uses Lasteabi 116 111).
+- **LLM and moderation:** Mistral AI writes Santa's replies (`MISTRAL_MODEL`, default `mistral-large-2512`, Mistral Large 3) and moderates the child's line and the reply (`mistral-moderation-2603`). We pin `mistral-large-2512` rather than `mistral-large-latest` because Large 4 emits thinking blocks incompatible with the 180-token voice cap as-is. Local rules always run as well: a word list, redaction of emails, phone numbers and Estonian personal codes, and fixed Santa lines for private-detail, distress and rule-breaking cases. Safety checks are in the child's language, with a local child helpline in care replies (Estonian uses Lasteabi 116 111).
 - **Video avatar:** HeyGen LiveAvatar renders Santa. The server creates session tokens; the browser only receives a LiveKit client token.
   - **LITE mode** (Estonian, and English when Jutusta is configured): the browser microphone goes through the server to Jutusta realtime speech-to-text, Mistral writes the reply, Jutusta streaming text-to-speech returns the audio, and the server sends it to the avatar.
   - **FULL mode** (Russian, Finnish, Swedish, Danish, French, Lithuanian, Latvian, Italian, Spanish, Portuguese, German): LiveAvatar does speech recognition and speech with its own multilingual voices, and asks this server for replies through `POST /api/llm/chat/completions`, which runs the same Santa brain and stores the transcript.
@@ -115,7 +115,7 @@ See `.env.example`. The keys the brief names:
 | `JUTUSTA_API_KEY` | Header `xi-api-key` on the server only. |
 | `JUTUSTA_VOICE_ID` | Preset voice, default `tanel`. |
 | `MISTRAL_API_KEY` | Chat and moderation. |
-| `MISTRAL_MODEL` | Default `mistral-small-latest`. |
+| `MISTRAL_MODEL` | Default `mistral-large-2512` (Mistral Large 3). Pinned rather than `mistral-large-latest`, because Large 4 emits thinking blocks incompatible with the 180-token voice cap as-is. |
 | `DATABASE_URL` | Empty for SQLite in `DATA_DIR`. `postgres://` for Postgres. |
 | `BASE_URL` | Fallback origin for links. |
 | `DOMAIN_DEFAULT_LANG` | `host:et,host:en` |

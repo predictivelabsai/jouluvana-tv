@@ -24,7 +24,9 @@ x-app-env: &app-env
   JUTUSTA_API_URL: ${JUTUSTA_API_URL:-https://jutusta.ee/api/v1}
   JUTUSTA_VOICE_ID: ${JUTUSTA_VOICE_ID:-tanel}
   MISTRAL_API_KEY: ${MISTRAL_API_KEY:-}
-  MISTRAL_MODEL: ${MISTRAL_MODEL:-mistral-small-latest}
+  # Pin mistral-large-2512 (Mistral Large 3) rather than mistral-large-latest:
+  # Large 4 emits thinking blocks incompatible with the 180-token voice cap as-is.
+  MISTRAL_MODEL: ${MISTRAL_MODEL:-mistral-large-2512}
   MISTRAL_BASE_URL: ${MISTRAL_BASE_URL:-https://api.mistral.ai/v1}
   LLM_PROXY_SECRET: ${LLM_PROXY_SECRET:-}
   DATABASE_URL: ${DATABASE_URL:-}
