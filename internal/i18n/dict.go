@@ -272,7 +272,7 @@ func chrome(lang string) Dict {
 			DeleteConfirm: "Ma saan aru, et seda ei saa tagasi võtta", Export: "Laadi minu andmed alla",
 			Say: "Ütle", Placeholder: "Kirjuta siia, kui mikrofon vaikib",
 			LiveConnect: "Ühenda jõuluvana video ja mikrofon", LiveBusy: "Ühendan jõuluvanaga…", LiveOn: "Jõuluvana on liinil. Räägi vabalt.", LiveFail: "Videot ei saanud ühendada. Võid allpool kirjutada.", LiveMicFail: "Mikrofon pole saadaval. Võid allpool kirjutada.", HeroAlt: "Jõuluvana kamina ääres",
-			CallSanta: "Helista jõuluvanale!", Calling: "Helistan…", PickWho: "Kes helistab?", Hangup: "Head aega!", MuteLabel: "Vaikselt", TalkLabel: "Räägi", ParentArea: "Vanemale", TypeLabel: "Kirjuta", CCLabel: "Subtiitrid", SpeakerLabel: "Valjuhääldi", HoHoHo: "Ho-ho-hoo!",
+			CallSanta: "Helista jõuluvanale!", Calling: "Helistan…", PickWho: "Kes helistab?", Hangup: "Head aega!", MuteLabel: "Vaikselt", TalkLabel: "Räägi", ParentArea: "Vanemale", TypeLabel: "Kirjuta", CCLabel: "Subtiitrid", SpeakerLabel: "Kõlar", HoHoHo: "Ho-ho-hoo!",
 			End: "Lõpeta kõne", You: "Laps",
 			ParentNote:      "Vanem on kõne juures. Jutt on lapsele, soovide nimekiri jääb täiskasvanule.",
 			TranscriptTitle: "Kõne tekst", ContactLabel: "Kontakt",
