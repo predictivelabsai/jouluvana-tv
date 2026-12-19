@@ -107,9 +107,37 @@
       var c = ctx(); if (!c || !track.mediaStreamTrack) return;
       var src = c.createMediaStreamSource(new MediaStream([track.mediaStreamTrack]));
       santaAn = c.createAnalyser(); santaAn.fftSize = 512; santaBuf = new Uint8Array(santaAn.fftSize);
-      src.connect(santaAn);
+      src.connect(santaAn); santaSrc = src; route();
     } catch (e) { santaAn = null; }
   }
+  // Speaker: with the microphone open, a phone can play the call through the quiet ear speaker. Where the browser lists a
+  // loudspeaker output (Chrome on Android) Santa is moved to it; elsewhere (iOS Safari has no output selection) he is made louder.
+  var spkBtn = document.getElementById("spk-btn"), spkOn = false, santaSrc = null, boost = null;
+  function louder(on) {
+    try {
+      if (boost) { boost.disconnect(); boost = null; }
+      audioEl.muted = false;
+      if (!on || !santaSrc) return;
+      var c = ctx(), g = c.createGain(), k = c.createDynamicsCompressor();
+      g.gain.value = 3; santaSrc.connect(g); g.connect(k); k.connect(c.destination); boost = g;
+      audioEl.muted = true;
+    } catch (e) { audioEl.muted = false; }
+  }
+  function route() {
+    if (!audioEl.setSinkId || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) { louder(spkOn); return; }
+    navigator.mediaDevices.enumerateDevices().then(function (ds) {
+      var spk = ds.filter(function (d) { return d.kind === "audiooutput" && /speaker/i.test(d.label); })[0];
+      if (!spk) { louder(spkOn); return; }
+      louder(false);
+      return audioEl.setSinkId(spkOn ? spk.deviceId : "");
+    }).catch(function () { louder(spkOn); });
+  }
+  if (spkBtn) spkBtn.addEventListener("click", function () {
+    spkOn = !spkOn;
+    spkBtn.setAttribute("aria-pressed", spkOn ? "true" : "false");
+    spkBtn.querySelector(".ic").textContent = spkOn ? "🔊" : "🔈";
+    route();
+  });
   // Listening pauses while Santa is talking (and for a moment after), so his own voice is never taken for the child's.
   function santaSpeaking() {
     if (!santaAn) return false;
