@@ -5,8 +5,8 @@ Every December, kids have one urgent question: can I talk to Santa right now bef
 Meet Talk to Santa / Jõuluvana.tv — a live, hands-free AI video call with Santa in 13 languages, built as an open-source European Sovereign Santa.
 
 Under the hood, there's no smoke and mirrors (just fireplace video and a lot of real-time plumbing):
-• Brain & safety: Mistral Large 3 (mistral-large-2512) writes Santa's replies live, paired with mistral-moderation-2603 to keep every turn kid-safe.
-• Live video & voice: LiveAvatar over WebRTC (LiveKit), hands-free with subtitles on by default — including a dedicated Estonian speech pipeline with Jutusta STT/TTS and native voice support across the other 12 languages.
+• Brain & safety: Mistral AI (mistral.ai) — Mistral Large 3 (mistral-large-2512) writes Santa's replies live, paired with mistral-moderation-2603 to keep every turn kid-safe.
+• Live video & voice: LiveAvatar over WebRTC (LiveKit), hands-free with subtitles on by default — including a dedicated Estonian speech pipeline powered by Jutusta (jutusta.ee) STT/TTS alongside native voice support across the other 12 languages.
 • Backend & guardrails: Go + PostgreSQL, parent-owned accounts and wish lists, centralized Google sign-in across all domains, plus public 13-language evals and methodology pages so anyone can inspect how Santa performs.
 
 Santa now speaks 13 languages across his own local domains:
