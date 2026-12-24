@@ -1,6 +1,25 @@
 # Jõuluvana.tv — European Sovereign Santa
 
+![Live video call with Santa on talktosanta.tv](media/santa-call-en.gif)
+
 Video calls with Santa for children, run by their parents, in **13 languages**: Estonian, English, Finnish, Swedish, Danish, French, Lithuanian, Latvian, Italian, Spanish, Portuguese, German and Russian. Built and operated by **Predictive Labs OÜ** (Estonia), with a European LLM (Mistral AI) and Estonian speech technology (Jutusta) for the Estonian voice pipeline.
+
+<details>
+<summary>More previews: Parents Area and Estonian</summary>
+
+**Parents Area (English)** — [talktosanta.tv](https://talktosanta.tv)
+
+![Parents Area dashboard on talktosanta.tv](media/parents-area-en.gif)
+
+**Live call with Jõuluvana (Estonian)** — [jouluvana.tv](https://jouluvana.tv)
+
+![Live video call with Jõuluvana on jouluvana.tv](media/santa-call-et.gif)
+
+**Vanemate ala (Estonian)** — [jouluvana.tv](https://jouluvana.tv)
+
+![Vanemate ala on jouluvana.tv](media/parents-area-et.gif)
+
+</details>
 
 The program is a Go web server: one container, Coolify, environment variables only.
 
